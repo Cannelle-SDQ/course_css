@@ -1,0 +1,447 @@
+---
+title: "BOISDUR_exercise7"
+format: docx
+editor: visual
+---
+
+# Environment configuration
+Sys.setenv(
+  OMP_NUM_THREADS = "2",
+  MKL_NUM_THREADS = "2",
+  TOKENIZERS_PARALLELISM = "false",
+  HF_HOME = "/tmp/hf_cache"
+)
+
+# Install pacman if necessary
+if (!requireNamespace("pacman", quietly = TRUE)) {
+  install.packages("pacman")
+}
+
+# Load required R packages
+pacman::p_load(
+  tidyverse,
+  quanteda,
+  glmnet,
+  caret,
+  reticulate,
+  install = TRUE
+)
+
+# Declare Python dependencies
+py_require(c("torch", "transformers", "accelerate", "datasets"))
+
+# Python environement and device configuration
+transformers <- import("transformers")
+torch <- import("torch")
+
+use_gpu <- torch$cuda$is_available()
+device <- torch$device(ifelse(use_gpu, "cuda", "cpu"))
+
+use_gpu
+device
+
+# Data import and preparation
+ag_train_raw <- read_csv("train.csv", show_col_types = FALSE) |>
+  mutate(
+    label = factor(`Class Index`,
+                   levels = c(1, 2, 3, 4),
+                   labels = c("World", "Sports", "Business", "Sci/Tech")),
+    text = paste(Title, Description, sep = ". ")
+  )
+
+ag_test_raw <- read_csv("test.csv", show_col_types = FALSE) |>
+  mutate(
+    row_id = row_number(),
+    label = factor(`Class Index`,
+                   levels = c(1, 2, 3, 4),
+                   labels = c("World", "Sports", "Business", "Sci/Tech")),
+    text = paste(Title, Description, sep = ". ")
+  )
+  
+# Selection of Few-shot exemplers
+set.seed(8675309)
+
+exemplars <- ag_train_raw |>
+  group_by(label) |>
+  slice_sample(n = 2) |>
+  ungroup() |>
+  slice_sample(prop = 1)
+
+# Stratified test set sampling
+test_data <- ag_test_raw |>
+  group_by(label) |>
+  slice_sample(n = 150) |>
+  ungroup() |>
+  slice_sample(prop = 1)
+  
+# Sample distribution and verification
+exemplars |> count(label)
+
+test_data |> count(label)
+
+nrow(exemplars)
+nrow(test_data)
+
+# Part I Models
+## 1. Develop your prompt
+set.seed(8675309)
+
+pilot_data <- ag_test_raw |>
+  anti_join(test_data, by = "row_id") |>
+  group_by(label) |>
+  slice_sample(n = 5) |>
+  ungroup() |>
+  slice_sample(prop = 1)
+  
+### Pilot sample verification
+  
+pilot_data |> count(label)
+
+nrow(pilot_data)
+
+length(intersect(pilot_data$row_id, test_data$row_id))
+
+### Inspection of few-shot exemplars
+exemplars |>
+  select(label, Title, Description) |>
+  print(n = 8, width = Inf)
+  
+### Definition of classification categories
+class_labels <- c("World", "Sports", "Business", "Sci/Tech")
+
+class_codes <- c(
+  "World" = "1",
+  "Sports" = "2",
+  "Business" = "3",
+  "Sci/Tech" = "4"
+)
+
+### Prompt function development
+make_prompt <- function(text, exemplars = NULL, cot = FALSE) {
+
+  instructions <- paste(
+    "You are a news desk classification assistant.",
+    "Classify the following news article into one of four categories:",
+    "",
+    "1. World: international affairs, politics, conflicts and global events.",
+    "2. Sports: sporting events, athletes, teams and competitions.",
+    "3. Business: companies, financial markets, trade and economic affairs.",
+    "4. Sci/Tech: science, technology, computing and technological innovation.",
+    "",
+    "Classify the article according to its primary focus rather than isolated keywords.",
+    sep = "\n"
+  )
+
+  if (cot) {
+    output_format <- paste(
+      "Provide a brief explanation of the main textual clues.",
+      "Then provide your final classification.",
+      "Use the following format:",
+      "Reasoning: <brief explanation>",
+      "Answer: <1, 2, 3 or 4>",
+      sep = "\n"
+    )
+  } else {
+    output_format <- paste(
+      "Return only the corresponding number (1, 2, 3 or 4).",
+      "Do not provide any explanation.",
+      sep = "\n"
+    )
+  }
+
+  demonstrations <- ""
+
+  if (!is.null(exemplars)) {
+
+    codes <- unname(class_codes[as.character(exemplars$label)])
+
+    if (cot) {
+
+      stopifnot("rationale" %in% names(exemplars))
+
+      demonstrations <- paste(
+        paste0(
+          "Article: ", exemplars$text,
+          "\nReasoning: ", exemplars$rationale,
+          "\nAnswer: ", codes
+        ),
+        collapse = "\n\n"
+      )
+
+    } else {
+
+      demonstrations <- paste(
+        paste0(
+          "Article: ", exemplars$text,
+          "\nAnswer: ", codes
+        ),
+        collapse = "\n\n"
+      )
+
+    }
+  }
+
+  paste(
+    instructions,
+    output_format,
+    demonstrations,
+    paste0("Article: ", text),
+    sep = "\n\n"
+  )
+}
+
+### Zero-shot prompt inspection
+cat(
+  make_prompt(
+    text = pilot_data$text[1]
+  )
+)
+
+### Few-shot prompt inspection
+cat(
+  make_prompt(
+    text = pilot_data$text[1],
+    exemplars = exemplars
+  )
+)
+
+### Full Inspection of Few-Shot Exemplars
+for (i in seq_len(nrow(exemplars))) {
+
+  cat(
+    "\nExample:", i,
+    "\nCategory:", as.character(exemplars$label[i]),
+    "\nTitle:", exemplars$Title[i],
+    "\nDescription:", exemplars$Description[i],
+    "\n----------------------------------------\n"
+  )
+
+}
+
+### Construction of Chain-of-Thought Rationales
+exemplars_cot <- exemplars |>
+  mutate(
+    rationale = c(
+
+      # Example 1: Sci/Tech
+      "The article focuses on a mobile-phone-based money transfer service, highlighting the use of digital technology in everyday financial transactions.",
+
+      # Example 2: Business
+      "Although the company operates in the software industry, the main focus is the dismissal of its CEO and corporate competition.",
+
+      # Example 3: Business
+      "The article discusses retail stores, consumer preferences and strategies for attracting younger shoppers.",
+
+      # Example 4: Sports
+      "The article reports an injury sustained by a figure skater during a sporting event.",
+
+      # Example 5: Sci/Tech
+      "The main focus is the provision of mobile Internet services and the development of telecommunications services.",
+
+      # Example 6: World
+      "The article concerns international military operations, political instability and preparations for democratic elections in Iraq.",
+
+      # Example 7: World
+      "The article involves an Anglo-Swedish pharmaceutical company and a US regulatory decision. Its international dimension is relevant, although its focus on corporate profits also makes Business a plausible category.",
+
+      # Example 8: Sports
+      "The article reports a record-breaking NFL performance involving professional football players."
+    )
+  )
+  
+### Verification of chain-of-thought exemplars
+exemplars_cot |>
+  select(label, Title, rationale) |>
+  print(n = 8, width = Inf)
+  
+### Few-Shot Chain-of-Thought Prompt Inspection
+cat(
+  make_prompt(
+    text = pilot_data$text[1],
+    exemplars = exemplars_cot,
+    cot = TRUE
+  )
+)
+
+The three prompting strategies share the same classification instructions and numerical class labels. The few-shot prompt includes eight randomly selected training articles, with two examples per news desk. The chain-of-thought version additionally provides short rationales identifying the textual clues associated with each classification.
+
+Particular attention is paid to distinguishing the primary focus of an article from its broader thematic context, especially when business and technology overlap. The original dataset labels are preserved, including potentially ambiguous classifications.
+
+A stratified pilot sample of 20 articles, excluded from the final evaluation sample, is used to assess and refine the prompting strategies before evaluating the models on the 600 test articles.
+
+### Loading the Pre-trained Decoder Model
+model_name <- "Qwen/Qwen2.5-1.5B-Instruct"
+
+tokenizer <- transformers$AutoTokenizer$from_pretrained(
+  model_name
+)
+
+model <- transformers$AutoModelForCausalLM$from_pretrained(
+  model_name,
+  torch_dtype = if (use_gpu) torch$float16 else torch$float32
+)
+
+model <- model$to(device)
+
+invisible(model$eval())
+
+### Verification of Model configuration
+model$config$model_type
+
+model$config$vocab_size
+
+model$device
+
+model$num_parameters()
+
+### Verification of Class Token IDs
+class_token_ids <- lapply(
+  unname(class_codes),
+  function(x) {
+    unlist(tokenizer$encode(
+      x,
+      add_special_tokens = FALSE
+    ))
+  }
+)
+
+names(class_token_ids) <- class_labels
+
+class_token_ids
+
+lengths(class_token_ids)
+
+### Formatting the Prompt for Qwen
+format_prompt <- function(prompt) {
+
+  messages <- list(
+    list(
+      role = "user",
+      content = prompt
+    )
+  )
+
+  tokenizer$apply_chat_template(
+    messages,
+    tokenize = FALSE,
+    add_generation_prompt = TRUE
+  )
+}
+
+### Inspection of the formatted prompt
+formatted_prompt <- format_prompt(
+  make_prompt(pilot_data$text[1])
+)
+
+cat(formatted_prompt)
+
+### verification of tokens in prediction context
+prefix_ids <- unlist(
+  tokenizer$encode(
+    formatted_prompt,
+    add_special_tokens = FALSE
+  )
+)
+
+context_check <- sapply(
+  unname(class_codes),
+  function(code) {
+
+    full_ids <- unlist(
+      tokenizer$encode(
+        paste0(formatted_prompt, code),
+        add_special_tokens = FALSE
+      )
+    )
+
+    identical(
+      full_ids,
+      c(prefix_ids, unlist(tokenizer$encode(
+        code,
+        add_special_tokens = FALSE
+      )))
+    )
+  }
+)
+
+names(context_check) <- class_labels
+
+context_check
+
+### Development of the Text Generation Function
+generate_response <- function(prompt, max_new_tokens = 8L) {
+
+  formatted <- format_prompt(prompt)
+
+  input_ids <- tokenizer$encode(
+    formatted,
+    add_special_tokens = FALSE,
+    return_tensors = "pt"
+  )$to(device)
+
+  attention_mask <- torch$ones_like(input_ids)
+
+  input_length <- as.integer(input_ids$size(1L))
+
+  output <- with(torch$no_grad(), {
+
+    model$generate(
+      input_ids = input_ids,
+      attention_mask = attention_mask,
+      max_new_tokens = as.integer(max_new_tokens),
+      do_sample = FALSE,
+      num_beams = 1L,
+      pad_token_id = tokenizer$pad_token_id
+    )
+
+  })
+
+  generated_ids <- output$select(0L, 0L)$narrow(
+    0L,
+    input_length,
+    as.integer(output$size(1L)) - input_length
+  )
+
+  tokenizer$decode(
+    generated_ids$cpu(),
+    skip_special_tokens = TRUE
+  )
+}
+
+### Initial Zero-Shot Generation Test
+pilot_prompt <- make_prompt(
+  text = pilot_data$text[1]
+)
+
+system.time({
+
+  pilot_response <- generate_response(
+    prompt = pilot_prompt,
+    max_new_tokens = 8L
+  )
+
+})
+
+pilot_response
+
+pilot_data$label[1]
+
+### Initial Chain-of-Thought Generation Test
+pilot_prompt_cot <- make_prompt(
+  text = pilot_data$text[1],
+  exemplars = exemplars_cot,
+  cot = TRUE
+)
+
+system.time({
+
+  pilot_response_cot <- generate_response(
+    prompt = pilot_prompt_cot,
+    max_new_tokens = 64L
+  )
+
+})
+
+cat(pilot_response_cot)
+
+
