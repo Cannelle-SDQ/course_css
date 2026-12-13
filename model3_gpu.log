@@ -1,0 +1,317 @@
+
+Executing: environment-configuration 
+
+Executing: install-pacman-if-necessary 
+Installing package into ‘/usr/local/lib/R/site-library’
+(as ‘lib’ is unspecified)
+trying URL 'https://packagemanager.posit.co/cran/__linux__/noble/latest/src/contrib/pacman_0.5.1.tar.gz'
+Content type 'binary/octet-stream' length 390891 bytes (381 KB)
+==================================================
+downloaded 381 KB
+
+* installing *binary* package ‘pacman’ ...
+* package ‘pacman’ successfully unpacked and SHA256 sums checked
+* DONE (pacman)
+
+The downloaded source packages are in
+	‘/tmp/Rtmpar8706/downloaded_packages’
+
+Executing: load-required-r-packages 
+Installing package into ‘/usr/local/lib/R/site-library’
+(as ‘lib’ is unspecified)
+also installing the dependencies ‘ISOcodes’, ‘fastmatch’, ‘SnowballC’, ‘stopwords’
+
+trying URL 'https://packagemanager.posit.co/cran/__linux__/noble/latest/src/contrib/ISOcodes_2026.03.28.tar.gz'
+trying URL 'https://packagemanager.posit.co/cran/__linux__/noble/latest/src/contrib/fastmatch_1.1-8.tar.gz'
+trying URL 'https://packagemanager.posit.co/cran/__linux__/noble/latest/src/contrib/SnowballC_0.7.1.tar.gz'
+trying URL 'https://packagemanager.posit.co/cran/__linux__/noble/latest/src/contrib/stopwords_2.3.tar.gz'
+trying URL 'https://packagemanager.posit.co/cran/__linux__/noble/latest/src/contrib/quanteda_4.5.1.tar.gz'
+* installing *binary* package ‘ISOcodes’ ...
+* package ‘ISOcodes’ successfully unpacked and SHA256 sums checked
+* DONE (ISOcodes)
+* installing *binary* package ‘fastmatch’ ...
+* package ‘fastmatch’ successfully unpacked and SHA256 sums checked
+* DONE (fastmatch)
+* installing *binary* package ‘SnowballC’ ...
+* package ‘SnowballC’ successfully unpacked and SHA256 sums checked
+* DONE (SnowballC)
+* installing *binary* package ‘stopwords’ ...
+* package ‘stopwords’ successfully unpacked and SHA256 sums checked
+* DONE (stopwords)
+* installing *binary* package ‘quanteda’ ...
+* package ‘quanteda’ successfully unpacked and SHA256 sums checked
+* DONE (quanteda)
+
+The downloaded source packages are in
+	‘/tmp/Rtmpar8706/downloaded_packages’
+
+quanteda installed
+Installing package into ‘/usr/local/lib/R/site-library’
+(as ‘lib’ is unspecified)
+also installing the dependencies ‘iterators’, ‘foreach’, ‘shape’, ‘RcppEigen’
+
+trying URL 'https://packagemanager.posit.co/cran/__linux__/noble/latest/src/contrib/iterators_1.0.14.tar.gz'
+trying URL 'https://packagemanager.posit.co/cran/__linux__/noble/latest/src/contrib/foreach_1.5.2.tar.gz'
+trying URL 'https://packagemanager.posit.co/cran/__linux__/noble/latest/src/contrib/shape_1.4.6.1.tar.gz'
+trying URL 'https://packagemanager.posit.co/cran/__linux__/noble/latest/src/contrib/RcppEigen_0.5.0.1-1.tar.gz'
+trying URL 'https://packagemanager.posit.co/cran/__linux__/noble/latest/src/contrib/glmnet_5.2.tar.gz'
+* installing *binary* package ‘iterators’ ...
+* package ‘iterators’ successfully unpacked and SHA256 sums checked
+* DONE (iterators)
+* installing *binary* package ‘shape’ ...
+* package ‘shape’ successfully unpacked and SHA256 sums checked
+* DONE (shape)
+* installing *binary* package ‘RcppEigen’ ...
+* package ‘RcppEigen’ successfully unpacked and SHA256 sums checked
+* DONE (RcppEigen)
+* installing *binary* package ‘foreach’ ...
+* package ‘foreach’ successfully unpacked and SHA256 sums checked
+* DONE (foreach)
+* installing *binary* package ‘glmnet’ ...
+* package ‘glmnet’ successfully unpacked and SHA256 sums checked
+* DONE (glmnet)
+
+The downloaded source packages are in
+	‘/tmp/Rtmpar8706/downloaded_packages’
+
+glmnet installed
+Installing package into ‘/usr/local/lib/R/site-library’
+(as ‘lib’ is unspecified)
+also installing the dependencies ‘listenv’, ‘future’, ‘globals’, ‘future.apply’, ‘numDeriv’, ‘progressr’, ‘SQUAREM’, ‘diagram’, ‘lava’, ‘prodlim’, ‘clock’, ‘gower’, ‘hardhat’, ‘ipred’, ‘sparsevctrs’, ‘timeDate’, ‘recipes’, ‘reshape2’, ‘yardstick’
+
+trying URL 'https://packagemanager.posit.co/cran/__linux__/noble/latest/src/contrib/listenv_1.1.0.tar.gz'
+trying URL 'https://packagemanager.posit.co/cran/__linux__/noble/latest/src/contrib/future_1.83.0.tar.gz'
+trying URL 'https://packagemanager.posit.co/cran/__linux__/noble/latest/src/contrib/globals_0.20.0.tar.gz'
+trying URL 'https://packagemanager.posit.co/cran/__linux__/noble/latest/src/contrib/future.apply_1.21.0.tar.gz'
+trying URL 'https://packagemanager.posit.co/cran/__linux__/noble/latest/src/contrib/numDeriv_2016.8-1.1.tar.gz'
+trying URL 'https://packagemanager.posit.co/cran/__linux__/noble/latest/src/contrib/progressr_1.1.0.tar.gz'
+trying URL 'https://packagemanager.posit.co/cran/__linux__/noble/latest/src/contrib/SQUAREM_2026.1.tar.gz'
+trying URL 'https://packagemanager.posit.co/cran/__linux__/noble/latest/src/contrib/diagram_1.6.5.tar.gz'
+trying URL 'https://packagemanager.posit.co/cran/__linux__/noble/latest/src/contrib/lava_1.11.tar.gz'
+trying URL 'https://packagemanager.posit.co/cran/__linux__/noble/latest/src/contrib/prodlim_2026.03.11.tar.gz'
+trying URL 'https://packagemanager.posit.co/cran/__linux__/noble/latest/src/contrib/clock_0.7.4.tar.gz'
+trying URL 'https://packagemanager.posit.co/cran/__linux__/noble/latest/src/contrib/gower_1.0.2.tar.gz'
+trying URL 'https://packagemanager.posit.co/cran/__linux__/noble/latest/src/contrib/hardhat_1.4.4.tar.gz'
+trying URL 'https://packagemanager.posit.co/cran/__linux__/noble/latest/src/contrib/ipred_0.9-16.tar.gz'
+trying URL 'https://packagemanager.posit.co/cran/__linux__/noble/latest/src/contrib/sparsevctrs_0.4.0.tar.gz'
+trying URL 'https://packagemanager.posit.co/cran/__linux__/noble/latest/src/contrib/timeDate_4052.112.tar.gz'
+trying URL 'https://packagemanager.posit.co/cran/__linux__/noble/latest/src/contrib/recipes_1.4.0.tar.gz'
+trying URL 'https://packagemanager.posit.co/cran/__linux__/noble/latest/src/contrib/reshape2_1.4.5.tar.gz'
+trying URL 'https://packagemanager.posit.co/cran/__linux__/noble/latest/src/contrib/yardstick_1.5.0.tar.gz'
+trying URL 'https://packagemanager.posit.co/cran/__linux__/noble/latest/src/contrib/caret_7.1-0.tar.gz'
+* installing *binary* package ‘listenv’ ...
+* package ‘listenv’ successfully unpacked and SHA256 sums checked
+* DONE (listenv)
+* installing *binary* package ‘globals’ ...
+* package ‘globals’ successfully unpacked and SHA256 sums checked
+* DONE (globals)
+* installing *binary* package ‘numDeriv’ ...
+* package ‘numDeriv’ successfully unpacked and SHA256 sums checked
+* DONE (numDeriv)
+* installing *binary* package ‘progressr’ ...
+* package ‘progressr’ successfully unpacked and SHA256 sums checked
+* DONE (progressr)
+* installing *binary* package ‘SQUAREM’ ...
+* package ‘SQUAREM’ successfully unpacked and SHA256 sums checked
+* DONE (SQUAREM)
+* installing *binary* package ‘diagram’ ...
+* package ‘diagram’ successfully unpacked and SHA256 sums checked
+* DONE (diagram)
+* installing *binary* package ‘clock’ ...
+* package ‘clock’ successfully unpacked and SHA256 sums checked
+* DONE (clock)
+* installing *binary* package ‘gower’ ...
+* package ‘gower’ successfully unpacked and SHA256 sums checked
+* DONE (gower)
+* installing *binary* package ‘sparsevctrs’ ...
+* package ‘sparsevctrs’ successfully unpacked and SHA256 sums checked
+* DONE (sparsevctrs)
+* installing *binary* package ‘timeDate’ ...
+* package ‘timeDate’ successfully unpacked and SHA256 sums checked
+* DONE (timeDate)
+* installing *binary* package ‘reshape2’ ...
+* package ‘reshape2’ successfully unpacked and SHA256 sums checked
+* DONE (reshape2)
+* installing *binary* package ‘future’ ...
+* package ‘future’ successfully unpacked and SHA256 sums checked
+* DONE (future)
+* installing *binary* package ‘hardhat’ ...
+* package ‘hardhat’ successfully unpacked and SHA256 sums checked
+* DONE (hardhat)
+* installing *binary* package ‘future.apply’ ...
+* package ‘future.apply’ successfully unpacked and SHA256 sums checked
+* DONE (future.apply)
+* installing *binary* package ‘yardstick’ ...
+* package ‘yardstick’ successfully unpacked and SHA256 sums checked
+* DONE (yardstick)
+* installing *binary* package ‘lava’ ...
+* package ‘lava’ successfully unpacked and SHA256 sums checked
+* DONE (lava)
+* installing *binary* package ‘prodlim’ ...
+* package ‘prodlim’ successfully unpacked and SHA256 sums checked
+* DONE (prodlim)
+* installing *binary* package ‘ipred’ ...
+* package ‘ipred’ successfully unpacked and SHA256 sums checked
+* DONE (ipred)
+* installing *binary* package ‘recipes’ ...
+* package ‘recipes’ successfully unpacked and SHA256 sums checked
+* DONE (recipes)
+* installing *binary* package ‘caret’ ...
+* package ‘caret’ successfully unpacked and SHA256 sums checked
+* DONE (caret)
+
+The downloaded source packages are in
+	‘/tmp/Rtmpar8706/downloaded_packages’
+
+caret installed
+
+Executing: declare-python-dependencies 
+
+Executing: python-environment-and-device-configuration 
+GPU: Tesla T4 
+[1] 6
+
+Executing: data-import-and-preparation 
+
+Executing: selection-of-few-shot-exemplars 
+
+Executing: stratified-test-set-sampling 
+
+Executing: creation-of-a-stratified-pilot-sample 
+
+Executing: selection-of-pilot-articles-for-batch-testing 
+
+Executing: independent-pilot-sample-selection 
+
+Executing: definition-of-classification-categories 
+Original evaluation sample verified.
+
+Executing: loading-the-pre-trained-decoder-model 
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]Loading weights:   8%|▊         | 27/338 [00:00<00:01, 196.65it/s]Loading weights:  30%|██▉       | 100/338 [00:00<00:00, 468.34it/s]Loading weights:  47%|████▋     | 159/338 [00:00<00:00, 506.91it/s]Loading weights:  65%|██████▍   | 219/338 [00:00<00:00, 518.47it/s]Loading weights:  83%|████████▎ | 279/338 [00:00<00:00, 537.26it/s]Loading weights: 100%|██████████| 338/338 [00:00<00:00, 513.01it/s]
+
+Executing: formatting-the-prompt-for-qwen 
+
+Executing: definition-of-alternative-class-labels 
+
+Executing: verification-of-alternative-token-ids 
+
+Executing: compact-zero-shot-prompt-development 
+
+Executing: development-of-few-shot-prompt 
+
+Executing: prefix-caching-function 
+
+Executing: initialization-of-few-shot-prefix-cache 
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+
+Executing: cached-few-shot-inference 
+Model device and precision:
+device(type='cuda', index=0)
+torch.float16
+
+GPU pilot test
+/home/onyxia/.cache/R/reticulate/uv/cache/archive-v0/CiYb3VrzmlN3cDtT/lib/python3.13/site-packages/torch/nn/modules/module.py:1798: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `Qwen2ForCausalLM.forward`. Use `cache` instead.
+  return forward_call(*args, **kwargs)
+   user  system elapsed 
+  0.271   0.069   0.339 
+# A tibble: 8 × 2
+  label    prediction
+  <fct>    <chr>     
+1 World    World     
+2 World    World     
+3 Sports   Sports    
+4 Sports   Sports    
+5 Business Business  
+6 Business Business  
+7 Sci/Tech Sci/Tech  
+8 Sci/Tech Business  
+GPU articles already classified: 0 / 600
+
+Executing: cached-few-shot-batch-classification 
+Batch 1/75 | Articles classified: 8/600 | Accuracy: 75.00%
+Batch 2/75 | Articles classified: 16/600 | Accuracy: 81.25%
+Batch 3/75 | Articles classified: 24/600 | Accuracy: 79.17%
+Batch 4/75 | Articles classified: 32/600 | Accuracy: 81.25%
+Batch 5/75 | Articles classified: 40/600 | Accuracy: 85.00%
+Batch 6/75 | Articles classified: 48/600 | Accuracy: 85.42%
+Batch 7/75 | Articles classified: 56/600 | Accuracy: 85.71%
+Batch 8/75 | Articles classified: 64/600 | Accuracy: 84.38%
+Batch 9/75 | Articles classified: 72/600 | Accuracy: 83.33%
+Batch 10/75 | Articles classified: 80/600 | Accuracy: 82.50%
+Batch 11/75 | Articles classified: 88/600 | Accuracy: 82.95%
+Batch 12/75 | Articles classified: 96/600 | Accuracy: 82.29%
+Batch 13/75 | Articles classified: 104/600 | Accuracy: 81.73%
+Batch 14/75 | Articles classified: 112/600 | Accuracy: 83.04%
+Batch 15/75 | Articles classified: 120/600 | Accuracy: 81.67%
+Batch 16/75 | Articles classified: 128/600 | Accuracy: 82.03%
+Batch 17/75 | Articles classified: 136/600 | Accuracy: 82.35%
+Batch 18/75 | Articles classified: 144/600 | Accuracy: 83.33%
+Batch 19/75 | Articles classified: 152/600 | Accuracy: 84.21%
+Batch 20/75 | Articles classified: 160/600 | Accuracy: 83.75%
+Batch 21/75 | Articles classified: 168/600 | Accuracy: 82.14%
+Batch 22/75 | Articles classified: 176/600 | Accuracy: 81.82%
+Batch 23/75 | Articles classified: 184/600 | Accuracy: 82.61%
+Batch 24/75 | Articles classified: 192/600 | Accuracy: 82.29%
+Batch 25/75 | Articles classified: 200/600 | Accuracy: 82.50%
+Batch 26/75 | Articles classified: 208/600 | Accuracy: 82.69%
+Batch 27/75 | Articles classified: 216/600 | Accuracy: 82.41%
+Batch 28/75 | Articles classified: 224/600 | Accuracy: 83.04%
+Batch 29/75 | Articles classified: 232/600 | Accuracy: 83.19%
+Batch 30/75 | Articles classified: 240/600 | Accuracy: 82.92%
+Batch 31/75 | Articles classified: 248/600 | Accuracy: 82.66%
+Batch 32/75 | Articles classified: 256/600 | Accuracy: 82.81%
+Batch 33/75 | Articles classified: 264/600 | Accuracy: 82.58%
+Batch 34/75 | Articles classified: 272/600 | Accuracy: 83.09%
+Batch 35/75 | Articles classified: 280/600 | Accuracy: 83.21%
+Batch 36/75 | Articles classified: 288/600 | Accuracy: 83.68%
+Batch 37/75 | Articles classified: 296/600 | Accuracy: 83.45%
+Batch 38/75 | Articles classified: 304/600 | Accuracy: 83.22%
+Batch 39/75 | Articles classified: 312/600 | Accuracy: 83.33%
+Batch 40/75 | Articles classified: 320/600 | Accuracy: 83.44%
+Batch 41/75 | Articles classified: 328/600 | Accuracy: 83.23%
+Batch 42/75 | Articles classified: 336/600 | Accuracy: 82.74%
+Batch 43/75 | Articles classified: 344/600 | Accuracy: 82.56%
+Batch 44/75 | Articles classified: 352/600 | Accuracy: 82.39%
+Batch 45/75 | Articles classified: 360/600 | Accuracy: 82.22%
+Batch 46/75 | Articles classified: 368/600 | Accuracy: 82.07%
+Batch 47/75 | Articles classified: 376/600 | Accuracy: 81.91%
+Batch 48/75 | Articles classified: 384/600 | Accuracy: 81.77%
+Batch 49/75 | Articles classified: 392/600 | Accuracy: 81.38%
+Batch 50/75 | Articles classified: 400/600 | Accuracy: 81.25%
+Batch 51/75 | Articles classified: 408/600 | Accuracy: 81.62%
+Batch 52/75 | Articles classified: 416/600 | Accuracy: 81.73%
+Batch 53/75 | Articles classified: 424/600 | Accuracy: 81.13%
+Batch 54/75 | Articles classified: 432/600 | Accuracy: 81.25%
+Batch 55/75 | Articles classified: 440/600 | Accuracy: 81.36%
+Batch 56/75 | Articles classified: 448/600 | Accuracy: 81.47%
+Batch 57/75 | Articles classified: 456/600 | Accuracy: 81.36%
+Batch 58/75 | Articles classified: 464/600 | Accuracy: 81.68%
+Batch 59/75 | Articles classified: 472/600 | Accuracy: 81.14%
+Batch 60/75 | Articles classified: 480/600 | Accuracy: 81.46%
+Batch 61/75 | Articles classified: 488/600 | Accuracy: 81.35%
+Batch 62/75 | Articles classified: 496/600 | Accuracy: 81.45%
+Batch 63/75 | Articles classified: 504/600 | Accuracy: 81.75%
+Batch 64/75 | Articles classified: 512/600 | Accuracy: 81.45%
+Batch 65/75 | Articles classified: 520/600 | Accuracy: 81.15%
+Batch 66/75 | Articles classified: 528/600 | Accuracy: 80.87%
+Batch 67/75 | Articles classified: 536/600 | Accuracy: 80.97%
+Batch 68/75 | Articles classified: 544/600 | Accuracy: 80.88%
+Batch 69/75 | Articles classified: 552/600 | Accuracy: 80.98%
+Batch 70/75 | Articles classified: 560/600 | Accuracy: 81.07%
+Batch 71/75 | Articles classified: 568/600 | Accuracy: 80.99%
+Batch 72/75 | Articles classified: 576/600 | Accuracy: 81.08%
+Batch 73/75 | Articles classified: 584/600 | Accuracy: 80.82%
+Batch 74/75 | Articles classified: 592/600 | Accuracy: 81.08%
+Batch 75/75 | Articles classified: 600/600 | Accuracy: 81.17%
+
+Executing: saving-few-shot-predictions 
+# A tibble: 1 × 5
+  Model                                 N Correct_predictions Invalid_responses
+  <chr>                             <int>               <int>             <int>
+1 Few-Shot Next-Token Logit Scoring   600                 487                 0
+  Accuracy
+     <dbl>
+1    0.812
+
+MODEL 3 GPU COMPLETED

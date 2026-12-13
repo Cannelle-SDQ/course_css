@@ -1,0 +1,1201 @@
+row_id,Title,label,rationale,prediction_m4,rationale_hit_limit,response,correct_m4
+5882,Unhappy Robinson Rejoins 76ers (AP),Sports,The article discusses a basketball player's decision to return to the team after being unhappy,Sports,TRUE,"Reasoning: The article discusses a basketball player's decision to return to the team after being unhappy
+Answer: Sports",TRUE
+4984,Nokia announces Near Field Communication products,Sci/Tech,The article discusses the introduction of a new technology product.,Sci/Tech,FALSE,"Reasoning: The article discusses the introduction of a new technology product.
+Answer: Technology",TRUE
+4037,BASS moving headquarters to Florida,Business,The article discusses the relocation of a sports organization.,Sports,FALSE,"Reasoning: The article discusses the relocation of a sports organization.
+Answer: Sports",FALSE
+6860,Bode Miller picks up fourth win of World Cup season,Sports,The article discusses a record-breaking performance in a sports competition.,Sports,FALSE,"Reasoning: The article discusses a record-breaking performance in a sports competition.
+Answer: Sports",TRUE
+7224,Update 1: London Exchange Rejects German Proposal,Business,"The article discusses financial and corporate matters, focusing on a stock exchange proposal.",Business,FALSE,"Reasoning: The article discusses financial and corporate matters, focusing on a stock exchange proposal.
+Answer: Business",TRUE
+5260,Kremlin keeps all guessing over YUKOS fate,Business,"The article discusses the fate of a major Russian oil company and its potential bankruptcy,",Business,TRUE,"Reasoning: The article discusses the fate of a major Russian oil company and its potential bankruptcy,
+Answer: Business",TRUE
+2256,Number of Kids on Antidepressants Drops Dramatically,Sci/Tech,The article discusses the decline in the number of children taking antidepressants due to FDA,World,TRUE,"Reasoning: The article discusses the decline in the number of children taking antidepressants due to FDA
+Answer: World",FALSE
+4367,Miller slams transit funding,Business,The article discusses public transit funding and its impact on city services.,World,FALSE,"Reasoning: The article discusses public transit funding and its impact on city services.
+Answer: World",FALSE
+30,Mighty Ortiz makes sure Sox can rest easy,Sports,"The article discusses a baseball player's performance and personal life, focusing on his family",Sports,TRUE,"Reasoning: The article discusses a baseball player's performance and personal life, focusing on his family
+Answer: Sports",TRUE
+6452,Mounties left in dark by U.S. on deportation of Syrian-born Canadian (Canadian Press),World,"The article discusses a deportation case involving a Canadian citizen, highlighting the complexities of immigration",World,TRUE,"Reasoning: The article discusses a deportation case involving a Canadian citizen, highlighting the complexities of immigration
+Answer: World",TRUE
+2496,"NFL Postpones Miami Game, Due to Hurricane Jeanne",Sports,The article discusses a sports event affected by a natural disaster.,Sports,FALSE,"Reasoning: The article discusses a sports event affected by a natural disaster.
+Answer: Sports",TRUE
+5666,Beckham returns to England squad for Spain game,Sports,The article discusses a soccer player returning to the England squad for a match against Spain,Sports,TRUE,"Reasoning: The article discusses a soccer player returning to the England squad for a match against Spain
+Answer: Sports",TRUE
+3863,Delta Sees Much Wider 3rd-Qtr Loss,Business,The article discusses financial performance and stock market impact.,Business,FALSE,"Reasoning: The article discusses financial performance and stock market impact.
+Answer: Business",TRUE
+3985,The Brains Behind AI,Sci/Tech,The article discusses the development of artificial intelligence and machine learning.,Sci/Tech,FALSE,"Reasoning: The article discusses the development of artificial intelligence and machine learning.
+Answer: Technology",TRUE
+6232,Skulls Trojan keelhauls Symbian phones,Sci/Tech,The article discusses malware targeting mobile devices.,Sci/Tech,FALSE,"Reasoning: The article discusses malware targeting mobile devices.
+Answer: Technology",TRUE
+2186,"US star slams sweet-rustlin', phone beepin' theatre crowd (AFP)",Sci/Tech,"The article discusses audience behavior during a theatrical performance, focusing on the impact of mobile",Sci/Tech,TRUE,"Reasoning: The article discusses audience behavior during a theatrical performance, focusing on the impact of mobile
+Answer: Technology",TRUE
+2981,Packers lose Flanagan for the season,Sports,"The article discusses a sports performance and injury, focusing on a professional football player's",Sports,TRUE,"Reasoning: The article discusses a sports performance and injury, focusing on a professional football player's
+Answer: Sports",TRUE
+5870,Google stock falls as share lockups expire,Business,The article discusses the stock performance of a technology company.,Sci/Tech,FALSE,"Reasoning: The article discusses the stock performance of a technology company.
+Answer: Technology",FALSE
+4185,Tabbed Browsing Flaws Detected,Sci/Tech,"The article discusses a security flaw in a popular browsing feature, which falls under the",Sci/Tech,TRUE,"Reasoning: The article discusses a security flaw in a popular browsing feature, which falls under the
+Answer: Technology",TRUE
+6737,Moya says he #39;ll beat Roddick on Friday,Sports,The article discusses a tennis match between two players.,Sports,FALSE,"Reasoning: The article discusses a tennis match between two players.
+Answer: Sports",TRUE
+958,Novell reshuffles biz for Linux focus,Sci/Tech,The article discusses the restructuring of a technology company to focus on Linux and identity management,Sci/Tech,TRUE,"Reasoning: The article discusses the restructuring of a technology company to focus on Linux and identity management
+Answer: Technology",TRUE
+6571,Myskina caps magnificent year for Russia,Sports,The article discusses a tennis player's performance and the country's first Fed Cup title,Sports,TRUE,"Reasoning: The article discusses a tennis player's performance and the country's first Fed Cup title
+Answer: Sports",TRUE
+7471,Broadband charges set to tumble,Business,The article discusses the cost of broadband internet access and the potential for it to fall,Sci/Tech,TRUE,"Reasoning: The article discusses the cost of broadband internet access and the potential for it to fall
+Answer: Technology",FALSE
+7041,Google Founders Interviewed by Barbara Walters,Sci/Tech,"The article discusses the interview of Google's founders by Barbara Walters, focusing on the",Business,TRUE,"Reasoning: The article discusses the interview of Google's founders by Barbara Walters, focusing on the
+Answer: Business",FALSE
+1741,"Champions League: Arsenal 1, PSV Eindhoven 0",Sports,The article discusses a soccer match between Arsenal and PSV Eindhoven in the Champions,Sports,TRUE,"Reasoning: The article discusses a soccer match between Arsenal and PSV Eindhoven in the Champions
+Answer: Sports",TRUE
+3994,Storage Networking World Highlights,Sci/Tech,The article discusses the latest trends and developments in the storage networking industry.,Sci/Tech,FALSE,"Reasoning: The article discusses the latest trends and developments in the storage networking industry.
+Answer: Technology",TRUE
+3211,Israel Says It Attacked Islamic Jihad Leader (Reuters),World,The article discusses a military operation and a political conflict.,World,FALSE,"Reasoning: The article discusses a military operation and a political conflict.
+Answer: World",TRUE
+3927,Rocket wills Astros to win,Sports,The article discusses a sports event and the performance of a professional athlete.,Sports,FALSE,"Reasoning: The article discusses a sports event and the performance of a professional athlete.
+Answer: Sports",TRUE
+5806,Rebels Attack in Central Iraq and the North,World,The article discusses military operations and insurgent activity in Iraq.,World,FALSE,"Reasoning: The article discusses military operations and insurgent activity in Iraq.
+Answer: World",TRUE
+1115,The Russians are back,Sports,The article discusses a sports event and the performance of a team.,Sports,FALSE,"Reasoning: The article discusses a sports event and the performance of a team.
+Answer: Sports",TRUE
+3264,AMD Sheds Light on Dual-Core Plans,Sci/Tech,The article discusses the release of new AMD chips with dual-core technology.,Sci/Tech,FALSE,"Reasoning: The article discusses the release of new AMD chips with dual-core technology.
+Answer: Technology",TRUE
+3151,Brewers Officially Introduce Team Buyer (AP),Sports,The article discusses a sports team's ownership change.,Sports,FALSE,"Reasoning: The article discusses a sports team's ownership change.
+Answer: Sports",TRUE
+2718,China Wins Paralympics,Sports,The article discusses the Paralympics and China's dominance in the event.,World,FALSE,"Reasoning: The article discusses the Paralympics and China's dominance in the event.
+Answer: World",FALSE
+2046,Sloppy win suits Badgers,Sports,The article discusses a college football game.,Sports,FALSE,"Reasoning: The article discusses a college football game.
+Answer: Sports",TRUE
+3303,Gazza goes back to school,Sports,The article discusses a professional footballer's decision to return to school to pursue a,Sports,TRUE,"Reasoning: The article discusses a professional footballer's decision to return to school to pursue a
+Answer: Sports",TRUE
+714,Jacobson Lifts Ryder Cup Hopes with Sparkling 65,Sports,The article discusses golf performance in a professional tournament.,Sports,FALSE,"Reasoning: The article discusses golf performance in a professional tournament.
+Answer: Sports",TRUE
+4092,"Haas, Dent win openers at Madrid Masters",Sports,The article discusses tennis players advancing to the second round of a tournament.,Sports,FALSE,"Reasoning: The article discusses tennis players advancing to the second round of a tournament.
+Answer: Sports",TRUE
+5898,Australia comdemns apparent killing of aid worker in Iraq,World,The article discusses international relations and human rights violations.,World,FALSE,"Reasoning: The article discusses international relations and human rights violations.
+Answer: World",TRUE
+7288,Coleman Enjoys Fulhams Battling Display,Sports,The article discusses a football match between Fulham and Manchester United.,Sports,FALSE,"Reasoning: The article discusses a football match between Fulham and Manchester United.
+Answer: Sports",TRUE
+5233,union halts vote on grocers #39; offer,Business,The article discusses a labor dispute between grocery workers and their employers.,Business,FALSE,"Reasoning: The article discusses a labor dispute between grocery workers and their employers.
+Answer: Business",TRUE
+6633,"Car Bomb North of Baghdad Kills 7, Wounds 19 (Reuters)",World,The article discusses a terrorist attack in Iraq.,World,FALSE,"Reasoning: The article discusses a terrorist attack in Iraq.
+Answer: World",TRUE
+5176,Update 3: Sears #39; Stock Surge After Firm Buys Stake,Business,The article discusses a stock market event involving a real estate investment trust and a department,Business,TRUE,"Reasoning: The article discusses a stock market event involving a real estate investment trust and a department
+Answer: Business",TRUE
+3670,Hostage-taker snubs rescue team,World,"The article discusses a hostage situation and the actions of a militant leader, which falls",World,TRUE,"Reasoning: The article discusses a hostage situation and the actions of a militant leader, which falls
+Answer: World",TRUE
+892,Bellhorn makes plenty of noise: Big,Sports,The article discusses a baseball player's performance and statistics.,Sports,FALSE,"Reasoning: The article discusses a baseball player's performance and statistics.
+Answer: Sports",TRUE
+6070,American Fare Cuts Presage Price War,Business,The article discusses airline fare cuts and potential price wars.,Business,FALSE,"Reasoning: The article discusses airline fare cuts and potential price wars.
+Answer: Business",TRUE
+7298,Firefox Turns Up The Browser War Heat,Sci/Tech,"The article discusses the growth of Firefox, a web browser, and its impact on",Sci/Tech,TRUE,"Reasoning: The article discusses the growth of Firefox, a web browser, and its impact on
+Answer: Technology",TRUE
+4126,"NETS 96, BOBCATS 89 Nets Win but They Still Look Out of Sorts",Sports,The article discusses a basketball game between the Nets and the Bobcats.,Sports,FALSE,"Reasoning: The article discusses a basketball game between the Nets and the Bobcats.
+Answer: Sports",TRUE
+3479,MPAA asks Supreme Court to rule on P-to-P cases,Sci/Tech,The article discusses copyright law and peer-to-peer file sharing networks.,Sci/Tech,FALSE,"Reasoning: The article discusses copyright law and peer-to-peer file sharing networks.
+Answer: Technology",TRUE
+6424,Cordio paves the way,Sports,The article discusses a sports team's performance and the impact of a loss on their,Sports,TRUE,"Reasoning: The article discusses a sports team's performance and the impact of a loss on their
+Answer: Sports",TRUE
+7448,Wade drives Heat over Wizards,Sports,The article discusses a basketball game between the Miami Heat and the Washington Wizards.,Sports,FALSE,"Reasoning: The article discusses a basketball game between the Miami Heat and the Washington Wizards.
+Answer: Sports",TRUE
+7205,Australia Babcock  amp; Brown To Pursue Listed Investment Co,Business,The article discusses a company raising funds for an investment company.,Business,FALSE,"Reasoning: The article discusses a company raising funds for an investment company.
+Answer: Business",TRUE
+7408,Peacekeepers fire on troops at river-border,World,The article discusses military operations and international relations.,World,FALSE,"Reasoning: The article discusses military operations and international relations.
+Answer: World",TRUE
+6794,"US Stocks Flat;Investors Await Intel,Jobs",Business,"The article discusses the performance of a professional sports team, specifically the Kansas City Chiefs",Sports,TRUE,"Reasoning: The article discusses the performance of a professional sports team, specifically the Kansas City Chiefs
+Answer: Sports",FALSE
+5952,UN council arrives in Nairobi,World,The article discusses international affairs and conflicts in Sudan.,World,FALSE,"Reasoning: The article discusses international affairs and conflicts in Sudan.
+Answer: World",TRUE
+6614,Toshiba wins HD DVD support,Sci/Tech,The article discusses the support for a new high-definition DVD format.,Sci/Tech,FALSE,"Reasoning: The article discusses the support for a new high-definition DVD format.
+Answer: Technology",TRUE
+6079,Microsoft warns Asian governments of potential Linux lawsuits,Sci/Tech,The article discusses Microsoft's potential legal action against Asian governments for using Linux.,Business,FALSE,"Reasoning: The article discusses Microsoft's potential legal action against Asian governments for using Linux.
+Answer: Business",FALSE
+6567,More buyers choose artificial,Business,The article discusses the preference for artificial Christmas trees over natural ones.,World,FALSE,"Reasoning: The article discusses the preference for artificial Christmas trees over natural ones.
+Answer: World",FALSE
+7214,Arsenal only manage draw,Sports,The article discusses a sports event and player performance.,Sports,FALSE,"Reasoning: The article discusses a sports event and player performance.
+Answer: Sports",TRUE
+4339,Harrowing footage shows Hassan pleading for her life,World,The article discusses a kidnapping incident involving a British aid worker.,World,FALSE,"Reasoning: The article discusses a kidnapping incident involving a British aid worker.
+Answer: World",TRUE
+5048,Markets Celebrate Bush Victory,Business,The article discusses political events and the impact of the election on the stock market.,World,FALSE,"Reasoning: The article discusses political events and the impact of the election on the stock market.
+Answer: World",FALSE
+794,Olympics-U.S. Women Show Men How to Win Gold,Sports,The article discusses the U.S. women's basketball team's performance and how it,Sports,TRUE,"Reasoning: The article discusses the U.S. women's basketball team's performance and how it
+Answer: Sports",TRUE
+1157,Hezbollah rejects abolition call,World,"The article discusses political and international affairs, focusing on the rejection of a UN call",World,TRUE,"Reasoning: The article discusses political and international affairs, focusing on the rejection of a UN call
+Answer: World",TRUE
+5172,Action Game 'Halo 2' Sold Early on EBay (AP),Sci/Tech,The article discusses the sale of early copies of a video game.,Sci/Tech,FALSE,"Reasoning: The article discusses the sale of early copies of a video game.
+Answer: Technology",TRUE
+7207,NASA Chief Applies for Job at LSU (AP),Sci/Tech,The article discusses a high-ranking NASA official applying for a job at a university.,World,FALSE,"Reasoning: The article discusses a high-ranking NASA official applying for a job at a university.
+Answer: World",FALSE
+1799,GM Plans to Use Woods More Creatively (AP),Sports,"The article discusses a sports performance and a company's strategy, but the focus is",Sports,TRUE,"Reasoning: The article discusses a sports performance and a company's strategy, but the focus is
+Answer: Sports",TRUE
+3121,SpaceShipOne Wins X Prize,Sci/Tech,The article discusses a space-related achievement.,Sci/Tech,FALSE,"Reasoning: The article discusses a space-related achievement.
+Answer: Technology",TRUE
+6196,Sugar Shane Not so Sweet,Sports,The article discusses a boxing match between two boxers.,Sports,FALSE,"Reasoning: The article discusses a boxing match between two boxers.
+Answer: Sports",TRUE
+4534,RBI hikes repo rate by 25bps,Business,The article discusses monetary policy and interest rates.,Business,FALSE,"Reasoning: The article discusses monetary policy and interest rates.
+Answer: Business",TRUE
+6265,McCartney to headline Super Bowl halftime in  #39;05,Sports,The article discusses a music performance at a major sporting event.,Sports,FALSE,"Reasoning: The article discusses a music performance at a major sporting event.
+Answer: Sports",TRUE
+2269,MLS MVP Preki Undergoes Ankle Surgery (AP),Sports,The article discusses a professional soccer player's injury and its impact on their season.,Sports,FALSE,"Reasoning: The article discusses a professional soccer player's injury and its impact on their season.
+Answer: Sports",TRUE
+1981,US jets hammer Iraqi insurgents as deadly bombings rock Baghdad,World,The article discusses military operations and casualties in Iraq.,World,FALSE,"Reasoning: The article discusses military operations and casualties in Iraq.
+Answer: World",TRUE
+3298,Plutonium: rising terror threat,World,"The article discusses nuclear weapons and their potential use, which falls under the category of",World,TRUE,"Reasoning: The article discusses nuclear weapons and their potential use, which falls under the category of
+Answer: World",TRUE
+371,More Newcastle United Stories,Sports,The article discusses a sports-related story about a professional footballer's performance.,Sports,FALSE,"Reasoning: The article discusses a sports-related story about a professional footballer's performance.
+Answer: Sports",TRUE
+6779,Reed on track despite science outlook,Business,"The article discusses the performance of a pharmaceutical company and its earnings growth, which falls",Business,TRUE,"Reasoning: The article discusses the performance of a pharmaceutical company and its earnings growth, which falls
+Answer: Business",TRUE
+6373,Streamlined Cable TV in a Card,Sci/Tech,The article discusses the introduction of a new technology in the cable TV industry.,Sci/Tech,FALSE,"Reasoning: The article discusses the introduction of a new technology in the cable TV industry.
+Answer: Technology",TRUE
+4672,Remains of New Species of Hobbit-Sized Human Found,Sci/Tech,"The article discusses the discovery of a new species of human, which falls under the",World,TRUE,"Reasoning: The article discusses the discovery of a new species of human, which falls under the
+Answer: World",FALSE
+3804,Yao Thrills Capacity Crowd at First China NBA Game (Reuters),Sports,The article discusses basketball and a professional sports event.,Sports,FALSE,"Reasoning: The article discusses basketball and a professional sports event.
+Answer: Sports",TRUE
+1289,"Chargers to start Brees in Houston, beyond",Sports,"The article discusses a professional football team's starting lineup and performance, focusing on a",Sports,TRUE,"Reasoning: The article discusses a professional football team's starting lineup and performance, focusing on a
+Answer: Sports",TRUE
+1539,Polish PM Tries to Head Off Dispute Over WW2 Claims,World,The article discusses historical disputes and compensation for World War II losses.,World,FALSE,"Reasoning: The article discusses historical disputes and compensation for World War II losses.
+Answer: World",TRUE
+3352,Statement by Airbus on the US Government for formal consultations &lt;b&gt;...&lt;/b&gt;,Business,The article discusses Airbus's support for European Commission actions regarding government support.,Business,FALSE,"Reasoning: The article discusses Airbus's support for European Commission actions regarding government support.
+Answer: Business",TRUE
+2929,Threat of Extinction Looms Over Larger Species,Sci/Tech,The article discusses the potential vulnerability of large species to extinction due to their size.,World,FALSE,"Reasoning: The article discusses the potential vulnerability of large species to extinction due to their size.
+Answer: World",FALSE
+4453,Dozens of Iraqi soldiers found executed,World,"The article discusses the execution of Iraqi soldiers, which is a news item related to",World,TRUE,"Reasoning: The article discusses the execution of Iraqi soldiers, which is a news item related to
+Answer: World",TRUE
+2387,"In Indonesia, Businesses Hopeful After Election",World,"The article discusses business leaders' expectations for a new president in Indonesia, focusing on",Business,TRUE,"Reasoning: The article discusses business leaders' expectations for a new president in Indonesia, focusing on
+Answer: Business",FALSE
+3258,Fujitsu to announce Nocona-based servers,Sci/Tech,The article discusses the unveiling of new server products by a Japanese technology company.,Sci/Tech,FALSE,"Reasoning: The article discusses the unveiling of new server products by a Japanese technology company.
+Answer: Technology",TRUE
+3301,Sudan agrees peace plan after Blair sets deadline,World,The article discusses international relations and peace negotiations.,World,FALSE,"Reasoning: The article discusses international relations and peace negotiations.
+Answer: World",TRUE
+4309,Citigroup's Ex-Exec May Face SEC Action,Business,"The article discusses a former executive facing potential SEC action, which is related to corporate",Business,TRUE,"Reasoning: The article discusses a former executive facing potential SEC action, which is related to corporate
+Answer: Business",TRUE
+3448,BA hikes oil surcharge by up to 8 per ticket,Business,The article discusses the impact of rising oil prices on airlines.,Business,FALSE,"Reasoning: The article discusses the impact of rising oil prices on airlines.
+Answer: Business",TRUE
+2742,Business Glance,Business,The article discusses a financial performance of a beverage company.,Business,FALSE,"Reasoning: The article discusses a financial performance of a beverage company.
+Answer: Business",TRUE
+877,Still no beef resolution after latest talks,Business,The article discusses international trade and agricultural policies.,World,FALSE,"Reasoning: The article discusses international trade and agricultural policies.
+Answer: World",FALSE
+2664,US forces bomb Falluja,World,The article discusses military operations and the conflict in Iraq.,World,FALSE,"Reasoning: The article discusses military operations and the conflict in Iraq.
+Answer: World",TRUE
+5918,Grid bids to save the world,Sci/Tech,The article discusses a scientific project using personal computers to search for extraterrestrial intelligence,Sci/Tech,TRUE,"Reasoning: The article discusses a scientific project using personal computers to search for extraterrestrial intelligence
+Answer: Technology",TRUE
+3834,Jewish state fears world isolation,World,The article discusses the potential isolation of Israel in the coming decade.,World,FALSE,"Reasoning: The article discusses the potential isolation of Israel in the coming decade.
+Answer: World",TRUE
+2274,Sharon Says Gaza Evacuation Set for 2005 (AP),World,"The article discusses the evacuation of the Gaza Strip, which is a geopolitical event.",World,FALSE,"Reasoning: The article discusses the evacuation of the Gaza Strip, which is a geopolitical event.
+Answer: World",TRUE
+6937,China's Lenovo to buy IBM's PC business,Sci/Tech,The article discusses a major business acquisition in the technology sector.,Business,FALSE,"Reasoning: The article discusses a major business acquisition in the technology sector.
+Answer: Business",FALSE
+4063,"Candidates Spar on Iraq, Terrorism War",World,The article discusses political candidates debating on foreign policy issues.,World,FALSE,"Reasoning: The article discusses political candidates debating on foreign policy issues.
+Answer: World",TRUE
+4602,UPDATE 1-Bayern rein in Wolfsburg with Pizarro double,Sports,"The article discusses a soccer match between two German football clubs, Bayern Munich and Wol",Sports,TRUE,"Reasoning: The article discusses a soccer match between two German football clubs, Bayern Munich and Wol
+Answer: Sports",TRUE
+2780,Will iTunes ever make a lot of money for Apple?,Sci/Tech,"The article discusses the profitability of iTunes, which is related to business and finance.",Business,FALSE,"Reasoning: The article discusses the profitability of iTunes, which is related to business and finance.
+Answer: Business",FALSE
+4098,"Greenspan: Debt, home prices not dangerous",Sci/Tech,"The article discusses the Federal Reserve Chairman's opinion on debt and home prices, focusing",Business,TRUE,"Reasoning: The article discusses the Federal Reserve Chairman's opinion on debt and home prices, focusing
+Answer: Business",FALSE
+1745,"In Retaken Iraqi City, Perils Lurk",World,The article discusses military operations and the capture of a city.,World,FALSE,"Reasoning: The article discusses military operations and the capture of a city.
+Answer: World",TRUE
+7126,UK browser claims Phishing victory,Sci/Tech,The article discusses a new browser feature that helps users identify phishing attempts.,Sci/Tech,FALSE,"Reasoning: The article discusses a new browser feature that helps users identify phishing attempts.
+Answer: Technology",TRUE
+7231,Fiat and General Motors to square up in Switzerland,Business,The article discusses business negotiations between two major automotive companies.,Business,FALSE,"Reasoning: The article discusses business negotiations between two major automotive companies.
+Answer: Business",TRUE
+993,"Moscow Rail Station Evacuated on Bomb Threat, Interfax Says",World,The article discusses a bomb threat at a railway station in Moscow.,World,FALSE,"Reasoning: The article discusses a bomb threat at a railway station in Moscow.
+Answer: World",TRUE
+1173,Tigers celebrating after Beavers don #39;t get their kicks,Sports,The article discusses a sports event and the emotions of the players.,Sports,FALSE,"Reasoning: The article discusses a sports event and the emotions of the players.
+Answer: Sports",TRUE
+5096,Shaq turns up heat in first outing with Miami,Sports,The article discusses basketball player Shaquille O'Neal's performance with the Miami,Sports,TRUE,"Reasoning: The article discusses basketball player Shaquille O'Neal's performance with the Miami
+Answer: Sports",TRUE
+7437,Sudan to Stop Fighting if Rebels Withdraw (AP),World,The article discusses political negotiations and military operations in Sudan.,World,FALSE,"Reasoning: The article discusses political negotiations and military operations in Sudan.
+Answer: World",TRUE
+2294,Researchers Study Plastics From Feathers (AP),Sci/Tech,The article discusses the use of feathers and soy protein in the production of environmentally friendly,Sci/Tech,TRUE,"Reasoning: The article discusses the use of feathers and soy protein in the production of environmentally friendly
+Answer: Technology",TRUE
+1787,Hughes allowed to speak to Rovers,Sports,The article discusses a sports-related event involving a football manager.,Sports,FALSE,"Reasoning: The article discusses a sports-related event involving a football manager.
+Answer: Sports",TRUE
+4358,82 still missing in Chinese mine blast,World,The article discusses a mining accident and rescue efforts.,World,FALSE,"Reasoning: The article discusses a mining accident and rescue efforts.
+Answer: World",TRUE
+3491,"Earnhardt: Take money, not points",Sports,"The article discusses NASCAR and driver behavior, focusing on sports and racing.",Sports,FALSE,"Reasoning: The article discusses NASCAR and driver behavior, focusing on sports and racing.
+Answer: Sports",TRUE
+7533,"Pedro, GM welcome challenge that awaits",Sports,The article discusses a sports performance and the impact it has on a city.,Sports,FALSE,"Reasoning: The article discusses a sports performance and the impact it has on a city.
+Answer: Sports",TRUE
+7160,Acquittal Boosts Berlusconi Ahead of Vote (AP),World,The article discusses political corruption charges against a prominent Italian politician.,World,FALSE,"Reasoning: The article discusses political corruption charges against a prominent Italian politician.
+Answer: World",TRUE
+2856,"Baghdad Bombings Kill One US Soldier, Wound 13",World,The article discusses military operations and casualties in Iraq.,World,FALSE,"Reasoning: The article discusses military operations and casualties in Iraq.
+Answer: World",TRUE
+7164,German court rules out Barbie monopoly (AFP),World,The article discusses a legal ruling on a toy company's monopoly.,Business,FALSE,"Reasoning: The article discusses a legal ruling on a toy company's monopoly.
+Answer: Business",FALSE
+5727,"In Taipei, Talk of Arms -- and Amity",World,The article discusses political and economic relations between Taiwan and mainland China.,World,FALSE,"Reasoning: The article discusses political and economic relations between Taiwan and mainland China.
+Answer: World",TRUE
+7232,Oracle to Acquire PeopleSoft,Sci/Tech,The article discusses a major corporate acquisition in the technology sector.,Business,FALSE,"Reasoning: The article discusses a major corporate acquisition in the technology sector.
+Answer: Business",FALSE
+580,UN says Afghan vote can legitimise postwar scene (AFP),World,The article discusses international affairs and the legitimacy of a post-war election in Afghanistan.,World,FALSE,"Reasoning: The article discusses international affairs and the legitimacy of a post-war election in Afghanistan.
+Answer: World",TRUE
+1464,Ivan devastates Grenada,World,The article discusses a natural disaster and its impact on Grenada.,World,FALSE,"Reasoning: The article discusses a natural disaster and its impact on Grenada.
+Answer: World",TRUE
+6767,India's low-cost airline eyes business travel (AFP),World,The article discusses the business operations of a low-cost airline and its plans for expansion,Business,TRUE,"Reasoning: The article discusses the business operations of a low-cost airline and its plans for expansion
+Answer: Business",FALSE
+1953,Nalbandian Is Stunned at the Chica Open,Sports,The article discusses a tennis match and player performance.,Sports,FALSE,"Reasoning: The article discusses a tennis match and player performance.
+Answer: Sports",TRUE
+1927,Two hurricanes = two deductibles,Business,The article discusses insurance deductibles and hurricane damage.,World,FALSE,"Reasoning: The article discusses insurance deductibles and hurricane damage.
+Answer: World",FALSE
+5331,VoIP firm ties rebate deal to Wi-Fi router,Sci/Tech,"The article discusses the use of VoIP technology with a Wi-Fi router, which",Sci/Tech,TRUE,"Reasoning: The article discusses the use of VoIP technology with a Wi-Fi router, which
+Answer: Technology",TRUE
+5011,Sabotage halts Iraq oil exports from north,World,"The article discusses oil exports and pipelines, which are related to international affairs and politics",World,TRUE,"Reasoning: The article discusses oil exports and pipelines, which are related to international affairs and politics
+Answer: World",TRUE
+4629,Baseball-Red Sox on Brink of World Series Victory,Sports,The article discusses a baseball game and the Boston Red Sox's potential World Series victory,Sports,TRUE,"Reasoning: The article discusses a baseball game and the Boston Red Sox's potential World Series victory
+Answer: Sports",TRUE
+1112,"First Albany cuts target for Intel, keeps  #39;buy #39; rating",Business,The article discusses stock performance and financial metrics.,Business,FALSE,"Reasoning: The article discusses stock performance and financial metrics.
+Answer: Business",TRUE
+5021,AOL Is Said to Plan 700 Layoffs,Business,The article discusses layoffs within a large corporation.,Business,FALSE,"Reasoning: The article discusses layoffs within a large corporation.
+Answer: Business",TRUE
+5026,Oil firms above \$50 as Bush nears win,Business,The article discusses the impact of the US election on oil prices.,World,FALSE,"Reasoning: The article discusses the impact of the US election on oil prices.
+Answer: World",FALSE
+6923,Real eager to silence doubting supporters,Sports,The article discusses a sports event and the team's performance.,Sports,FALSE,"Reasoning: The article discusses a sports event and the team's performance.
+Answer: Sports",TRUE
+515,Iraqi Guardsmen Ring Najaf Shrine,World,The article discusses military operations and the capture of a holy site.,World,FALSE,"Reasoning: The article discusses military operations and the capture of a holy site.
+Answer: World",TRUE
+5951,Treasuries Mount Rally Despite Inflation,Business,The article discusses financial markets and bond prices.,Business,FALSE,"Reasoning: The article discusses financial markets and bond prices.
+Answer: Business",TRUE
+3337,Sports Calendar,Sports,The article discusses a sports event and league.,Sports,FALSE,"Reasoning: The article discusses a sports event and league.
+Answer: Sports",TRUE
+4666,Are Cheaper Flat-Panel TVs On The Way? (PC World),Sci/Tech,The article discusses the potential for cheaper flat-panel TVs in the future.,Sci/Tech,FALSE,"Reasoning: The article discusses the potential for cheaper flat-panel TVs in the future.
+Answer: Technology",TRUE
+6802,"Earth's Solar System Shaped by Brush with Star, Astronomers Say (SPACE.com)",Sci/Tech,The article discusses the formation of the solar system and its impact on planetary systems.,World,FALSE,"Reasoning: The article discusses the formation of the solar system and its impact on planetary systems.
+Answer: World",FALSE
+3798,Transport strike hits Netherlands,Business,The article discusses a transportation strike and its impact on public transport in the Netherlands.,World,FALSE,"Reasoning: The article discusses a transportation strike and its impact on public transport in the Netherlands.
+Answer: World",FALSE
+4626,Paterno #39;s real tragedy may be not knowing when to go,Sports,The article discusses a historical event and its impact on a famous figure's life.,World,FALSE,"Reasoning: The article discusses a historical event and its impact on a famous figure's life.
+Answer: World",FALSE
+3750,"Israel Arrests Bombing Suspect, Kills 4 Militants (Reuters)",World,The article discusses a terrorist attack and its aftermath.,World,FALSE,"Reasoning: The article discusses a terrorist attack and its aftermath.
+Answer: World",TRUE
+1100,Third Month of Slow Sales for Retailers,Business,The article discusses retail sales and the back-to-school shopping season.,Business,FALSE,"Reasoning: The article discusses retail sales and the back-to-school shopping season.
+Answer: Business",TRUE
+5996,Sanpaolo and Dexia in merger talks By Reuters - November 18 2004 &lt;b&gt;...&lt;/b&gt;,Business,The article discusses financial institutions and potential mergers.,Business,FALSE,"Reasoning: The article discusses financial institutions and potential mergers.
+Answer: Business",TRUE
+4748,Kiwis heading for big win,Sports,The article discusses a cricket match between New Zealand and Bangladesh.,Sports,FALSE,"Reasoning: The article discusses a cricket match between New Zealand and Bangladesh.
+Answer: Sports",TRUE
+4621,Indonesia at a crossroad,World,"The article discusses a political and social situation in Indonesia, focusing on the country's",World,TRUE,"Reasoning: The article discusses a political and social situation in Indonesia, focusing on the country's
+Answer: World",TRUE
+5928,Arafat was not poisoned,World,"The article discusses a medical condition and its cause, which falls under the category of",World,TRUE,"Reasoning: The article discusses a medical condition and its cause, which falls under the category of
+Answer: World",TRUE
+6117,Gleaning Insights From Berkshire,Business,The article discusses financial investments and stock market performance.,Business,FALSE,"Reasoning: The article discusses financial investments and stock market performance.
+Answer: Business",TRUE
+7189,Delaney keen to  quot;put things right quot;,Sports,The article discusses a football match between two teams in the Midlands region of England.,Sports,FALSE,"Reasoning: The article discusses a football match between two teams in the Midlands region of England.
+Answer: Sports",TRUE
+1425,Blast Hits Australian Embassy in Jakarta,World,The article discusses a terrorist attack on a diplomatic facility.,World,FALSE,"Reasoning: The article discusses a terrorist attack on a diplomatic facility.
+Answer: World",TRUE
+5302,#39;Poison pill #39; just in case,Business,The article discusses corporate governance and stockholder rights plans.,Business,FALSE,"Reasoning: The article discusses corporate governance and stockholder rights plans.
+Answer: Business",TRUE
+730,Now It #39;s Official: Economy Shrunk,Business,The article discusses economic indicators and growth rates.,World,FALSE,"Reasoning: The article discusses economic indicators and growth rates.
+Answer: World",FALSE
+7551,Robinho #39;s mother releaased by kidnappers,Sports,The article discusses a sports-related incident involving a soccer player and his family.,Sports,FALSE,"Reasoning: The article discusses a sports-related incident involving a soccer player and his family.
+Answer: Sports",TRUE
+4461,UPDATE 2-Manchester United calls off bid talks with Glazer,Sports,The article discusses a sports-related event involving a soccer club and a sports tycoon,Sports,TRUE,"Reasoning: The article discusses a sports-related event involving a soccer club and a sports tycoon
+Answer: Sports",TRUE
+5730,"ONGC, Cairn Energy decide to team up",Business,"The article discusses oil exploration and production, which falls under the category of Business.",Business,FALSE,"Reasoning: The article discusses oil exploration and production, which falls under the category of Business.
+Answer: Business",TRUE
+5714,NFL Game Summary - Detroit at Jacksonville,Sports,The article discusses a football game between the Detroit and Jacksonville teams.,Sports,FALSE,"Reasoning: The article discusses a football game between the Detroit and Jacksonville teams.
+Answer: Sports",TRUE
+7530,Five Killed in Al Qaeda Jailbreak in Kabul,World,The article discusses a terrorist attack in Afghanistan.,World,FALSE,"Reasoning: The article discusses a terrorist attack in Afghanistan.
+Answer: World",TRUE
+4341,Bush signs \$136 billion tax-cut bill with no fanfare,Business,"The article discusses the signing of a tax-cut bill by the President, which is",Business,TRUE,"Reasoning: The article discusses the signing of a tax-cut bill by the President, which is
+Answer: Business",TRUE
+6916,ESPN Fantasy Games,Sports,"The article discusses fantasy sports, which falls under the Business category.",Business,FALSE,"Reasoning: The article discusses fantasy sports, which falls under the Business category.
+Answer: Business",FALSE
+5976,"New York Unveils Last, Best Bid to Gain the Olympics in 2012",Sports,The article discusses the bid for the 2012 Olympics in New York,World,TRUE,"Reasoning: The article discusses the bid for the 2012 Olympics in New York
+Answer: World",FALSE
+6707,Unprotected PCs Fall To Hacker Bots In Just Four Minutes,Sci/Tech,"The article discusses the vulnerability of unprotected PCs to hacker bots, focusing on cybersecurity and",Sci/Tech,TRUE,"Reasoning: The article discusses the vulnerability of unprotected PCs to hacker bots, focusing on cybersecurity and
+Answer: Technology",TRUE
+7523,Panasonic Races to Meet Plasma Demand,Sci/Tech,The article discusses the expansion of production to meet the demand for plasma TVs.,Sci/Tech,FALSE,"Reasoning: The article discusses the expansion of production to meet the demand for plasma TVs.
+Answer: Technology",TRUE
+5554,Deadly Explosion Hits Central Baghdad,World,"The article discusses a deadly explosion in Baghdad, which falls under the category of World",World,TRUE,"Reasoning: The article discusses a deadly explosion in Baghdad, which falls under the category of World
+Answer: World",TRUE
+5526,Red Hat opens office in China,Sci/Tech,"The article discusses a technology company opening an office in China, focusing on business and",Business,TRUE,"Reasoning: The article discusses a technology company opening an office in China, focusing on business and
+Answer: Business",FALSE
+153,Hamm hopes to get on a roll,Sports,The article discusses a gymnastics performance at the Olympics.,Sports,FALSE,"Reasoning: The article discusses a gymnastics performance at the Olympics.
+Answer: Sports",TRUE
+1507,Turkey unlikely to join EU before 2015: commissioner Verheugen (AFP),World,The article discusses Turkey's potential EU membership timeline.,World,FALSE,"Reasoning: The article discusses Turkey's potential EU membership timeline.
+Answer: World",TRUE
+2457,Ichiro Makes Run at Historic Record,Sports,The article discusses a baseball player's performance and record-breaking achievement.,Sports,FALSE,"Reasoning: The article discusses a baseball player's performance and record-breaking achievement.
+Answer: Sports",TRUE
+107,Stocks Climb on Drop in Consumer Prices,World,The article discusses the impact of falling gasoline prices on consumer behavior and the stock market,Business,TRUE,"Reasoning: The article discusses the impact of falling gasoline prices on consumer behavior and the stock market
+Answer: Business",FALSE
+5405,Crude oil prices fall to their lowest level in seven weeks,Business,The article discusses the price of crude oil and its impact on the global economy.,World,FALSE,"Reasoning: The article discusses the price of crude oil and its impact on the global economy.
+Answer: World",FALSE
+2101,Young People Practicing Unhealthy Habits,Sci/Tech,"The article discusses smoking, obesity, and poor eating habits among young people, which",World,TRUE,"Reasoning: The article discusses smoking, obesity, and poor eating habits among young people, which
+Answer: World",FALSE
+6264,Israel trial over slain Gaza girl,World,"The article discusses a legal case involving an Israeli military officer and a Palestinian girl,",World,TRUE,"Reasoning: The article discusses a legal case involving an Israeli military officer and a Palestinian girl,
+Answer: World",TRUE
+1950,Qualcomm Raises Earnings Forecast,Business,The article discusses a company's financial performance and earnings forecast.,Business,FALSE,"Reasoning: The article discusses a company's financial performance and earnings forecast.
+Answer: Business",TRUE
+7414,Bush Pledges Strong-Dollar Policy,Business,The article discusses political leadership and international relations.,World,FALSE,"Reasoning: The article discusses political leadership and international relations.
+Answer: World",FALSE
+538,Tiny telescope detects a giant planet,Sci/Tech,"The article discusses the discovery of a giant planet using a telescope, which falls under",Sci/Tech,TRUE,"Reasoning: The article discusses the discovery of a giant planet using a telescope, which falls under
+Answer: Technology",TRUE
+4332,Campaign Spending on Rise in House Races (AP),World,The article discusses political fundraising and campaign spending in House races.,Business,FALSE,"Reasoning: The article discusses political fundraising and campaign spending in House races.
+Answer: Business",FALSE
+3043,New Bomb Blast Wounds 15 in India,World,"The article discusses a terrorist attack in India, which falls under the category of World",World,TRUE,"Reasoning: The article discusses a terrorist attack in India, which falls under the category of World
+Answer: World",TRUE
+7025,IRA Willing to Disarm by Month #39;s End,World,The article discusses the Irish Republican Army's disarmament plan.,World,FALSE,"Reasoning: The article discusses the Irish Republican Army's disarmament plan.
+Answer: World",TRUE
+4295,"In the E.R., Learning to Love the PC",Sci/Tech,The article discusses the use of computers in an emergency room setting.,Sci/Tech,FALSE,"Reasoning: The article discusses the use of computers in an emergency room setting.
+Answer: Technology",TRUE
+7459,N. Korea Economic Sanctions 'One Option'--Japan,World,The article discusses international relations and sanctions against North Korea.,World,FALSE,"Reasoning: The article discusses international relations and sanctions against North Korea.
+Answer: World",TRUE
+6240,Raid in hunt for Afghan hostages,World,The article discusses a military operation in Afghanistan.,World,FALSE,"Reasoning: The article discusses a military operation in Afghanistan.
+Answer: World",TRUE
+2179,Child Abuse Leads to Adult Heart Disease,Sci/Tech,"The article discusses the long-term effects of childhood abuse on adult health, specifically focusing",World,TRUE,"Reasoning: The article discusses the long-term effects of childhood abuse on adult health, specifically focusing
+Answer: World",FALSE
+4456,PITCAIRN TRIAL FINDS 5 OF 7 GUILTY,World,The article discusses a legal trial in a remote island location.,World,FALSE,"Reasoning: The article discusses a legal trial in a remote island location.
+Answer: World",TRUE
+268,Court: File-swapping software not liable for copyright violations,Sci/Tech,The article discusses the legal implications of file-swapping software and copyright violations.,Sci/Tech,FALSE,"Reasoning: The article discusses the legal implications of file-swapping software and copyright violations.
+Answer: Technology",TRUE
+1816,F1 BOSS LOSES COURT CASE,Sports,The article discusses a legal dispute involving a sports figure and the sport's governing body,Sports,TRUE,"Reasoning: The article discusses a legal dispute involving a sports figure and the sport's governing body
+Answer: Sports",TRUE
+2798,Time on a Chip: The Incredible Shrinking Atomic Clock,Sci/Tech,"The article discusses the development of a new type of atomic clock, which is a",Sci/Tech,TRUE,"Reasoning: The article discusses the development of a new type of atomic clock, which is a
+Answer: Technology",TRUE
+11,Group to Propose New High-Speed Wireless Format,Sci/Tech,"The article discusses the development of a new wireless networking standard, which falls under the",Sci/Tech,TRUE,"Reasoning: The article discusses the development of a new wireless networking standard, which falls under the
+Answer: Technology",TRUE
+3648,Subplots abound in rich ALCS,Sports,The article discusses a baseball game between two teams in the American League Championship Series.,Sports,FALSE,"Reasoning: The article discusses a baseball game between two teams in the American League Championship Series.
+Answer: Sports",TRUE
+2251,Pantano replaced by Glock,Sports,The article discusses a change in a sports team's management.,Sports,FALSE,"Reasoning: The article discusses a change in a sports team's management.
+Answer: Sports",TRUE
+2241,Giants creep up in division,Sports,The article discusses a baseball game and player performance.,Sports,FALSE,"Reasoning: The article discusses a baseball game and player performance.
+Answer: Sports",TRUE
+3813,Index: RP institutions among cellar dwellers,Business,The article discusses the effectiveness of public institutions in a country.,World,FALSE,"Reasoning: The article discusses the effectiveness of public institutions in a country.
+Answer: World",FALSE
+1070,Smith setback for Windies,Sports,"The article discusses a sports performance, specifically a record-breaking performance by a player in",Sports,TRUE,"Reasoning: The article discusses a sports performance, specifically a record-breaking performance by a player in
+Answer: Sports",TRUE
+1101,South Koreans Say Secret Work Refined Uranium,World,The article discusses nuclear science and international relations.,Sci/Tech,FALSE,"Reasoning: The article discusses nuclear science and international relations.
+Answer: Technology",FALSE
+5226,Social Security Reform a Boon for Funds?,Business,The article discusses financial and economic policies related to Social Security reform.,Business,FALSE,"Reasoning: The article discusses financial and economic policies related to Social Security reform.
+Answer: Business",TRUE
+2150,Mars gases reveal enticing clues for life,Sci/Tech,"The article discusses the presence of water vapor and methane gas on Mars, which could",World,TRUE,"Reasoning: The article discusses the presence of water vapor and methane gas on Mars, which could
+Answer: World",FALSE
+5203,Surrey poised to sign Harbhajan,Sports,"The article discusses a cricket player signing with a team, which falls under Sports.",Sports,FALSE,"Reasoning: The article discusses a cricket player signing with a team, which falls under Sports.
+Answer: Sports",TRUE
+1870,Ford to Return Electric Cars to Norway (AP),World,"The article discusses the return of electric cars to Norway due to protests, which falls",World,TRUE,"Reasoning: The article discusses the return of electric cars to Norway due to protests, which falls
+Answer: World",TRUE
+347,Salesforce.com 2Q Profit Up Sharply,Sci/Tech,The article discusses the financial performance of a software company.,Business,FALSE,"Reasoning: The article discusses the financial performance of a software company.
+Answer: Business",FALSE
+5691,Where have all the people gone?,Business,The article discusses the impact of outsourcing on the job market and economy.,World,FALSE,"Reasoning: The article discusses the impact of outsourcing on the job market and economy.
+Answer: World",FALSE
+5680,Michigan State Shocks Wisconsin,Sports,The article discusses a college football game between Michigan State and Wisconsin.,Sports,FALSE,"Reasoning: The article discusses a college football game between Michigan State and Wisconsin.
+Answer: Sports",TRUE
+5018,Group E: Arsenal mystery continues,Sports,The article discusses a football match and the outcome of a Champions League match.,Sports,FALSE,"Reasoning: The article discusses a football match and the outcome of a Champions League match.
+Answer: Sports",TRUE
+2644,Vodafone keen on future expansion,Business,The article discusses telecommunications and business strategies.,Business,FALSE,"Reasoning: The article discusses telecommunications and business strategies.
+Answer: Business",TRUE
+679,Yemeni Poet Says He Is al-Qaida Member,World,The article discusses a political figure's involvement with al-Qaida.,World,FALSE,"Reasoning: The article discusses a political figure's involvement with al-Qaida.
+Answer: World",TRUE
+6314,"Cingular to Cut About 7,000 Jobs (Reuters)",Sci/Tech,The article discusses a company's cost-cutting measures and job reductions.,Business,FALSE,"Reasoning: The article discusses a company's cost-cutting measures and job reductions.
+Answer: Business",FALSE
+1010,"Ooh la la, Apple unveils new iMac (SiliconValley.com)",Sci/Tech,The article discusses the launch of a new product by a technology company.,Sci/Tech,FALSE,"Reasoning: The article discusses the launch of a new product by a technology company.
+Answer: Technology",TRUE
+329,Apple Recalls Flaming 15-inch PowerBook G4 Battery,Sci/Tech,The article discusses a safety issue with a product.,Sci/Tech,FALSE,"Reasoning: The article discusses a safety issue with a product.
+Answer: Technology",TRUE
+1814,Sudan Rejects US-Sponsored Darfur Resolution,World,The article discusses international relations and political decisions.,World,FALSE,"Reasoning: The article discusses international relations and political decisions.
+Answer: World",TRUE
+1869,New handheld computer from SONY with electroluminescent display,Sci/Tech,"The article discusses a new handheld computer with an electroluminescent display,",Sci/Tech,TRUE,"Reasoning: The article discusses a new handheld computer with an electroluminescent display,
+Answer: Technology",TRUE
+7522,"Holes Found in Cisco, Veritas, Samba Products (Ziff Davis)",Sci/Tech,The article discusses security vulnerabilities in various products.,Sci/Tech,FALSE,"Reasoning: The article discusses security vulnerabilities in various products.
+Answer: Technology",TRUE
+6534,Titans' McNair Hints at Retiring From NFL (AP),Sports,The article discusses a professional athlete's retirement decision.,Sports,FALSE,"Reasoning: The article discusses a professional athlete's retirement decision.
+Answer: Sports",TRUE
+5370,EU will go it alone on nuclear project if French site bid fails,World,The article discusses the European Union's decision to proceed with a nuclear energy project if,World,TRUE,"Reasoning: The article discusses the European Union's decision to proceed with a nuclear energy project if
+Answer: World",TRUE
+6027,Google Unveils Service for Academics,Sci/Tech,"The article discusses the launch of a new service by Google for academics, focusing on",Sci/Tech,TRUE,"Reasoning: The article discusses the launch of a new service by Google for academics, focusing on
+Answer: Technology",TRUE
+698,Taiwan Rescuers Dig Out 7 Bodies Buried in Landslide,World,The article discusses a natural disaster and rescue efforts in Taiwan.,World,FALSE,"Reasoning: The article discusses a natural disaster and rescue efforts in Taiwan.
+Answer: World",TRUE
+2805,Red Hat acquires AOL #39;s Netscape server software,Sci/Tech,"The article discusses the acquisition of Netscape server software by Red Hat, which is",Sci/Tech,TRUE,"Reasoning: The article discusses the acquisition of Netscape server software by Red Hat, which is
+Answer: Technology",TRUE
+2552,Kim Captures 1-Shot Win at Longs Drugs (AP),Sports,The article discusses a golf tournament.,Sports,FALSE,"Reasoning: The article discusses a golf tournament.
+Answer: Sports",TRUE
+6367,Lions have their work cut out for them against Manning,Sports,The article discusses a professional football player's performance and the quarterback's routine before a,Sports,TRUE,"Reasoning: The article discusses a professional football player's performance and the quarterback's routine before a
+Answer: Sports",TRUE
+7565,Russia shrugs off US court freeze on oil giant Yukos auction,Business,"The article discusses the sale of Yukos, a major oil company, and the",Business,TRUE,"Reasoning: The article discusses the sale of Yukos, a major oil company, and the
+Answer: Business",TRUE
+6316,Bride of Kazaa,Sci/Tech,The article discusses the legal and ethical implications of file sharing software.,Sci/Tech,FALSE,"Reasoning: The article discusses the legal and ethical implications of file sharing software.
+Answer: Technology",TRUE
+6123,Investors expect PeopleSoft shareholders to back Oracle bid,Business,The article discusses corporate takeover and competition.,Business,FALSE,"Reasoning: The article discusses corporate takeover and competition.
+Answer: Business",TRUE
+3713,UK's jobless level falls further,Business,The article discusses unemployment statistics and economic indicators.,World,FALSE,"Reasoning: The article discusses unemployment statistics and economic indicators.
+Answer: World",FALSE
+3364,UPDATE 1-S amp;P revises Poland outlook to stable from negative,Business,The article discusses financial ratings and credit outlook for Poland.,World,FALSE,"Reasoning: The article discusses financial ratings and credit outlook for Poland.
+Answer: World",FALSE
+566,India's Tata makes powerful debut,World,The article discusses the debut of a major Indian company in the stock market.,Business,FALSE,"Reasoning: The article discusses the debut of a major Indian company in the stock market.
+Answer: Business",FALSE
+6486,Holidays disrupts launch plans for da Vinci rocket team,Sci/Tech,"The article discusses a private rocket launch and its delay due to holidays, which falls",Sci/Tech,TRUE,"Reasoning: The article discusses a private rocket launch and its delay due to holidays, which falls
+Answer: Technology",TRUE
+492,Marathoning mice could have Olympian effects on obesity,Sci/Tech,The article discusses genetic factors influencing obesity and athletic performance.,Sci/Tech,FALSE,"Reasoning: The article discusses genetic factors influencing obesity and athletic performance.
+Answer: Technology",TRUE
+144,Israelis OK new homes in West Bank,World,The article discusses Israeli policy and its potential impact on the region.,World,FALSE,"Reasoning: The article discusses Israeli policy and its potential impact on the region.
+Answer: World",TRUE
+2752,Angels Ascend to First-Place Tie With A's (AP),Sports,The article discusses a sports team's performance and ranking in a league.,Sports,FALSE,"Reasoning: The article discusses a sports team's performance and ranking in a league.
+Answer: Sports",TRUE
+5850,SMART-1 makes lunar orbit,Sci/Tech,The article discusses the launch of a satellite into space.,Sci/Tech,FALSE,"Reasoning: The article discusses the launch of a satellite into space.
+Answer: Technology",TRUE
+1399,Court hears Ovitz bid to escape suit,Business,The article discusses a legal case involving a former CEO of a major corporation.,Business,FALSE,"Reasoning: The article discusses a legal case involving a former CEO of a major corporation.
+Answer: Business",TRUE
+645,Manchester United cruise into Champions League,Sports,"The article discusses a sports event, specifically a football match.",Sports,FALSE,"Reasoning: The article discusses a sports event, specifically a football match.
+Answer: Sports",TRUE
+5248,Ex-envoys: Mideast peace breakthrough possible,World,The article discusses former US envoys and potential opportunities for Middle East peace.,World,FALSE,"Reasoning: The article discusses former US envoys and potential opportunities for Middle East peace.
+Answer: World",TRUE
+6025,Leading Indicators Down for 5th Month (Reuters),Business,The article discusses economic indicators and their decline.,Business,FALSE,"Reasoning: The article discusses economic indicators and their decline.
+Answer: Business",TRUE
+4350,MARTS SWOON ON RISING OIL,Business,The article discusses the impact of rising oil prices on the stock market.,World,FALSE,"Reasoning: The article discusses the impact of rising oil prices on the stock market.
+Answer: World",FALSE
+3958,French Soldier Threatens to Blow Up Depot (AP),World,"The article discusses a soldier threatening to blow up a depot, which is a security",Sci/Tech,TRUE,"Reasoning: The article discusses a soldier threatening to blow up a depot, which is a security
+Answer: Technology",FALSE
+7598,Martinez leaves bitter,Sports,The article discusses a baseball player's departure from a team due to perceived mistreatment,Sports,TRUE,"Reasoning: The article discusses a baseball player's departure from a team due to perceived mistreatment
+Answer: Sports",TRUE
+1141,Livewire: Fantasy Sports Leagues Thrive Online (Reuters),Sci/Tech,The article discusses online fantasy sports leagues.,Sci/Tech,FALSE,"Reasoning: The article discusses online fantasy sports leagues.
+Answer: Technology",TRUE
+687,Torch passed on winning goal,Sports,The article discusses Olympic sports and athletes.,Sports,FALSE,"Reasoning: The article discusses Olympic sports and athletes.
+Answer: Sports",TRUE
+3531,Lima's Complete Game Shutout Helps Dodgers Beat Cards,Sports,The article discusses a baseball game and the performance of the Los Angeles Dodgers.,Sports,FALSE,"Reasoning: The article discusses a baseball game and the performance of the Los Angeles Dodgers.
+Answer: Sports",TRUE
+823,Legendary double for El Guerrouj,Sports,"The article discusses a historic athletic achievement in a 5,000-meter",Sports,TRUE,"Reasoning: The article discusses a historic athletic achievement in a 5,000-meter
+Answer: Sports",TRUE
+319,"Swimming: Phelps Wins Gold, Pulls Out of Relay",Sports,The article discusses a swimming performance and relay event.,Sports,FALSE,"Reasoning: The article discusses a swimming performance and relay event.
+Answer: Sports",TRUE
+3560,"Redskins Trail, 14-10",Sports,The article discusses a football game between the Ravens and the Redskins.,Sports,FALSE,"Reasoning: The article discusses a football game between the Ravens and the Redskins.
+Answer: Sports",TRUE
+6835,Report: IBM's PC business up for sale,Sci/Tech,"The article discusses the sale of IBM's PC business, which falls under the category",Business,TRUE,"Reasoning: The article discusses the sale of IBM's PC business, which falls under the category
+Answer: Business",FALSE
+1332,Samsung plans to launch mobile phone with stamp-sized hard disc,Sci/Tech,The article discusses the development of a new technology in the mobile phone industry.,Sci/Tech,FALSE,"Reasoning: The article discusses the development of a new technology in the mobile phone industry.
+Answer: Technology",TRUE
+3545,Novak wins Japan Open,Sports,The article discusses a tennis player winning a tournament.,Sports,FALSE,"Reasoning: The article discusses a tennis player winning a tournament.
+Answer: Sports",TRUE
+1853,Iraq war allies lash out at Annan,World,The article discusses international relations and the war in Iraq.,World,FALSE,"Reasoning: The article discusses international relations and the war in Iraq.
+Answer: World",TRUE
+3789,Dell rides the wave to consumer gadgets (USATODAY.com),Sci/Tech,The article discusses a technology company's entry into the consumer electronics market.,Sci/Tech,FALSE,"Reasoning: The article discusses a technology company's entry into the consumer electronics market.
+Answer: Technology",TRUE
+5836,"NOVA, BP to Form Joint Venture",Business,The article discusses a joint venture between NOVA Chemicals Corp. and BP PLC,Business,TRUE,"Reasoning: The article discusses a joint venture between NOVA Chemicals Corp. and BP PLC
+Answer: Business",TRUE
+2776,Air Canada confirms order for 45 Embraer jets,Business,The article discusses the purchase of aircraft by a major airline company.,Business,FALSE,"Reasoning: The article discusses the purchase of aircraft by a major airline company.
+Answer: Business",TRUE
+4144,"Earthquake shook Yunnan, China",World,The article discusses a natural disaster and its impact on a specific location.,World,FALSE,"Reasoning: The article discusses a natural disaster and its impact on a specific location.
+Answer: World",TRUE
+1258,Capsule to bring the Sun down to Earth,Sci/Tech,The article discusses a space mission and its potential impact on Earth.,Sci/Tech,FALSE,"Reasoning: The article discusses a space mission and its potential impact on Earth.
+Answer: Technology",TRUE
+51,US fighter squadron to be deployed in South Korea next month (AFP),World,The article discusses military operations and international relations.,World,FALSE,"Reasoning: The article discusses military operations and international relations.
+Answer: World",TRUE
+305,Stocks Lower as Oil Prices Steam Higher,Business,"The article discusses the stock market and oil prices, focusing on financial and economic trends",Business,TRUE,"Reasoning: The article discusses the stock market and oil prices, focusing on financial and economic trends
+Answer: Business",TRUE
+5188,RSA sees looming identity crisis online,Sci/Tech,"The article discusses cybersecurity and online identity, which falls under the category of Technology.",Sci/Tech,FALSE,"Reasoning: The article discusses cybersecurity and online identity, which falls under the category of Technology.
+Answer: Technology",TRUE
+1508,Genesis data 'retrieved intact',Sci/Tech,The article discusses the recovery of a space capsule and the preservation of its contents.,Sci/Tech,FALSE,"Reasoning: The article discusses the recovery of a space capsule and the preservation of its contents.
+Answer: Technology",TRUE
+5266,Travelocity Says Speed Is the Ticket For Growth,Sci/Tech,The article discusses the online travel industry and the Cendant-Orbitz merger,Business,TRUE,"Reasoning: The article discusses the online travel industry and the Cendant-Orbitz merger
+Answer: Business",FALSE
+3795,Seven-wicket Kumble destroys Australia,Sports,"The article discusses cricket, a sport played in the World category.",World,FALSE,"Reasoning: The article discusses cricket, a sport played in the World category.
+Answer: World",FALSE
+2835,Multiple Bombings Kill At Least 37 In Capital,World,"The article discusses a terrorist attack in Baghdad, which falls under the category of World",World,TRUE,"Reasoning: The article discusses a terrorist attack in Baghdad, which falls under the category of World
+Answer: World",TRUE
+509,Toy store profits R back up,Business,"The article discusses a toy store's financial performance and profit, which falls under the",Business,TRUE,"Reasoning: The article discusses a toy store's financial performance and profit, which falls under the
+Answer: Business",TRUE
+7401,"Sprint, Nextel to Combine",Business,The article discusses the merger of two major telecommunications companies.,Sci/Tech,FALSE,"Reasoning: The article discusses the merger of two major telecommunications companies.
+Answer: Technology",FALSE
+3171,Feds kick off digital TV consumer campaign,Business,The article discusses the digital transition in television and the need for consumers to be informed,Sci/Tech,TRUE,"Reasoning: The article discusses the digital transition in television and the need for consumers to be informed
+Answer: Technology",FALSE
+3202,Acuity Earnings Rise on Improved Demand,Business,The article discusses a company's financial performance and earnings.,Business,FALSE,"Reasoning: The article discusses a company's financial performance and earnings.
+Answer: Business",TRUE
+5254,Mauresmo Rallies to Take Advanta Title,Sports,The article discusses a tennis match and a player's performance.,Sports,FALSE,"Reasoning: The article discusses a tennis match and a player's performance.
+Answer: Sports",TRUE
+904,Sadr Aide Tells Iraq Militia to Cease Fire -TV,World,The article discusses political and military activities in Iraq.,World,FALSE,"Reasoning: The article discusses political and military activities in Iraq.
+Answer: World",TRUE
+1383,England stars refuse to face media despite World Cup soccer &lt;b&gt;...&lt;/b&gt;,Sports,"The article discusses a protest by England's soccer team against negative publicity, focusing on",Sports,TRUE,"Reasoning: The article discusses a protest by England's soccer team against negative publicity, focusing on
+Answer: Sports",TRUE
+6945,Players Say Zook Is the Coach They Wanted (AP),Sports,The article discusses a football coach and players' opinions on a new coach.,Sports,FALSE,"Reasoning: The article discusses a football coach and players' opinions on a new coach.
+Answer: Sports",TRUE
+1917,Airbus sees mobile phone use on planes by 2006,Sci/Tech,"The article discusses the potential for mobile phone use on airplanes, which falls under the",Sci/Tech,TRUE,"Reasoning: The article discusses the potential for mobile phone use on airplanes, which falls under the
+Answer: Technology",TRUE
+1550,"Spanish PM to host French, German allies in Madrid summit (AFP)",World,The article discusses political leaders and their meetings.,World,FALSE,"Reasoning: The article discusses political leaders and their meetings.
+Answer: World",TRUE
+2504,UPDATE 1-Struggling Singh stays ahead in Pennsylvania,Sports,The article discusses a golf tournament and a player's performance.,Sports,FALSE,"Reasoning: The article discusses a golf tournament and a player's performance.
+Answer: Sports",TRUE
+2733,Hackers take advantage of Microsoft #39;s JPEG flaw,Sci/Tech,The article discusses a security vulnerability in Microsoft software.,Sci/Tech,FALSE,"Reasoning: The article discusses a security vulnerability in Microsoft software.
+Answer: Technology",TRUE
+3483,Trump defends Martha Stewart,Business,The article discusses a high-profile celebrity and their legal troubles.,Business,FALSE,"Reasoning: The article discusses a high-profile celebrity and their legal troubles.
+Answer: Business",TRUE
+179,Oracle launches Business Integlligence 10g,Sci/Tech,"The article discusses the launch of a new BI platform by Oracle, which falls under",Sci/Tech,TRUE,"Reasoning: The article discusses the launch of a new BI platform by Oracle, which falls under
+Answer: Technology",TRUE
+4857,"CSFB May Cut Costs by Merging Units, Shedding Jobs, People Say",Business,"The article discusses a financial company's plans to cut costs and merge units, which",Business,TRUE,"Reasoning: The article discusses a financial company's plans to cut costs and merge units, which
+Answer: Business",TRUE
+6725,"Ford Sales Fall, Chrysler Posts Gain",Business,"The article discusses the performance of two major automakers, Ford and Chrysler, in",Business,TRUE,"Reasoning: The article discusses the performance of two major automakers, Ford and Chrysler, in
+Answer: Business",TRUE
+3460,Cassini Spies Saturn's Moon Tethys,Sci/Tech,The article discusses the Cassini spacecraft's observations of Saturn's moon Tethys,Sci/Tech,TRUE,"Reasoning: The article discusses the Cassini spacecraft's observations of Saturn's moon Tethys
+Answer: Technology",TRUE
+3077,SUSAN TOMPOR: Stores turn paper into e-checks,Business,The article discusses the use of paper checks being replaced by electronic checks.,Sci/Tech,FALSE,"Reasoning: The article discusses the use of paper checks being replaced by electronic checks.
+Answer: Technology",FALSE
+2939,Employees from 10 hotels locked out,Business,The article discusses a labor dispute in the hospitality industry.,Business,FALSE,"Reasoning: The article discusses a labor dispute in the hospitality industry.
+Answer: Business",TRUE
+1850,"Big Unit, Not Bonds, Reaches Milestone (AP)",Sports,The article discusses a baseball player's performance and records.,Sports,FALSE,"Reasoning: The article discusses a baseball player's performance and records.
+Answer: Sports",TRUE
+2702,"DaimlerChrysler, Bombardier Settle Dispute",Business,The article discusses a business transaction between two companies.,Business,FALSE,"Reasoning: The article discusses a business transaction between two companies.
+Answer: Business",TRUE
+432,Sports: Graham says he sent the syringe,Sports,The article discusses a sports-related incident involving a track coach and a syringe of,Sports,TRUE,"Reasoning: The article discusses a sports-related incident involving a track coach and a syringe of
+Answer: Sports",TRUE
+3805,US trade deficit balloons again,Business,The article discusses international trade and economic figures.,World,FALSE,"Reasoning: The article discusses international trade and economic figures.
+Answer: World",FALSE
+5125,Confident Bush Outlines Ambitious Plan for 2nd Term,World,"The article discusses the President's plan to overhaul Social Security, which falls under the",Business,TRUE,"Reasoning: The article discusses the President's plan to overhaul Social Security, which falls under the
+Answer: Business",FALSE
+478,Intel drops prices on computer chips,Sci/Tech,"The article discusses the price cuts by Intel, a technology company, which falls under",Sci/Tech,TRUE,"Reasoning: The article discusses the price cuts by Intel, a technology company, which falls under
+Answer: Technology",TRUE
+3274,Phelps Seeks More Gold at World Championships,Sports,The article discusses Olympic swimming events and gold medal achievements.,Sports,FALSE,"Reasoning: The article discusses Olympic swimming events and gold medal achievements.
+Answer: Sports",TRUE
+6153,Harvick Holds Off McMurray for Busch Series Win,Sports,The article discusses a professional race car driver's performance in a NASCAR race.,Sports,FALSE,"Reasoning: The article discusses a professional race car driver's performance in a NASCAR race.
+Answer: Sports",TRUE
+410,ROUNDUP: Franchitti overcomes pit mishap for IRL win,Sports,The article discusses a Formula 1 racing event.,Sports,FALSE,"Reasoning: The article discusses a Formula 1 racing event.
+Answer: Sports",TRUE
+1693,Office Depot Sees Profit Below Views,Business,The article discusses financial performance and profit expectations for a retail company.,Business,FALSE,"Reasoning: The article discusses financial performance and profit expectations for a retail company.
+Answer: Business",TRUE
+4696,Wenger commits future to Arsenal,Sports,The article discusses a sports performance by a professional footballer.,Sports,FALSE,"Reasoning: The article discusses a sports performance by a professional footballer.
+Answer: Sports",TRUE
+4881,Danish group #39;s gift criticized,World,The article discusses political and social issues related to international relations and human rights.,World,FALSE,"Reasoning: The article discusses political and social issues related to international relations and human rights.
+Answer: World",TRUE
+2416,Symantec Firewall/VPN Appliance 200/200R (firmware builds prior to &lt;b&gt;...&lt;/b&gt;,Sci/Tech,The article discusses cybersecurity vulnerabilities in a firewall product.,Sci/Tech,FALSE,"Reasoning: The article discusses cybersecurity vulnerabilities in a firewall product.
+Answer: Technology",TRUE
+6245,HK Disneyland Theme Park to Open in September,Business,"The article discusses the opening of a theme park in Hong Kong, which falls under",Business,TRUE,"Reasoning: The article discusses the opening of a theme park in Hong Kong, which falls under
+Answer: Business",TRUE
+4580,SEC Adopts New Rules for Hedge Funds,Business,The article discusses financial regulations and investment pools.,Business,FALSE,"Reasoning: The article discusses financial regulations and investment pools.
+Answer: Business",TRUE
+2056,"Suicide car bombing kills three, wounds seven in northern Iraq",World,"The article discusses a terrorist attack in Iraq, which falls under the World category.",World,FALSE,"Reasoning: The article discusses a terrorist attack in Iraq, which falls under the World category.
+Answer: World",TRUE
+6961,"India, Pakistan fail to agree on Kashmir bus service",World,The article discusses international relations and diplomatic efforts between India and Pakistan regarding the Kashmir bus,World,TRUE,"Reasoning: The article discusses international relations and diplomatic efforts between India and Pakistan regarding the Kashmir bus
+Answer: World",TRUE
+6411,all in the beak: scientists find secret of homing pigeons #39; &lt;b&gt;...&lt;/b&gt;,Sci/Tech,The article discusses the ability of homing pigeons to navigate using their beaks,World,TRUE,"Reasoning: The article discusses the ability of homing pigeons to navigate using their beaks
+Answer: World",FALSE
+2090,Back to School and Gaming Kids,Sci/Tech,The article discusses the impact of internet-ready schools on children's online behavior and marketing,Sci/Tech,TRUE,"Reasoning: The article discusses the impact of internet-ready schools on children's online behavior and marketing
+Answer: Technology",TRUE
+4104,NEEMO's Undersea Operations: Making Telemedicine a Long Distance Reality (SPACE.com),Sci/Tech,The article discusses underwater operations and telemedicine.,Sci/Tech,FALSE,"Reasoning: The article discusses underwater operations and telemedicine.
+Answer: Technology",TRUE
+1685,Wenger attacks Madrid for transfer rule-bending,Sports,The article discusses a sports-related incident involving a football coach and a soccer team.,Sports,FALSE,"Reasoning: The article discusses a sports-related incident involving a football coach and a soccer team.
+Answer: Sports",TRUE
+4623,Korean and Japanese Phone Makers Win -Survey,Sci/Tech,The article discusses the performance of Korean and Japanese mobile phone makers in the global market,Business,TRUE,"Reasoning: The article discusses the performance of Korean and Japanese mobile phone makers in the global market
+Answer: Business",FALSE
+7061,Study: Wild Monkeys Resort to Use of Tools (AP),Sci/Tech,"The article discusses the use of tools by wild monkeys, which falls under the category",World,TRUE,"Reasoning: The article discusses the use of tools by wild monkeys, which falls under the category
+Answer: World",FALSE
+5607,"One of nation #39;s hottest coaches, Tedford will shock nation and &lt;b&gt;...&lt;/b&gt;",Sports,The article discusses a college football coach and the school's football revival.,Sports,FALSE,"Reasoning: The article discusses a college football coach and the school's football revival.
+Answer: Sports",TRUE
+6441,Nintendo moving into online within 3 to 4 years,Sci/Tech,"The article discusses the potential for Nintendo to enter the online gaming market, which falls",Sci/Tech,TRUE,"Reasoning: The article discusses the potential for Nintendo to enter the online gaming market, which falls
+Answer: Technology",TRUE
+6778,Mugabe Urges Party Unity Amid Succession Struggle,World,The article discusses political succession and leadership within a country.,World,FALSE,"Reasoning: The article discusses political succession and leadership within a country.
+Answer: World",TRUE
+1611,Spam Stopper Detects Sender Patterns (Ziff Davis),Sci/Tech,The article discusses spam detection software.,Sci/Tech,FALSE,"Reasoning: The article discusses spam detection software.
+Answer: Technology",TRUE
+1821,Lonely men targeted by cell-phone based relationship,Sci/Tech,The article discusses a new mobile relationship service.,Sci/Tech,FALSE,"Reasoning: The article discusses a new mobile relationship service.
+Answer: Technology",TRUE
+803,Hurricane Watch Issued for Gaston Off S.C.,World,The article discusses a natural disaster and its potential impact on a coastal area.,World,FALSE,"Reasoning: The article discusses a natural disaster and its potential impact on a coastal area.
+Answer: World",TRUE
+5823,Russia seeks island conflict resolution,World,The article discusses international relations and territorial disputes.,World,FALSE,"Reasoning: The article discusses international relations and territorial disputes.
+Answer: World",TRUE
+4194,Wenger Spares Red-Faced Lehmann,Sports,"The article discusses a sports performance, specifically a goalkeeper's mistake in a football match",Sports,TRUE,"Reasoning: The article discusses a sports performance, specifically a goalkeeper's mistake in a football match
+Answer: Sports",TRUE
+5349,Pittsburgh: Where the Unbeaten Go to Die,Sports,The article discusses a professional football player's performance in a game.,Sports,FALSE,"Reasoning: The article discusses a professional football player's performance in a game.
+Answer: Sports",TRUE
+6226,Favre Does It Again,Sports,The article discusses a professional football player's performance in a game.,Sports,FALSE,"Reasoning: The article discusses a professional football player's performance in a game.
+Answer: Sports",TRUE
+796,"In Western Iraq, Fundamentalists Hold U.S. Forces at Bay",World,The article discusses military operations and the control of territory by militias in Iraq.,World,FALSE,"Reasoning: The article discusses military operations and the control of territory by militias in Iraq.
+Answer: World",TRUE
+2243,US hostage killed by Iraqi captors,World,The article discusses a hostage situation and the death of a US hostage.,World,FALSE,"Reasoning: The article discusses a hostage situation and the death of a US hostage.
+Answer: World",TRUE
+2612,Cisco #39;s SMB Goods,Sci/Tech,The article discusses the expansion of a technology company into the small and medium-sized business,Sci/Tech,TRUE,"Reasoning: The article discusses the expansion of a technology company into the small and medium-sized business
+Answer: Technology",TRUE
+5298,Tesco To Sell Downloadable Tunes,Sci/Tech,"The article discusses the launch of a music downloading service by Tesco, a supermarket",Sci/Tech,TRUE,"Reasoning: The article discusses the launch of a music downloading service by Tesco, a supermarket
+Answer: Technology",TRUE
+5597,Kashmir separatist chief arrested,World,"The article discusses a political conflict in Kashmir, focusing on the arrest of a separat",World,TRUE,"Reasoning: The article discusses a political conflict in Kashmir, focusing on the arrest of a separat
+Answer: World",TRUE
+6126,Images: Nintendo grows up--a little,Sci/Tech,"The article discusses the evolution of Nintendo and its products, focusing on its growth and",Sci/Tech,TRUE,"Reasoning: The article discusses the evolution of Nintendo and its products, focusing on its growth and
+Answer: Technology",TRUE
+3930,EU to talk through asylum plans,World,"The article discusses EU asylum plans and migrant holding centers, focusing on international affairs and",World,TRUE,"Reasoning: The article discusses EU asylum plans and migrant holding centers, focusing on international affairs and
+Answer: World",TRUE
+6912,Partner: Free Verisign SSL Certificate,Sci/Tech,The article discusses a free SSL certificate offer.,Sci/Tech,FALSE,"Reasoning: The article discusses a free SSL certificate offer.
+Answer: Technology",TRUE
+819,Sunday: A fierce battle between US forces and Shiite militants &lt;b&gt;...&lt;/b&gt;,World,The article discusses ongoing conflicts and insurgencies in Iraq.,World,FALSE,"Reasoning: The article discusses ongoing conflicts and insurgencies in Iraq.
+Answer: World",TRUE
+7145,Kerik Pulls Out as Bush Nominee for Homeland Security Job,World,The article discusses a political appointment and the potential conflict of interest.,World,FALSE,"Reasoning: The article discusses a political appointment and the potential conflict of interest.
+Answer: World",TRUE
+134,Kerry-Kerrey Confusion Trips Up Campaign (AP),World,The article discusses political figures and their campaign strategies.,World,FALSE,"Reasoning: The article discusses political figures and their campaign strategies.
+Answer: World",TRUE
+5389,Trio of New Games Victimized by Piracy,Sci/Tech,The article discusses the distribution and availability of copyrighted video games.,Sci/Tech,FALSE,"Reasoning: The article discusses the distribution and availability of copyrighted video games.
+Answer: Technology",TRUE
+5007,PalmOne to play with Windows Mobile?,Sci/Tech,The article discusses the potential use of Microsoft's Windows Mobile operating system by PalmOne,Sci/Tech,TRUE,"Reasoning: The article discusses the potential use of Microsoft's Windows Mobile operating system by PalmOne
+Answer: Technology",TRUE
+4024,Users Buoyed by Monthly Patch Releases,Sci/Tech,"The article discusses the monthly patch releases by Microsoft, which is related to technology.",Sci/Tech,FALSE,"Reasoning: The article discusses the monthly patch releases by Microsoft, which is related to technology.
+Answer: Technology",TRUE
+5204,US bombardment kills 5 in Fallujah,World,The article discusses military operations and casualties in a conflict zone.,World,FALSE,"Reasoning: The article discusses military operations and casualties in a conflict zone.
+Answer: World",TRUE
+5119,US troops move toward Fallujah,World,The article discusses military operations and the conflict in Iraq.,World,FALSE,"Reasoning: The article discusses military operations and the conflict in Iraq.
+Answer: World",TRUE
+2145,Ankiel Impressing Cardinals in September (AP),Sports,The article discusses a professional baseball player's performance and potential for the upcoming season.,Sports,FALSE,"Reasoning: The article discusses a professional baseball player's performance and potential for the upcoming season.
+Answer: Sports",TRUE
+1692,German investor confidence slumped in September,World,The article discusses economic indicators and investor confidence.,Business,FALSE,"Reasoning: The article discusses economic indicators and investor confidence.
+Answer: Business",FALSE
+2550,U.S. Military Arrests an Iraqi Commander,World,The article discusses military operations and security forces.,World,FALSE,"Reasoning: The article discusses military operations and security forces.
+Answer: World",TRUE
+1414,Longhorn to put squeeze on gadgets,Sci/Tech,"The article discusses the ease of downloading files to portable devices, which is related to",Sci/Tech,TRUE,"Reasoning: The article discusses the ease of downloading files to portable devices, which is related to
+Answer: Technology",TRUE
+6674,Lycos Europe Pushes Limits in Anti-Spam Fight,Sci/Tech,The article discusses the fight against spam in the internet industry.,Sci/Tech,FALSE,"Reasoning: The article discusses the fight against spam in the internet industry.
+Answer: Technology",TRUE
+7447,Japan govt body to call for 5.7 billion dollar aid to Daiei (AFP),Business,The article discusses financial assistance for a troubled retailer.,Business,FALSE,"Reasoning: The article discusses financial assistance for a troubled retailer.
+Answer: Business",TRUE
+5144,Dollar Mired Near Lows Before Jobs Data,Business,The article discusses the performance of the U.S. dollar and its impact on the,World,TRUE,"Reasoning: The article discusses the performance of the U.S. dollar and its impact on the
+Answer: World",FALSE
+6266,Stelco Loses Contract to Supply GM Steel (Reuters),Business,The article discusses a business deal between a steel company and a car manufacturer.,Business,FALSE,"Reasoning: The article discusses a business deal between a steel company and a car manufacturer.
+Answer: Business",TRUE
+521,Japan #39;s SMFG in \$29B bid for UFJ,Business,"The article discusses a major financial transaction involving two Japanese banks, which falls under the",Business,TRUE,"Reasoning: The article discusses a major financial transaction involving two Japanese banks, which falls under the
+Answer: Business",TRUE
+2393,Feed-Tube Law Is Struck Down in Florida Case,World,The article discusses a legal case involving a governor's decision to keep a patient alive,World,TRUE,"Reasoning: The article discusses a legal case involving a governor's decision to keep a patient alive
+Answer: World",TRUE
+1143,Medicare Premiums to Rise Record 17 Pct.,World,The article discusses healthcare costs and insurance premiums.,Business,FALSE,"Reasoning: The article discusses healthcare costs and insurance premiums.
+Answer: Business",FALSE
+3116,"SBC links e-mail, voice messages, fax",Business,The article discusses telecommunications and technology integration.,Sci/Tech,FALSE,"Reasoning: The article discusses telecommunications and technology integration.
+Answer: Technology",FALSE
+7012,Australian Open Exec Says Clijsters Out (AP),Sports,The article discusses a tennis player's injury and potential absence from the Australian Open.,Sports,FALSE,"Reasoning: The article discusses a tennis player's injury and potential absence from the Australian Open.
+Answer: Sports",TRUE
+1026,Crude oil prices soar on drop in US oil inventories,Business,The article discusses the rise in crude oil prices due to a decrease in US oil,World,TRUE,"Reasoning: The article discusses the rise in crude oil prices due to a decrease in US oil
+Answer: World",FALSE
+2585,The Wayne Rooney era begins at Manchester United,Sports,The article discusses a footballer's debut for a professional football club.,Sports,FALSE,"Reasoning: The article discusses a footballer's debut for a professional football club.
+Answer: Sports",TRUE
+5046,Gateway Can Party Like It #39;s 1999,Sci/Tech,The article discusses the history of the internet and its evolution.,Sci/Tech,FALSE,"Reasoning: The article discusses the history of the internet and its evolution.
+Answer: Technology",TRUE
+5141,Microsoft to help users prep for patching,Sci/Tech,"The article discusses software updates and security patches, which are related to technology.",Sci/Tech,FALSE,"Reasoning: The article discusses software updates and security patches, which are related to technology.
+Answer: Technology",TRUE
+4575,Protesters Harry Israel Parliament Before Gaza Vote,World,The article discusses political protests and the Israeli-Palestinian conflict.,World,FALSE,"Reasoning: The article discusses political protests and the Israeli-Palestinian conflict.
+Answer: World",TRUE
+6057,Spain hunts for fans who racially abused England players,Sports,The article discusses a sports-related incident involving racial abuse during a football match.,Sports,FALSE,"Reasoning: The article discusses a sports-related incident involving racial abuse during a football match.
+Answer: Sports",TRUE
+4219,"Human Gene Total Falls Below 25,000",Sci/Tech,"The article discusses the estimated number of human genes, which falls under the category of",Sci/Tech,TRUE,"Reasoning: The article discusses the estimated number of human genes, which falls under the category of
+Answer: Technology",TRUE
+4283,Hamas military chief killed,World,The article discusses a military conflict and a political group.,World,FALSE,"Reasoning: The article discusses a military conflict and a political group.
+Answer: World",TRUE
+2530,Serena takes China title,Sports,The article discusses a tennis match and a player's performance in a major tournament.,Sports,FALSE,"Reasoning: The article discusses a tennis match and a player's performance in a major tournament.
+Answer: Sports",TRUE
+3442,Dell recalls 4.4m notebook power adaptors,Sci/Tech,The article discusses a recall of a product due to safety concerns.,Sci/Tech,FALSE,"Reasoning: The article discusses a recall of a product due to safety concerns.
+Answer: Technology",TRUE
+3396,"Opportunity Rover Stumbles Upon Rocky, Maybe Watery, Find (SPACE.com)",Sci/Tech,"The article discusses a scientific discovery on Mars, focusing on the potential for water on",World,TRUE,"Reasoning: The article discusses a scientific discovery on Mars, focusing on the potential for water on
+Answer: World",FALSE
+5055,"Ford: Monthly Sales Drop, Company Looks To New Vehicles",Business,The article discusses the decline in Ford's monthly sales and the company's plans to,Business,TRUE,"Reasoning: The article discusses the decline in Ford's monthly sales and the company's plans to
+Answer: Business",TRUE
+2262,First drug cases at Paralympics,Sports,The article discusses doping cases at the Paralympics.,World,FALSE,"Reasoning: The article discusses doping cases at the Paralympics.
+Answer: World",FALSE
+7009,Get Real?,Business,"The article discusses the first lady's Christmas Tree Day, focusing on a personal holiday",World,TRUE,"Reasoning: The article discusses the first lady's Christmas Tree Day, focusing on a personal holiday
+Answer: World",FALSE
+7590,The Newest Hope ; Marriage of Necessity Just Might Work Out,Sports,The article discusses a professional baseball player's performance and the impact of his success on,Sports,TRUE,"Reasoning: The article discusses a professional baseball player's performance and the impact of his success on
+Answer: Sports",TRUE
+4900,After the Lord Mayor #39;s show,Sports,The article discusses a football match and the emotions surrounding it.,Sports,FALSE,"Reasoning: The article discusses a football match and the emotions surrounding it.
+Answer: Sports",TRUE
+1204,"Astros 10, Pirates 5",Sports,The article discusses a baseball game between the Houston Astros and the Pittsburgh Pirates.,Sports,FALSE,"Reasoning: The article discusses a baseball game between the Houston Astros and the Pittsburgh Pirates.
+Answer: Sports",TRUE
+7227,Chen Under Pressure to Work with Taiwan Opposition,World,The article discusses political tensions and the pressure on a Taiwanese president to work with opposition,World,TRUE,"Reasoning: The article discusses political tensions and the pressure on a Taiwanese president to work with opposition
+Answer: World",TRUE
+4695,Suse warns of hole in Linux kernel,Sci/Tech,"The article discusses a security vulnerability in the Linux kernel, which is a technology-related",Sci/Tech,TRUE,"Reasoning: The article discusses a security vulnerability in the Linux kernel, which is a technology-related
+Answer: Technology",TRUE
+2463,Putin Says Russia Could Be a Yukos Bidder,Business,The article discusses political and economic issues related to Russia's potential involvement in the Yuk,World,TRUE,"Reasoning: The article discusses political and economic issues related to Russia's potential involvement in the Yuk
+Answer: World",FALSE
+3652,Authorities shut down UK-based news Web sites,Sci/Tech,The article discusses the shutdown of news websites by US authorities.,World,FALSE,"Reasoning: The article discusses the shutdown of news websites by US authorities.
+Answer: World",FALSE
+7460,Fresh bid to dismiss Jackson case,World,"The article discusses a legal case involving Michael Jackson, focusing on the potential dismissal of",World,TRUE,"Reasoning: The article discusses a legal case involving Michael Jackson, focusing on the potential dismissal of
+Answer: World",TRUE
+2748,Tendulkar not giving up on first Test,Sports,The article discusses a sports performance in a cricket match.,Sports,FALSE,"Reasoning: The article discusses a sports performance in a cricket match.
+Answer: Sports",TRUE
+6811,NTL sells broadcast unit for 1.27bn to Macquarie,Business,The article discusses the sale of a broadcasting business.,Business,FALSE,"Reasoning: The article discusses the sale of a broadcasting business.
+Answer: Business",TRUE
+5745,Ivory Coast arms embargo backed,World,The article discusses international relations and sanctions against a country.,World,FALSE,"Reasoning: The article discusses international relations and sanctions against a country.
+Answer: World",TRUE
+2153,Jury Nearly Set for Enron Criminal Trial (Reuters),Business,The article discusses a criminal trial in the context of a major corporate scandal.,Business,FALSE,"Reasoning: The article discusses a criminal trial in the context of a major corporate scandal.
+Answer: Business",TRUE
+5054,Nokia plans to boost memory for phones,Sci/Tech,"The article discusses the development of new technology in mobile phones, specifically the addition of",Sci/Tech,TRUE,"Reasoning: The article discusses the development of new technology in mobile phones, specifically the addition of
+Answer: Technology",TRUE
+1872,Toyota confirms signing of Italian driver Jarni Trulli from Sauber,Sports,The article discusses a Formula One driver signing with a Formula One team.,Sports,FALSE,"Reasoning: The article discusses a Formula One driver signing with a Formula One team.
+Answer: Sports",TRUE
+6159,African Troops Begin with Small Steps to Calm Darfur (Reuters),World,The article discusses military operations and the conflict in Darfur.,World,FALSE,"Reasoning: The article discusses military operations and the conflict in Darfur.
+Answer: World",TRUE
+1089,The Playlist: What's Wrong With Digital Music Stores? (PC World),Sci/Tech,The article discusses the challenges and issues with digital music stores.,Sci/Tech,FALSE,"Reasoning: The article discusses the challenges and issues with digital music stores.
+Answer: Technology",TRUE
+6544,Int #39;l conference calls for mine-free world,World,The article discusses international efforts to ban landmines.,World,FALSE,"Reasoning: The article discusses international efforts to ban landmines.
+Answer: World",TRUE
+1333,Netflix and TiVo Joining Forces Online,Sci/Tech,"The article discusses the integration of two major streaming services, Netflix and TiVo,",Sci/Tech,TRUE,"Reasoning: The article discusses the integration of two major streaming services, Netflix and TiVo,
+Answer: Technology",TRUE
+1338,Former Banker Quattrone Faces Sentencing,Business,The article discusses a former banker facing sentencing for obstructing a federal investigation.,Business,FALSE,"Reasoning: The article discusses a former banker facing sentencing for obstructing a federal investigation.
+Answer: Business",TRUE
+2651,Virgin to Launch Commercial Space Flights by 2007,Sci/Tech,The article discusses space travel and commercial ventures.,Sci/Tech,FALSE,"Reasoning: The article discusses space travel and commercial ventures.
+Answer: Technology",TRUE
+7562,Whitman: EBay To Buy Rent.com; Compliments Craigslist Stake,Business,The article discusses the acquisition of a real estate website by eBay.,Business,FALSE,"Reasoning: The article discusses the acquisition of a real estate website by eBay.
+Answer: Business",TRUE
+46,Drew Out of Braves' Lineup After Injury (AP),Sports,The article discusses a sports performance by a professional baseball player.,Sports,FALSE,"Reasoning: The article discusses a sports performance by a professional baseball player.
+Answer: Sports",TRUE
+971,UPDATE 3-Albertsons hit by California strike; shares fall,Business,The article discusses a financial performance of a company.,Business,FALSE,"Reasoning: The article discusses a financial performance of a company.
+Answer: Business",TRUE
+1451,Bank sits tight on rates as house price inflation eases off,Business,"The article discusses the Bank of England's decision to keep interest rates unchanged, which",Business,TRUE,"Reasoning: The article discusses the Bank of England's decision to keep interest rates unchanged, which
+Answer: Business",TRUE
+1959,"US Stocks Up, Ford Forecast Gives a Lift",Business,The article discusses financial performance and stock market movements.,Business,FALSE,"Reasoning: The article discusses financial performance and stock market movements.
+Answer: Business",TRUE
+240,"After Wait, Google Set for Market Debut",Business,The article discusses the debut of a technology company on the stock market.,Sci/Tech,FALSE,"Reasoning: The article discusses the debut of a technology company on the stock market.
+Answer: Technology",FALSE
+253,Olympics: Hansen still strong enough to take bronze,Sports,"The article discusses a swimmer's performance in the Olympics, focusing on their physical",Sports,TRUE,"Reasoning: The article discusses a swimmer's performance in the Olympics, focusing on their physical
+Answer: Sports",TRUE
+4532,BP Beats Q3 Forecasts on High Oil Price (Reuters),Business,The article discusses a company's financial performance and earnings.,Business,FALSE,"Reasoning: The article discusses a company's financial performance and earnings.
+Answer: Business",TRUE
+5967,No. 10 Ohio St. Tops No. 24 Arizona 78-45 (AP),Sports,The article discusses a women's college basketball game.,Sports,FALSE,"Reasoning: The article discusses a women's college basketball game.
+Answer: Sports",TRUE
+6826,Rams' Faulk Downgraded to Questionable,Sports,The article discusses a professional football player's injury and its impact on the team's,Sports,TRUE,"Reasoning: The article discusses a professional football player's injury and its impact on the team's
+Answer: Sports",TRUE
+7466,Shopping surges ahead of Christmas,Business,"The article discusses retail sales and economic indicators, focusing on consumer spending and economic growth",Business,TRUE,"Reasoning: The article discusses retail sales and economic indicators, focusing on consumer spending and economic growth
+Answer: Business",TRUE
+7069,"Nextel, Sprint Talk Merger",Sci/Tech,The article discusses a potential merger between two telecommunications companies.,Business,FALSE,"Reasoning: The article discusses a potential merger between two telecommunications companies.
+Answer: Business",FALSE
+2469,Dodgers Nip Giants 3-2 in Crucial Series,World,The article discusses a baseball game between the Los Angeles Dodgers and the San Francisco Giants,Sports,TRUE,"Reasoning: The article discusses a baseball game between the Los Angeles Dodgers and the San Francisco Giants
+Answer: Sports",FALSE
+2930,SpaceShipOne ready for X Prize,Sci/Tech,The article discusses a space-related achievement.,Sci/Tech,FALSE,"Reasoning: The article discusses a space-related achievement.
+Answer: Technology",TRUE
+2940,Research Is Definitely in Motion,Business,The article discusses the performance of a wireless device maker and their efforts to exceed expectations,Sci/Tech,TRUE,"Reasoning: The article discusses the performance of a wireless device maker and their efforts to exceed expectations
+Answer: Technology",FALSE
+5330,FCC expected to keep states off VoIP's back,Sci/Tech,The article discusses telecommunications regulations and the impact of VoIP services on state telephone rules,Sci/Tech,TRUE,"Reasoning: The article discusses telecommunications regulations and the impact of VoIP services on state telephone rules
+Answer: Technology",TRUE
+3950,Florida #39;s prepaid tuition program thriving,Business,The article discusses a financial program for college education.,Business,FALSE,"Reasoning: The article discusses a financial program for college education.
+Answer: Business",TRUE
+3404,"Alcoa Profit Hurt by Labor, Storm Costs",Business,The article discusses the financial performance of a company and its impact on the stock market,Business,TRUE,"Reasoning: The article discusses the financial performance of a company and its impact on the stock market
+Answer: Business",TRUE
+5421,Scotland awaits smoking decision,World,The article discusses a government decision regarding smoking in public places.,World,FALSE,"Reasoning: The article discusses a government decision regarding smoking in public places.
+Answer: World",TRUE
+5750,Pires prepared to pay fine for wearing wrong kit,Sports,The article discusses a sports-related incident involving a football player.,Sports,FALSE,"Reasoning: The article discusses a sports-related incident involving a football player.
+Answer: Sports",TRUE
+1423,San Antonio (15-3) at Chicago (2-12) 8:30 pm EST,Sports,The article discusses a professional basketball game between two teams.,Sports,FALSE,"Reasoning: The article discusses a professional basketball game between two teams.
+Answer: Sports",TRUE
+1060,Napster Offers Music to Go,Sci/Tech,The article discusses the use of new technologies to enable music downloads on portable devices.,Sci/Tech,FALSE,"Reasoning: The article discusses the use of new technologies to enable music downloads on portable devices.
+Answer: Technology",TRUE
+1022,Israel seals off Gaza Strip,World,The article discusses military operations and the conflict in Gaza.,World,FALSE,"Reasoning: The article discusses military operations and the conflict in Gaza.
+Answer: World",TRUE
+3796,Canada slips again in competitiveness rankings,Business,The article discusses economic indicators and rankings.,World,FALSE,"Reasoning: The article discusses economic indicators and rankings.
+Answer: World",FALSE
+4552,"Cingular, AT amp;T deal gets an OK from Justice (USATODAY.com)",Sci/Tech,The article discusses the merger of two major telecommunications companies.,Business,FALSE,"Reasoning: The article discusses the merger of two major telecommunications companies.
+Answer: Business",FALSE
+723,Spike Lee Wins Cybersquatting Case Against Porn Site,Sci/Tech,The article discusses a legal case involving a domain name dispute.,Business,FALSE,"Reasoning: The article discusses a legal case involving a domain name dispute.
+Answer: Business",FALSE
+7534,Israel won #39;t attend London Mideast conference,World,The article discusses international relations and diplomacy.,World,FALSE,"Reasoning: The article discusses international relations and diplomacy.
+Answer: World",TRUE
+3988,Older mobiles may cause tumours: study,Sci/Tech,The article discusses the potential health risks associated with mobile phone usage.,Sci/Tech,FALSE,"Reasoning: The article discusses the potential health risks associated with mobile phone usage.
+Answer: Technology",TRUE
+3446,"Soybeans Retreat, Grains Futures Mixed",Business,The article discusses agricultural commodities and their futures.,Business,FALSE,"Reasoning: The article discusses agricultural commodities and their futures.
+Answer: Business",TRUE
+6671,Poison Toads Leap Across Australia,Sci/Tech,"The article discusses the spread of invasive species, which is a topic related to environmental",World,TRUE,"Reasoning: The article discusses the spread of invasive species, which is a topic related to environmental
+Answer: World",FALSE
+822,We owe Athens an apology,Sports,The article discusses the Olympic Games and the aftermath of the 2004,World,TRUE,"Reasoning: The article discusses the Olympic Games and the aftermath of the 2004
+Answer: World",FALSE
+400,Nortel Downsizes Again,Business,The article discusses a company downsizing and restructuring.,Business,FALSE,"Reasoning: The article discusses a company downsizing and restructuring.
+Answer: Business",TRUE
+1543,Will Your Next Cell Phone Have a Hard Drive?,Sci/Tech,The article discusses the development of a new technology for mobile devices.,Sci/Tech,FALSE,"Reasoning: The article discusses the development of a new technology for mobile devices.
+Answer: Technology",TRUE
+2481,Kuznetsova Beats Sharapova to Make China Open Final,Sports,The article discusses a tennis match between two top-ranked players.,Sports,FALSE,"Reasoning: The article discusses a tennis match between two top-ranked players.
+Answer: Sports",TRUE
+6414,Syria says it is ready for talks on peace,World,The article discusses international relations and peace talks between Syria and Israel.,World,FALSE,"Reasoning: The article discusses international relations and peace talks between Syria and Israel.
+Answer: World",TRUE
+355,Around the world,World,The article discusses international affairs and the impact of a bombing on UN election offices in,World,TRUE,"Reasoning: The article discusses international affairs and the impact of a bombing on UN election offices in
+Answer: World",TRUE
+3690,Will your phone become your credit card?,Sci/Tech,"The article discusses the integration of technology into everyday life, specifically the use of a",Sci/Tech,TRUE,"Reasoning: The article discusses the integration of technology into everyday life, specifically the use of a
+Answer: Technology",TRUE
+7372,Dead Iraqi #39;s Family Wins Demand for UK Abuse Probe,World,"The article discusses a legal case involving British troops and Iraqi civilians, focusing on allegations",World,TRUE,"Reasoning: The article discusses a legal case involving British troops and Iraqi civilians, focusing on allegations
+Answer: World",TRUE
+5433,"Microsoft plays up growth, dividend",Business,The article discusses Microsoft's financial performance and stock performance.,Business,FALSE,"Reasoning: The article discusses Microsoft's financial performance and stock performance.
+Answer: Business",TRUE
+1221,West Japan on Guard for Aftershocks After Quakes,World,The article discusses natural disasters and aftershocks following earthquakes.,World,FALSE,"Reasoning: The article discusses natural disasters and aftershocks following earthquakes.
+Answer: World",TRUE
+4615,"CFL erred, Stamps still losers",Sports,The article discusses a sports event and its outcome.,Sports,FALSE,"Reasoning: The article discusses a sports event and its outcome.
+Answer: Sports",TRUE
+1437,Charting East Asias milestones,World,The article discusses East Asian cooperation and the achievements of East Asian countries.,World,FALSE,"Reasoning: The article discusses East Asian cooperation and the achievements of East Asian countries.
+Answer: World",TRUE
+6812,Judge Says Jayson Williams Can Be Retried (AP),Sports,The article discusses a criminal trial and a sports-related incident.,Sports,FALSE,"Reasoning: The article discusses a criminal trial and a sports-related incident.
+Answer: Sports",TRUE
+757,Sudan remains defiant as time starts to run out,World,The article discusses international relations and humanitarian issues.,World,FALSE,"Reasoning: The article discusses international relations and humanitarian issues.
+Answer: World",TRUE
+4206,"UPDATE 2-Computershare buys US EquiServe, shares surge",Business,The article discusses a significant corporate acquisition in the financial services industry.,Business,FALSE,"Reasoning: The article discusses a significant corporate acquisition in the financial services industry.
+Answer: Business",TRUE
+3663,"Oil Prices, Earnings Send Stocks Lower",World,The article discusses financial markets and stock performance.,Business,FALSE,"Reasoning: The article discusses financial markets and stock performance.
+Answer: Business",FALSE
+1466,Georgia Receivers Try to Make Their Mark (AP),Sports,The article discusses college football players and their performance.,Sports,FALSE,"Reasoning: The article discusses college football players and their performance.
+Answer: Sports",TRUE
+4523,Jags Turnaround Gives Them AFC South Lead (AP),Sports,The article discusses the Jacksonville Jaguars' turnaround and their AFC South lead.,Sports,FALSE,"Reasoning: The article discusses the Jacksonville Jaguars' turnaround and their AFC South lead.
+Answer: Sports",TRUE
+4395,Is fair trade coffee a beachhead for bananas?,Business,The article discusses fair trade coffee and its growing popularity in the coffee market.,Business,FALSE,"Reasoning: The article discusses fair trade coffee and its growing popularity in the coffee market.
+Answer: Business",TRUE
+2190,Ontario Securities Commission accuses 4 fund mangers of improper &lt;b&gt;...&lt;/b&gt;,Business,The article discusses financial regulations and potential legal actions against fund managers.,Business,FALSE,"Reasoning: The article discusses financial regulations and potential legal actions against fund managers.
+Answer: Business",TRUE
+7014,Ellison: Data Hubs Could #39;ve Prevented 9/11,Business,The article discusses the potential impact of a unified database on preventing terrorist attacks.,World,FALSE,"Reasoning: The article discusses the potential impact of a unified database on preventing terrorist attacks.
+Answer: World",FALSE
+7259,Do-not-call bill could be introduced today,Business,The article discusses consumer protection and telemarketing regulations.,Business,FALSE,"Reasoning: The article discusses consumer protection and telemarketing regulations.
+Answer: Business",TRUE
+1159,"Singh Takes Two-Shot Lead, Woods Tied for Second",Sports,The article discusses golf tournament results and performance.,Sports,FALSE,"Reasoning: The article discusses golf tournament results and performance.
+Answer: Sports",TRUE
+734,"Less Turbulence Ahead for Airbus, Boeing",Business,The article discusses international trade and aviation companies.,World,FALSE,"Reasoning: The article discusses international trade and aviation companies.
+Answer: World",FALSE
+2774,Verizon Wireless Offers AOL Mail,Sci/Tech,The article discusses mobile Internet services offered by a telecommunications company.,Sci/Tech,FALSE,"Reasoning: The article discusses mobile Internet services offered by a telecommunications company.
+Answer: Technology",TRUE
+3653,U.S. Spies on Chat Rooms,Sci/Tech,The article discusses government surveillance of chat rooms.,Sci/Tech,FALSE,"Reasoning: The article discusses government surveillance of chat rooms.
+Answer: Technology",TRUE
+6606,America's Best Airline?,Business,"The article discusses the performance of a major airline, focusing on its financial and operational",Business,TRUE,"Reasoning: The article discusses the performance of a major airline, focusing on its financial and operational
+Answer: Business",TRUE
+6986,Data revision shows Japan's economy grew slightly in July-September (Canadian Press),World,The article discusses economic growth and contraction in Japan.,Business,FALSE,"Reasoning: The article discusses economic growth and contraction in Japan.
+Answer: Business",FALSE
+5392,AMD signs up for extra 64-bit production capacity,Sci/Tech,The article discusses the production of computer processors by a technology company.,Sci/Tech,FALSE,"Reasoning: The article discusses the production of computer processors by a technology company.
+Answer: Technology",TRUE
+7344,A Deal That's Creating Plenty of Buzz About the Mets,Sports,The article discusses a sports-related event involving a baseball player.,Sports,FALSE,"Reasoning: The article discusses a sports-related event involving a baseball player.
+Answer: Sports",TRUE
+740,Rooney going nowhere unless price is right: Moyes,Sports,The article discusses a footballer's transfer request and potential future moves.,Sports,FALSE,"Reasoning: The article discusses a footballer's transfer request and potential future moves.
+Answer: Sports",TRUE
+845,Thousands Hit NYC Streets; Cheney Arrives,World,The article discusses a political event and the nomination of a political figure.,World,FALSE,"Reasoning: The article discusses a political event and the nomination of a political figure.
+Answer: World",TRUE
+6418,US official murdered in Baghdad,World,"The article discusses a political assassination in Baghdad, which falls under the category of World",World,TRUE,"Reasoning: The article discusses a political assassination in Baghdad, which falls under the category of World
+Answer: World",TRUE
+3039,Open Source Group Blasts Gartner For Linking Linux To Windows &lt;b&gt;...&lt;/b&gt;,Sci/Tech,"The article discusses the relationship between Linux and Windows on pre-loaded PCs, which is",Sci/Tech,TRUE,"Reasoning: The article discusses the relationship between Linux and Windows on pre-loaded PCs, which is
+Answer: Technology",TRUE
+364,A Founding Father?,World,"The article discusses the leadership of a Chief Executive in Hong Kong, focusing on political",World,TRUE,"Reasoning: The article discusses the leadership of a Chief Executive in Hong Kong, focusing on political
+Answer: World",TRUE
+3934,Tigers are right on target,Sports,The article discusses a football game between Auburn and Arkansas.,Sports,FALSE,"Reasoning: The article discusses a football game between Auburn and Arkansas.
+Answer: Sports",TRUE
+180,Dutch cyclist defends Olympic gold,Sports,The article discusses a sports event and athlete performance.,Sports,FALSE,"Reasoning: The article discusses a sports event and athlete performance.
+Answer: Sports",TRUE
+501,Iran shuts reformist websites,Sci/Tech,The article discusses political censorship and internet restrictions in Iran.,World,FALSE,"Reasoning: The article discusses political censorship and internet restrictions in Iran.
+Answer: World",FALSE
+5091,Mortgage Rates Rise Around the Country,Business,The article discusses mortgage rates and their impact on the housing market.,Business,FALSE,"Reasoning: The article discusses mortgage rates and their impact on the housing market.
+Answer: Business",TRUE
+4869,Australia conquer their final frontier,Sports,The article discusses cricket matches and player performance.,Sports,FALSE,"Reasoning: The article discusses cricket matches and player performance.
+Answer: Sports",TRUE
+1216,French minister returns empty handed,World,The article discusses international relations and diplomatic efforts.,World,FALSE,"Reasoning: The article discusses international relations and diplomatic efforts.
+Answer: World",TRUE
+3277,Update 1: United Airlines to Slash US Flights,Business,The article discusses airline operations and financial strategies.,Business,FALSE,"Reasoning: The article discusses airline operations and financial strategies.
+Answer: Business",TRUE
+6728,Palace Bans Two Fans,Sports,The article discusses a sports-related incident involving fans at an NBA game.,Sports,FALSE,"Reasoning: The article discusses a sports-related incident involving fans at an NBA game.
+Answer: Sports",TRUE
+6272,Nike Boosts Dividend by 25 Percent (Reuters),Business,The article discusses a company's financial performance and dividend increase.,Business,FALSE,"Reasoning: The article discusses a company's financial performance and dividend increase.
+Answer: Business",TRUE
+6951,Wineries look to high court for change in shipping rules,Business,"The article discusses the legal restrictions on shipping wine, which falls under the category of",Business,TRUE,"Reasoning: The article discusses the legal restrictions on shipping wine, which falls under the category of
+Answer: Business",TRUE
+827,"Chechens Vote for New Leader, 'Bomber' Kills Self",World,The article discusses political elections and a controversial leader.,World,FALSE,"Reasoning: The article discusses political elections and a controversial leader.
+Answer: World",TRUE
+2613,"Gold Indian Coin Expected to Fetch  #36;27,000 (Reuters)",Sci/Tech,"The article discusses the sale of an ancient Indian gold coin, which is a historical",World,TRUE,"Reasoning: The article discusses the sale of an ancient Indian gold coin, which is a historical
+Answer: World",FALSE
+2894,IAAF to increase anti-doping measures,Sports,The article discusses anti-doping measures in sports.,Sports,FALSE,"Reasoning: The article discusses anti-doping measures in sports.
+Answer: Sports",TRUE
+3455,"For the First Time, an African Woman Wins the Nobel Peace Prize",World,The article discusses a historical event and a Nobel Prize winner.,World,FALSE,"Reasoning: The article discusses a historical event and a Nobel Prize winner.
+Answer: World",TRUE
+4051,He's His Own Adu,Sports,The article discusses a sports performance and a brother's career in the NFL.,Sports,FALSE,"Reasoning: The article discusses a sports performance and a brother's career in the NFL.
+Answer: Sports",TRUE
+2321,Olympics-Five sports on shortlist for possible Games inclusion,Sports,The article discusses the potential inclusion of sports in the Olympics.,World,FALSE,"Reasoning: The article discusses the potential inclusion of sports in the Olympics.
+Answer: World",FALSE
+5474,Soccer: Juventus beat Fiorentina 1-0 in Italian league match,Sports,The article discusses a soccer match between Juventus and Fiorentina in the Italian league,Sports,TRUE,"Reasoning: The article discusses a soccer match between Juventus and Fiorentina in the Italian league
+Answer: Sports",TRUE
+7273,Atheros reaches into electronics devices,Sci/Tech,The article discusses a chipmaker's announcement of a new chipset and reference design for,Sci/Tech,TRUE,"Reasoning: The article discusses a chipmaker's announcement of a new chipset and reference design for
+Answer: Technology",TRUE
+2901,British Grand Prix gets axed,Sports,The article discusses a sports event and its cancellation.,Sports,FALSE,"Reasoning: The article discusses a sports event and its cancellation.
+Answer: Sports",TRUE
+3188,U.S. Defends Detentions,World,The article discusses military operations and national security.,World,FALSE,"Reasoning: The article discusses military operations and national security.
+Answer: World",TRUE
+5156,Ivory Coast's Army Bombs Rebel Towns (Reuters),World,The article discusses military operations and conflicts.,World,FALSE,"Reasoning: The article discusses military operations and conflicts.
+Answer: World",TRUE
+5866,Zurich Employees Plead Guilty in Probe,Business,The article discusses a financial crime involving bid-rigging in the insurance market.,Business,FALSE,"Reasoning: The article discusses a financial crime involving bid-rigging in the insurance market.
+Answer: Business",TRUE
+1831,"Sales #39; 28 points help Sun beat Sting, clinch playoff spot",Sports,"The article discusses a sports performance, specifically a basketball game between the Connecticut Sun and",Sports,TRUE,"Reasoning: The article discusses a sports performance, specifically a basketball game between the Connecticut Sun and
+Answer: Sports",TRUE
+6825,Supreme Court Ruling Expected in Ukraine Crisis (Reuters),World,"The article discusses political and international affairs, focusing on the Supreme Court ruling in Ukraine",World,TRUE,"Reasoning: The article discusses political and international affairs, focusing on the Supreme Court ruling in Ukraine
+Answer: World",TRUE
+992,"A Year of Charges, Reforms for Funds",Business,The article discusses financial industry practices and regulatory actions.,Business,FALSE,"Reasoning: The article discusses financial industry practices and regulatory actions.
+Answer: Business",TRUE
+7016,Disney takes sides in battle for next generation DVD (AFP),Sci/Tech,"The article discusses the battle for a technical standard for next generation DVDs, which is",Sci/Tech,TRUE,"Reasoning: The article discusses the battle for a technical standard for next generation DVDs, which is
+Answer: Technology",TRUE
+6318,No Sign of El Nino in Pacific for Now - Scientists (Reuters),Sci/Tech,The article discusses climate and weather conditions in the Pacific Ocean.,World,FALSE,"Reasoning: The article discusses climate and weather conditions in the Pacific Ocean.
+Answer: World",FALSE
+6684,The Kremlins Leviathan,Business,The article discusses the role of Gazprom in Russia's administration and its status as,Business,TRUE,"Reasoning: The article discusses the role of Gazprom in Russia's administration and its status as
+Answer: Business",TRUE
+2229,Yudhoyono's Apparent Win Boosts Markets (AP),World,The article discusses a political election in Indonesia.,World,FALSE,"Reasoning: The article discusses a political election in Indonesia.
+Answer: World",TRUE
+1557,"Fed #39;s Pianalto upbeat on growth, inflation",Business,The article discusses the Federal Reserve's monetary policy and its impact on the US economy,Business,TRUE,"Reasoning: The article discusses the Federal Reserve's monetary policy and its impact on the US economy
+Answer: Business",TRUE
+1187,"Saddam, Aides to Go on Trial Within Weeks - Daoud",World,The article discusses political trials and legal proceedings.,World,FALSE,"Reasoning: The article discusses political trials and legal proceedings.
+Answer: World",TRUE
+4487,"Update 3: LNM to Buy ISG for \$4.5B in Cash, Stock",Business,The article discusses a major corporate acquisition in the steel industry.,Business,FALSE,"Reasoning: The article discusses a major corporate acquisition in the steel industry.
+Answer: Business",TRUE
+5534,Photo: Gap's gadget garment,Sci/Tech,The article discusses a new product from a clothing retailer that incorporates technology into clothing.,Sci/Tech,FALSE,"Reasoning: The article discusses a new product from a clothing retailer that incorporates technology into clothing.
+Answer: Technology",TRUE
+5449,Cable   Wireless to Cut 600 Jobs,Business,"The article discusses a company's financial performance and plans for job cuts, which are",Business,TRUE,"Reasoning: The article discusses a company's financial performance and plans for job cuts, which are
+Answer: Business",TRUE
+1862,"US August Inflation Mild, Job Claims Rise",Business,The article discusses inflation and economic indicators.,Business,FALSE,"Reasoning: The article discusses inflation and economic indicators.
+Answer: Business",TRUE
+4163,Spain arrests eight over plot to bomb court,World,"The article discusses a terrorist plot and arrests, focusing on security and law enforcement.",World,FALSE,"Reasoning: The article discusses a terrorist plot and arrests, focusing on security and law enforcement.
+Answer: World",TRUE
+4251,"AP Poll: Bush, Kerry in Dead Heat (AP)",World,The article discusses political candidates and their popularity.,World,FALSE,"Reasoning: The article discusses political candidates and their popularity.
+Answer: World",TRUE
+3434,U.S. Wildlife Refuges Facing Grave Threats,Sci/Tech,"The article discusses wildlife refuges and their threats, which falls under the category of",World,TRUE,"Reasoning: The article discusses wildlife refuges and their threats, which falls under the category of
+Answer: World",FALSE
+6611,"NTT DoCoMo, Mm02 Sign Deal",Sci/Tech,The article discusses mobile Internet services.,Sci/Tech,FALSE,"Reasoning: The article discusses mobile Internet services.
+Answer: Technology",TRUE
+1622,Static over RFID,Sci/Tech,The article discusses the adoption of RFID technology and its potential impact on the industry.,Sci/Tech,FALSE,"Reasoning: The article discusses the adoption of RFID technology and its potential impact on the industry.
+Answer: Technology",TRUE
+640,"Iraq group to free 3 Indians, 4 others of Kuwait firm - TV (Reuters)",World,The article discusses a kidnapping incident involving employees of a Kuwaiti company being released by,World,TRUE,"Reasoning: The article discusses a kidnapping incident involving employees of a Kuwaiti company being released by
+Answer: World",TRUE
+3780,Cost Cuts Boost Southwest Air Profit,Business,The article discusses airline profits and cost management.,Business,FALSE,"Reasoning: The article discusses airline profits and cost management.
+Answer: Business",TRUE
+1246,"Iraq Group Sets Ransom, Deadline for French Release (Reuters)",World,The article discusses a hostage situation involving French hostages in Iraq.,World,FALSE,"Reasoning: The article discusses a hostage situation involving French hostages in Iraq.
+Answer: World",TRUE
+784,Swing and a Miss for Asteroid,Sci/Tech,The article discusses a near-miss asteroid event.,World,FALSE,"Reasoning: The article discusses a near-miss asteroid event.
+Answer: World",FALSE
+6882,Bonds Could Have Unknowingly Taken Steroids,Sports,The article discusses a controversial doping scandal involving a professional athlete.,Sports,FALSE,"Reasoning: The article discusses a controversial doping scandal involving a professional athlete.
+Answer: Sports",TRUE
+929,Coming to a TV near you: Ads for desktop Linux,Sci/Tech,"The article discusses the acceptance of Linux on television, which falls under the category of",Sci/Tech,TRUE,"Reasoning: The article discusses the acceptance of Linux on television, which falls under the category of
+Answer: Technology",TRUE
+3153,Court Weighs Legal Rights of Mich. Poor (AP),World,The article discusses legal rights and appeals for indigent defendants.,World,FALSE,"Reasoning: The article discusses legal rights and appeals for indigent defendants.
+Answer: World",TRUE
+4445,"In Haiti, Peacekeepers Take on Militants",World,The article discusses peacekeeping operations and military interventions in Haiti.,World,FALSE,"Reasoning: The article discusses peacekeeping operations and military interventions in Haiti.
+Answer: World",TRUE
+3787,Vote Counting Begins in Afghan Elections,World,The article discusses the results of an election.,World,FALSE,"Reasoning: The article discusses the results of an election.
+Answer: World",TRUE
+813,Mobile phone  #39;deafness #39; risk,Sci/Tech,The article discusses a potential health risk associated with mobile phones.,Sci/Tech,FALSE,"Reasoning: The article discusses a potential health risk associated with mobile phones.
+Answer: Technology",TRUE
+6874,Microsoft Updates SQL Server 2005,Sci/Tech,The article discusses software updates and technical previews for Microsoft SQL Server.,Sci/Tech,FALSE,"Reasoning: The article discusses software updates and technical previews for Microsoft SQL Server.
+Answer: Technology",TRUE
+6250,KarstadtQuelle Sells Stake in Venture,Business,The article discusses a business transaction involving a German retailer and a US company.,Business,FALSE,"Reasoning: The article discusses a business transaction involving a German retailer and a US company.
+Answer: Business",TRUE
+132,"Shelling, shooting resumes in breakaway Georgian region (AFP)",World,The article discusses military operations and territorial disputes.,World,FALSE,"Reasoning: The article discusses military operations and territorial disputes.
+Answer: World",TRUE
+2376,"One assist, goal for hometown star",Sports,"The article discusses a professional ice hockey player's performance and celebration, focusing on a",Sports,TRUE,"Reasoning: The article discusses a professional ice hockey player's performance and celebration, focusing on a
+Answer: Sports",TRUE
+5606,Microsoft probing reported flaws in Windows XP SP2,Sci/Tech,The article discusses a software vulnerability in Windows XP Service Pack 2.,Sci/Tech,FALSE,"Reasoning: The article discusses a software vulnerability in Windows XP Service Pack 2.
+Answer: Technology",TRUE
+622,A mixed economic bag in July,Business,"The article discusses economic data and trends, focusing on manufacturing and housing markets.",Business,FALSE,"Reasoning: The article discusses economic data and trends, focusing on manufacturing and housing markets.
+Answer: Business",TRUE
+1978,Burundi: Hold Rebels Responsible for Attack,World,The article discusses a political conflict and the responsibility of a rebel group for a massacre,World,TRUE,"Reasoning: The article discusses a political conflict and the responsibility of a rebel group for a massacre
+Answer: World",TRUE
+943,Japan should outsource more,World,The article discusses the sales of Japanese information services industry.,Business,FALSE,"Reasoning: The article discusses the sales of Japanese information services industry.
+Answer: Business",FALSE
+4644,NASA expert says Bush stifles evidence on global warming,Sci/Tech,"The article discusses climate change and scientific evidence, focusing on the administration's actions regarding",World,TRUE,"Reasoning: The article discusses climate change and scientific evidence, focusing on the administration's actions regarding
+Answer: World",FALSE
+2085,Unilever Cuts Profit Forecasts on Sluggish Sales (Update3),Business,The article discusses a company's financial performance and sales forecasts.,Business,FALSE,"Reasoning: The article discusses a company's financial performance and sales forecasts.
+Answer: Business",TRUE
+4071,Red Hat appoints head of desktop infrastructure,Sci/Tech,"The article discusses the appointment of a new position within a technology company, focusing on",Sci/Tech,TRUE,"Reasoning: The article discusses the appointment of a new position within a technology company, focusing on
+Answer: Technology",TRUE
+6819,Philippines not relieved from nature #39;s curse,World,The article discusses natural disasters and their impact on the Philippines.,World,FALSE,"Reasoning: The article discusses natural disasters and their impact on the Philippines.
+Answer: World",TRUE
+816,"Pakistan province focuses on prayers, curbing vice (Reuters)",World,The article discusses cultural and religious practices in Pakistan.,World,FALSE,"Reasoning: The article discusses cultural and religious practices in Pakistan.
+Answer: World",TRUE
+642,"Casio Shows Off Slim, Trim Digicams",Sci/Tech,"The article discusses the design and features of digital cameras, focusing on their slim and",Sci/Tech,TRUE,"Reasoning: The article discusses the design and features of digital cameras, focusing on their slim and
+Answer: Technology",TRUE
+769,"Revelations on ""children overboard"" incident put pressure on Australian PM (AFP)",World,The article discusses political leadership and accountability.,World,FALSE,"Reasoning: The article discusses political leadership and accountability.
+Answer: World",TRUE
+1260,Button defends F1 decision,Sports,The article discusses a sports performance in Formula 1 racing.,Sports,FALSE,"Reasoning: The article discusses a sports performance in Formula 1 racing.
+Answer: Sports",TRUE
+94,Fund pessimism grows,Business,The article discusses financial market sentiment and investor confidence.,Business,FALSE,"Reasoning: The article discusses financial market sentiment and investor confidence.
+Answer: Business",TRUE
+7435,Baseball's Homeless Franchise,Sports,"The article discusses a baseball franchise moving to a new city, which is a sports",Sports,TRUE,"Reasoning: The article discusses a baseball franchise moving to a new city, which is a sports
+Answer: Sports",TRUE
+5375,"AOL Plans Revamp, Shake Up Management - Reports",Business,The article discusses the restructuring of a major media company.,Business,FALSE,"Reasoning: The article discusses the restructuring of a major media company.
+Answer: Business",TRUE
+7152,Finley is new Angel in outfield,Sports,"The article discusses a baseball player signing a contract with the Angels, focusing on a",Sports,TRUE,"Reasoning: The article discusses a baseball player signing a contract with the Angels, focusing on a
+Answer: Sports",TRUE
+5995,Optimism raises markets,Business,The article discusses financial markets and economic indicators.,Business,FALSE,"Reasoning: The article discusses financial markets and economic indicators.
+Answer: Business",TRUE
+1478,"Grenada In Crisis - Friday 10, September-2004",World,The article discusses natural disasters and humanitarian crisis in Grenada.,World,FALSE,"Reasoning: The article discusses natural disasters and humanitarian crisis in Grenada.
+Answer: World",TRUE
+5201,Wilson well placed in Mexico City,Sports,The article discusses a professional racing event.,Sports,FALSE,"Reasoning: The article discusses a professional racing event.
+Answer: Sports",TRUE
+7268,North Korea to review its role in nuclear talks,World,The article discusses North Korea's role in nuclear talks and its potential reconsideration of,World,TRUE,"Reasoning: The article discusses North Korea's role in nuclear talks and its potential reconsideration of
+Answer: World",TRUE
+7120,Auto Parts Sector Falls on Delphi News,Business,The article discusses the financial performance of a company and its impact on the stock market,Business,TRUE,"Reasoning: The article discusses the financial performance of a company and its impact on the stock market
+Answer: Business",TRUE
+1877,TV war puts tour of India in doubt,Sports,The article discusses a cricket match and the potential impact on a tour of India.,Sports,FALSE,"Reasoning: The article discusses a cricket match and the potential impact on a tour of India.
+Answer: Sports",TRUE
+6810,New Version Of Google Groups Launched,Sci/Tech,"The article discusses a new version of Google Groups, which is a technology-related topic",Sci/Tech,TRUE,"Reasoning: The article discusses a new version of Google Groups, which is a technology-related topic
+Answer: Technology",TRUE
+3742,"QUALCOMM Acquires UK-Based, Mobile User Interface Leader Trigenix",Sci/Tech,The article discusses a technology acquisition by a mobile user interface company.,Sci/Tech,FALSE,"Reasoning: The article discusses a technology acquisition by a mobile user interface company.
+Answer: Technology",TRUE
+7592,Bosnian-Serb prime minister resigns in protest against U.S. sanctions (Canadian Press),World,The article discusses political figures and international sanctions.,World,FALSE,"Reasoning: The article discusses political figures and international sanctions.
+Answer: World",TRUE
+3549,New pension 'would help millions',Business,The article discusses the potential for a new pension system to benefit millions of people.,Business,FALSE,"Reasoning: The article discusses the potential for a new pension system to benefit millions of people.
+Answer: Business",TRUE
+4674,Stocks Up as Oil Slides,Business,The article discusses the impact of oil prices on the stock market.,World,FALSE,"Reasoning: The article discusses the impact of oil prices on the stock market.
+Answer: World",FALSE
+284,Genesis Spacecraft Prepares to Return to Earth with a Piece of the Sun,Sci/Tech,The article discusses a scientific research project involving the Sun.,World,FALSE,"Reasoning: The article discusses a scientific research project involving the Sun.
+Answer: World",FALSE
+3111,Ballmer: Microsoft is listening to customers,Sci/Tech,The article discusses corporate leadership and strategy.,Business,FALSE,"Reasoning: The article discusses corporate leadership and strategy.
+Answer: Business",FALSE
+210,Alaska Wildfires Grow to Record 5 Million Acres (Reuters),Sci/Tech,The article discusses wildfires and their impact on the environment.,World,FALSE,"Reasoning: The article discusses wildfires and their impact on the environment.
+Answer: World",FALSE
+2476,Yanks deflate Sox,Sports,The article discusses a baseball game between the New York Yankees and the Chicago White Sox,Sports,TRUE,"Reasoning: The article discusses a baseball game between the New York Yankees and the Chicago White Sox
+Answer: Sports",TRUE
+32,Indians Mount Charge,Sports,The article discusses a baseball game between the Cleveland Indians and the Minnesota Twins.,Sports,FALSE,"Reasoning: The article discusses a baseball game between the Cleveland Indians and the Minnesota Twins.
+Answer: Sports",TRUE
+463,New Russian-US Team to Leave for ISS in October,Sci/Tech,The article discusses a space mission and the International Space Station.,Sci/Tech,FALSE,"Reasoning: The article discusses a space mission and the International Space Station.
+Answer: Technology",TRUE
+5900,Gates announces new Windows update tool,Sci/Tech,"The article discusses software updates and management tools for Windows, which falls under the Technology",Sci/Tech,TRUE,"Reasoning: The article discusses software updates and management tools for Windows, which falls under the Technology
+Answer: Technology",TRUE
+5560,Intel dauphin Otellini becomes king,Business,The article discusses the transition of power within a technology company.,Business,FALSE,"Reasoning: The article discusses the transition of power within a technology company.
+Answer: Business",TRUE
+6101,Lazarus-like virus hits computers,Business,"The article discusses a computer virus that comes back from the dead, which is a",Sci/Tech,TRUE,"Reasoning: The article discusses a computer virus that comes back from the dead, which is a
+Answer: Technology",FALSE
+1678,Pros in Olympics still in question,Sports,"The article discusses the Olympic Games and athletes, focusing on the possibility of a player",Sports,TRUE,"Reasoning: The article discusses the Olympic Games and athletes, focusing on the possibility of a player
+Answer: Sports",TRUE
+2093,Iran May Soon Resume Uranium Enrichment (AP),World,The article discusses nuclear activities and international relations.,World,FALSE,"Reasoning: The article discusses nuclear activities and international relations.
+Answer: World",TRUE
+4950,Apple adds photos to iPods,Sci/Tech,"The article discusses the addition of photos to iPods, which falls under the category",Sci/Tech,TRUE,"Reasoning: The article discusses the addition of photos to iPods, which falls under the category
+Answer: Technology",TRUE
+5677,Spurs accuse liar Santini,Sports,The article discusses a sports-related incident involving a professional basketball player.,Sports,FALSE,"Reasoning: The article discusses a sports-related incident involving a professional basketball player.
+Answer: Sports",TRUE
+3995,"Liberty Alliance names first director, new members",Sci/Tech,The article discusses the formation and leadership of a new organization focused on identity standards.,Sci/Tech,FALSE,"Reasoning: The article discusses the formation and leadership of a new organization focused on identity standards.
+Answer: Technology",TRUE
+6880,Cali Cartel Boss Sent to U.S. on Drug Charges,World,The article discusses the arrest of a drug cartel boss and extradition to the United States,World,TRUE,"Reasoning: The article discusses the arrest of a drug cartel boss and extradition to the United States
+Answer: World",TRUE
+4275,Downing provides return on McClaren #39;s gamble,Sports,"The article discusses a sports team's performance and a coach's decision, making it",Sports,TRUE,"Reasoning: The article discusses a sports team's performance and a coach's decision, making it
+Answer: Sports",TRUE
+12,"Apple Launches Graphics Software, Video Bundle",Sci/Tech,The article discusses the launch of new software products by a technology company.,Sci/Tech,FALSE,"Reasoning: The article discusses the launch of new software products by a technology company.
+Answer: Technology",TRUE
+5613,France defends itself against accusations of excessive force in &lt;b&gt;...&lt;/b&gt;,World,The article discusses political tensions and international relations.,World,FALSE,"Reasoning: The article discusses political tensions and international relations.
+Answer: World",TRUE
+3487,Astronaut #39;s kudos to Rutan,Sci/Tech,"The article discusses the achievements of a space exploration team and an astronaut, focusing on",World,TRUE,"Reasoning: The article discusses the achievements of a space exploration team and an astronaut, focusing on
+Answer: World",FALSE
+5953,"Stocks Up After Sears Deal, HP Earnings",Business,The article discusses financial performance and stock market movements.,Business,FALSE,"Reasoning: The article discusses financial performance and stock market movements.
+Answer: Business",TRUE
+1040,Mexican columnist murdered,World,"The article discusses a murder in Mexico, which falls under the category of World news",World,TRUE,"Reasoning: The article discusses a murder in Mexico, which falls under the category of World news
+Answer: World",TRUE
+498,Serb denies siege terror charges,World,The article discusses a political event involving a war crime charge.,World,FALSE,"Reasoning: The article discusses a political event involving a war crime charge.
+Answer: World",TRUE
+2238,"Bush, Lawmakers Discuss Social Security (AP)",World,The article discusses political and economic issues related to Social Security reform.,World,FALSE,"Reasoning: The article discusses political and economic issues related to Social Security reform.
+Answer: World",TRUE
+2761,JPEG exploit could beat antivirus software,Sci/Tech,The article discusses cybersecurity and the potential vulnerability of antivirus software.,Sci/Tech,FALSE,"Reasoning: The article discusses cybersecurity and the potential vulnerability of antivirus software.
+Answer: Technology",TRUE
+895,Nigerian troops set off on AU peace mission to Darfur (AFP),World,"The article discusses military operations and peacekeeping efforts in Darfur, Sudan.",World,FALSE,"Reasoning: The article discusses military operations and peacekeeping efforts in Darfur, Sudan.
+Answer: World",TRUE
+4451,PALMER BREAKS TOUR DUCK IN STYLE,Sports,The article discusses a golf tournament victory.,Sports,FALSE,"Reasoning: The article discusses a golf tournament victory.
+Answer: Sports",TRUE
+6626,Swedes Blast Gov't Response to Tsunami (AP),World,"The article discusses a political response to a natural disaster, focusing on the Swedish government",World,TRUE,"Reasoning: The article discusses a political response to a natural disaster, focusing on the Swedish government
+Answer: World",TRUE
+6801,US Says No Plans to Sign New Climate Change Pacts (Reuters),Sci/Tech,The article discusses international climate change policies and agreements.,World,FALSE,"Reasoning: The article discusses international climate change policies and agreements.
+Answer: World",FALSE
+6549,"Eagles 27, Giants 6",Sports,The article discusses a professional football game between the Philadelphia Eagles and the New York Giants,Sports,TRUE,"Reasoning: The article discusses a professional football game between the Philadelphia Eagles and the New York Giants
+Answer: Sports",TRUE
+5689,(5) California 42 Washington 12,Sports,The article discusses a college football game between California and Washington.,Sports,FALSE,"Reasoning: The article discusses a college football game between California and Washington.
+Answer: Sports",TRUE
+7174,ST Tele-TM Intl to buy 47.7 in Idea,Business,The article discusses a business acquisition in the telecommunications industry.,Business,FALSE,"Reasoning: The article discusses a business acquisition in the telecommunications industry.
+Answer: Business",TRUE
+7122,Shares of Video Game Makers Rise Sharply,Business,The article discusses the performance of video game companies and their stock prices.,Business,FALSE,"Reasoning: The article discusses the performance of video game companies and their stock prices.
+Answer: Business",TRUE
+6681,Grinstein: Delta Pilots #39; Retirement Exodus Likely On Wednesday,Business,"The article discusses the retirement of Delta Air Lines pilots, which falls under the category",Business,TRUE,"Reasoning: The article discusses the retirement of Delta Air Lines pilots, which falls under the category
+Answer: Business",TRUE
+164,"Philippine Rebels Free Troops, Talks in Doubt",World,"The article discusses political and military actions in the Philippines, focusing on the conflict between",World,TRUE,"Reasoning: The article discusses political and military actions in the Philippines, focusing on the conflict between
+Answer: World",TRUE
+3252,Verizon unveils wireless retriever,Sci/Tech,"The article discusses a new service for cell phone contacts, which falls under the category",Sci/Tech,TRUE,"Reasoning: The article discusses a new service for cell phone contacts, which falls under the category
+Answer: Technology",TRUE
+866,"Tokyo Stocks Flat, Focus on Data",Business,The article discusses financial market performance and investor sentiment.,Business,FALSE,"Reasoning: The article discusses financial market performance and investor sentiment.
+Answer: Business",TRUE
+3420,Aisin finishes deal for Michigan land,Business,The article discusses a business deal involving a Japanese auto supplier and land acquisition in Michigan,Business,TRUE,"Reasoning: The article discusses a business deal involving a Japanese auto supplier and land acquisition in Michigan
+Answer: Business",TRUE
+2467,US Airways' Unions Brace to Fight Deep Cuts,Business,The article discusses labor negotiations and potential contract changes in the airline industry.,Business,FALSE,"Reasoning: The article discusses labor negotiations and potential contract changes in the airline industry.
+Answer: Business",TRUE
+6830,Dollar Steady Ahead of Jobs Report,Business,The article discusses the stability of the dollar and the upcoming release of U.S.,World,TRUE,"Reasoning: The article discusses the stability of the dollar and the upcoming release of U.S.
+Answer: World",FALSE
+3892,IBM #39;s High-End Power5 Servers Catch HP,Sci/Tech,The article discusses the performance of high-end servers in the technology industry.,Sci/Tech,FALSE,"Reasoning: The article discusses the performance of high-end servers in the technology industry.
+Answer: Technology",TRUE
+4428,Plane of NASCAR Team Hendrick Missing (AP),Sports,The article discusses a plane crash involving NASCAR team members.,Sci/Tech,FALSE,"Reasoning: The article discusses a plane crash involving NASCAR team members.
+Answer: Technology",FALSE
+4577,Photo: SGI's Columbia supercomputer,Sci/Tech,The article discusses the world's fastest supercomputer.,Sci/Tech,FALSE,"Reasoning: The article discusses the world's fastest supercomputer.
+Answer: Technology",TRUE
+480,"Dollar Holds Gains, Fed Comments Help",Business,The article discusses the performance of the U.S. dollar and the Federal Reserve's,World,TRUE,"Reasoning: The article discusses the performance of the U.S. dollar and the Federal Reserve's
+Answer: World",FALSE
+3793,It's always something with Sox,Sports,"The article discusses the Boston Red Sox baseball team and their struggles, focusing on their",Sports,TRUE,"Reasoning: The article discusses the Boston Red Sox baseball team and their struggles, focusing on their
+Answer: Sports",TRUE
+1554,No. 9 Ohio State Edges Marshall on Last-Second FG,Sports,The article discusses a football game between Ohio State and Marshall.,Sports,FALSE,"Reasoning: The article discusses a football game between Ohio State and Marshall.
+Answer: Sports",TRUE
+997,Wharf marks debut with wickets,Sports,"The article discusses cricket, which is a sport.",Sports,FALSE,"Reasoning: The article discusses cricket, which is a sport.
+Answer: Sports",TRUE
+3607,Ballots Pour Into Afghan Counting Centers,World,The article discusses the results of an election in Afghanistan.,World,FALSE,"Reasoning: The article discusses the results of an election in Afghanistan.
+Answer: World",TRUE
+2280,Ex-Enron executive testifies about cover-up,Business,"The article discusses a corporate scandal involving Enron, a major American energy company.",Business,FALSE,"Reasoning: The article discusses a corporate scandal involving Enron, a major American energy company.
+Answer: Business",TRUE
+3097,"Office Depot Chairman, CEO Nelson Resigns",Business,The article discusses the resignation of the CEO of a major corporation.,Business,FALSE,"Reasoning: The article discusses the resignation of the CEO of a major corporation.
+Answer: Business",TRUE
+1379,Cadence poaches another Intel server staffer,Sci/Tech,The article discusses a software developer moving to a new company.,Sci/Tech,FALSE,"Reasoning: The article discusses a software developer moving to a new company.
+Answer: Technology",TRUE
+767,Top-ranked Illinois flyin #39; high,Sports,The article discusses a sports performance and ranking.,Sports,FALSE,"Reasoning: The article discusses a sports performance and ranking.
+Answer: Sports",TRUE
+363,Colgate to cut workforce,Business,The article discusses a company's workforce reduction and factory closures.,Business,FALSE,"Reasoning: The article discusses a company's workforce reduction and factory closures.
+Answer: Business",TRUE
+4385,Agassi bites the dust as Russian Safin sets up final clash with &lt;b&gt;...&lt;/b&gt;,Sports,The article discusses a tennis match and player rankings.,Sports,FALSE,"Reasoning: The article discusses a tennis match and player rankings.
+Answer: Sports",TRUE
+7511,GOP to Sue Over 573 Found Wash. Ballots (AP),World,The article discusses political campaigning and voting.,World,FALSE,"Reasoning: The article discusses political campaigning and voting.
+Answer: World",TRUE
+523,Director Leaves Hollinger Inc. Board,Business,"The article discusses a former director leaving a board, which is related to corporate governance",Business,TRUE,"Reasoning: The article discusses a former director leaving a board, which is related to corporate governance
+Answer: Business",TRUE
+4597,"IBM Unveils Security Intel Service, Notes Big Jump In Attacks",Sci/Tech,The article discusses cybersecurity threats and attacks on critical infrastructure.,Sci/Tech,FALSE,"Reasoning: The article discusses cybersecurity threats and attacks on critical infrastructure.
+Answer: Technology",TRUE
+6230,Toy Safety Glance,Business,The article discusses toy safety issues and recalls.,World,FALSE,"Reasoning: The article discusses toy safety issues and recalls.
+Answer: World",FALSE
+3623,Soweto township marks centenary,World,The article discusses the centenary of a historical event in South Africa.,World,FALSE,"Reasoning: The article discusses the centenary of a historical event in South Africa.
+Answer: World",TRUE
+7082,Japan's comics retool the art,Business,The article discusses the evolution of animation and its influence on popular culture.,World,FALSE,"Reasoning: The article discusses the evolution of animation and its influence on popular culture.
+Answer: World",FALSE
+1881,"Freedom on the March in Iraq, Bush Tells Voters (Reuters)",World,The article discusses political leadership and the U.S. President's stance on Iraq.,World,FALSE,"Reasoning: The article discusses political leadership and the U.S. President's stance on Iraq.
+Answer: World",TRUE
+733,Nonnative Goats Bunking at Yellowstone (AP),Sci/Tech,The article discusses the presence of nonnative animals in a national park.,World,FALSE,"Reasoning: The article discusses the presence of nonnative animals in a national park.
+Answer: World",FALSE
+1805,Stewart Asks to Serve Sentence Soon,Business,"The article discusses Martha Stewart's decision to begin her prison sentence, which is related",Business,TRUE,"Reasoning: The article discusses Martha Stewart's decision to begin her prison sentence, which is related
+Answer: Business",TRUE
+2946,Molson issues earnings warning,Business,"The article discusses a brewery's financial performance and earnings, which falls under the category",Business,TRUE,"Reasoning: The article discusses a brewery's financial performance and earnings, which falls under the category
+Answer: Business",TRUE
+7147,HP targets China with low-cost PC,Business,The article discusses a company's introduction of a low-cost personal computer in China.,Sci/Tech,FALSE,"Reasoning: The article discusses a company's introduction of a low-cost personal computer in China.
+Answer: Technology",FALSE
+6677,Cardinals to Play Broncos,Sports,The article discusses college football and a matchup between two top offenses.,Sports,FALSE,"Reasoning: The article discusses college football and a matchup between two top offenses.
+Answer: Sports",TRUE
+3165,"Venezuela Seeking Arms, Perhaps MiG-29s",World,The article discusses military procurement and potential arms purchases.,World,FALSE,"Reasoning: The article discusses military procurement and potential arms purchases.
+Answer: World",TRUE
+427,Kmart to Sell 18 Stores to Home Depot,Business,The article discusses a retail company selling its stores to another company.,Business,FALSE,"Reasoning: The article discusses a retail company selling its stores to another company.
+Answer: Business",TRUE
+4303,Sri Lanka off to positive start,World,The article discusses a cricket match between Sri Lanka and Pakistan.,Sports,FALSE,"Reasoning: The article discusses a cricket match between Sri Lanka and Pakistan.
+Answer: Sports",FALSE
+889,Youngster Khan taken to school,Sports,The article discusses a young boxer's performance in the Olympic boxing tournament.,Sports,FALSE,"Reasoning: The article discusses a young boxer's performance in the Olympic boxing tournament.
+Answer: Sports",TRUE
+1292,Drug makers target counterfeits,Business,The article discusses pharmaceutical companies and tracking technology to prevent counterfeit drugs.,Business,FALSE,"Reasoning: The article discusses pharmaceutical companies and tracking technology to prevent counterfeit drugs.
+Answer: Business",TRUE
+2652,"Angels 5, Rangers 3",Sports,The article discusses a baseball game between the Angels and the Rangers.,Sports,FALSE,"Reasoning: The article discusses a baseball game between the Angels and the Rangers.
+Answer: Sports",TRUE
+6657,Sharman begins defense in Kazaa case,Sci/Tech,The article discusses the legal defense of a company accused of aiding copyright infringement through peer,Sci/Tech,TRUE,"Reasoning: The article discusses the legal defense of a company accused of aiding copyright infringement through peer
+Answer: Technology",TRUE
+4022,IBM Unveils New Storage Technology,Sci/Tech,The article discusses the unveiling of a new storage technology by IBM.,Sci/Tech,FALSE,"Reasoning: The article discusses the unveiling of a new storage technology by IBM.
+Answer: Technology",TRUE
+3771,"Temasek May Buy Stakes in Minsheng Bank, Medco to Expand Abroad",Business,The article discusses investments and international business deals.,Business,FALSE,"Reasoning: The article discusses investments and international business deals.
+Answer: Business",TRUE
+6207,Deadly fire sweeps through China mines,World,"The article discusses a deadly fire in mines, which falls under the category of World",World,TRUE,"Reasoning: The article discusses a deadly fire in mines, which falls under the category of World
+Answer: World",TRUE
+4744,Nakatani expects a big day at BC,Sports,The article discusses a horse racing event.,Sports,FALSE,"Reasoning: The article discusses a horse racing event.
+Answer: Sports",TRUE
+3327,Stewart hopes Silverstone can hold F1,Sports,The article discusses Formula One racing events and the potential for the sport to continue in,Sports,TRUE,"Reasoning: The article discusses Formula One racing events and the potential for the sport to continue in
+Answer: Sports",TRUE
+4953,Singapore govt extends third-party war risk insurance,Business,"The article discusses insurance coverage for a government entity, which falls under the category of",Business,TRUE,"Reasoning: The article discusses insurance coverage for a government entity, which falls under the category of
+Answer: Business",TRUE
+2746,Motorola cuts may not hurt Chandler,Business,The article discusses a company's restructuring and its potential impact on a city's economy,Business,TRUE,"Reasoning: The article discusses a company's restructuring and its potential impact on a city's economy
+Answer: Business",TRUE
+4692,Lexmark Loss Good for Consumers,Business,The article discusses a legal case involving a consumer electronics company and the Digital Millennium Copyright,Sci/Tech,TRUE,"Reasoning: The article discusses a legal case involving a consumer electronics company and the Digital Millennium Copyright
+Answer: Technology",FALSE
+3699,US troops accelerate operations against Sunni insurgents,World,The article discusses military operations and the conflict in Iraq.,World,FALSE,"Reasoning: The article discusses military operations and the conflict in Iraq.
+Answer: World",TRUE
+1287,Jet could go on market soon to battle Boeing 7E7,Business,"The article discusses the introduction of a new aircraft by Airbus, which is a technology",Sci/Tech,TRUE,"Reasoning: The article discusses the introduction of a new aircraft by Airbus, which is a technology
+Answer: Technology",FALSE
+994,Iraq #39;s Chalabi escapes attempt on his life,World,The article discusses a political assassination attempt on a former Iraqi official.,World,FALSE,"Reasoning: The article discusses a political assassination attempt on a former Iraqi official.
+Answer: World",TRUE
+564,Jamaican Government to Provide Free Internet Access in Poor &lt;b&gt;...&lt;/b&gt;,Sci/Tech,The article discusses government initiatives to provide free internet access in poor communities.,World,FALSE,"Reasoning: The article discusses government initiatives to provide free internet access in poor communities.
+Answer: World",FALSE
+3137,Apple releases Security Update 2004-09-30 (MacCentral),Sci/Tech,The article discusses Apple's release of a security update for their operating system.,Sci/Tech,FALSE,"Reasoning: The article discusses Apple's release of a security update for their operating system.
+Answer: Technology",TRUE
+2468,Pedro: Yanks? No Thanks: Bombers psyche out ace #39;,Sports,The article discusses baseball and player performance.,Sports,FALSE,"Reasoning: The article discusses baseball and player performance.
+Answer: Sports",TRUE
+6125,Icahn Takes The High River,Business,"The article discusses a high-profile investment decision by Carl Icahn, a prominent",Business,TRUE,"Reasoning: The article discusses a high-profile investment decision by Carl Icahn, a prominent
+Answer: Business",TRUE
+765,Yemeni Ambassador to United Nations Dies (AP),World,The article discusses diplomatic relations and international affairs.,World,FALSE,"Reasoning: The article discusses diplomatic relations and international affairs.
+Answer: World",TRUE
+5471,Residents Protest Nation #39;s First Hydrogen Refueling Station,Business,The article discusses protests against a new infrastructure project.,World,FALSE,"Reasoning: The article discusses protests against a new infrastructure project.
+Answer: World",FALSE
+3766,US may help to ease cost of Boeing terror insurance,Business,The article discusses the potential for US to help ease the cost of Boeing's terror,Business,TRUE,"Reasoning: The article discusses the potential for US to help ease the cost of Boeing's terror
+Answer: Business",TRUE
+5165,"Atomic Power Station Halted in Russia, No Radiation",World,The article discusses a nuclear power station malfunction and radiation leak.,World,FALSE,"Reasoning: The article discusses a nuclear power station malfunction and radiation leak.
+Answer: World",TRUE

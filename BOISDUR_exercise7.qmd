@@ -1,46 +1,96 @@
 ---
-title: "BOISDUR_exercise7"
+title: BOISDUR_exercise7
 format: docx
-editor: visual
+editor: source
+engine: knitr
+execute:
+  echo: true
+  warning: false
+  message: false
 ---
 
-# Environment configuration
+# Getting Started
+
+## Environment and Computing Configuration
+
+This exercise evaluates Qwen2.5-1.5B-Instruct as a news desk classifier using four prompting and prediction strategies.
+
+To avoid repeating computationally intensive inference, model predictions are saved as CSV files and imported for evaluation.
+
+### R Packages and Python Dependencies
+
+```{r}
+#| label: report-packages
+if (!requireNamespace("tidyverse", quietly = TRUE)) {
+  install.packages("tidyverse")
+}
+library(tidyverse)
+```
+
+### Inference Environment and Device Selection
+
+```{r}
+#| label: environment-configuration
+#| eval: false
 Sys.setenv(
-  OMP_NUM_THREADS = "2",
-  MKL_NUM_THREADS = "2",
+  OMP_NUM_THREADS = "4",
+  MKL_NUM_THREADS = "4",
+  OPENBLAS_NUM_THREADS = "4",
   TOKENIZERS_PARALLELISM = "false",
   HF_HOME = "/tmp/hf_cache"
 )
+```
 
-# Install pacman if necessary
-if (!requireNamespace("pacman", quietly = TRUE)) {
-  install.packages("pacman")
-}
+```{r}
+#| label: install-pacman-if-necessary
+#| eval: false
+if (!requireNamespace("pacman", quietly = TRUE)) { install.packages("pacman") }
+```
 
-# Load required R packages
-pacman::p_load(
-  tidyverse,
-  quanteda,
-  glmnet,
-  caret,
-  reticulate,
-  install = TRUE
-)
+```{r}
+#| label: load-required-r-packages
+#| eval: false
+pacman::p_load( tidyverse, quanteda, glmnet, caret, reticulate, install = TRUE )
+```
 
-# Declare Python dependencies
+```{r}
+#| label: declare-python-dependencies
+#| eval: false
 py_require(c("torch", "transformers", "accelerate", "datasets"))
+```
 
-# Python environement and device configuration
-transformers <- import("transformers")
+```{r}
+#| label: python-environment-and-device-configuration
+#| eval: false
 torch <- import("torch")
 
+# Configure CPU parallelism
+torch$set_num_threads(4L)
+torch$set_num_interop_threads(1L)
+
+# Import Transformers
+transformers <- import("transformers")
+
+# Detect available computing device
 use_gpu <- torch$cuda$is_available()
 device <- torch$device(ifelse(use_gpu, "cuda", "cpu"))
 
+# Verify configuration
+torch$get_num_threads()
+torch$get_num_interop_threads()
+
 use_gpu
 device
+```
 
-# Data import and preparation
+## Data Preparation
+
+### Importation and Labelling
+
+The AG News dataset consists of four news categories: World, Sports, Business and Sci/Tech. Article titles and descriptions are concatenated to form the input text. Eight training articles (two per category) are randomly selected as few-shot demonstrations, while a stratified sample of 600 test articles (150 per category) is used to evaluate all four models.
+
+```{r}
+#| label: data-import-and-preparation
 ag_train_raw <- read_csv("train.csv", show_col_types = FALSE) |>
   mutate(
     label = factor(`Class Index`,
@@ -57,8 +107,12 @@ ag_test_raw <- read_csv("test.csv", show_col_types = FALSE) |>
                    labels = c("World", "Sports", "Business", "Sci/Tech")),
     text = paste(Title, Description, sep = ". ")
   )
-  
-# Selection of Few-shot exemplers
+```
+
+### Selection of Few-Shot Demonstrations and Test Articles
+
+```{r}
+#| label: selection-of-few-shot-exemplars
 set.seed(8675309)
 
 exemplars <- ag_train_raw |>
@@ -66,24 +120,58 @@ exemplars <- ag_train_raw |>
   slice_sample(n = 2) |>
   ungroup() |>
   slice_sample(prop = 1)
+```
 
-# Stratified test set sampling
+```{r}
+#| label: stratified-test-set-sampling
 test_data <- ag_test_raw |>
   group_by(label) |>
   slice_sample(n = 150) |>
   ungroup() |>
   slice_sample(prop = 1)
-  
-# Sample distribution and verification
-exemplars |> count(label)
+```
 
-test_data |> count(label)
+```{r}
+#| label: sample-distribution-and-verification
+exemplars |>
+  count(label)
+
+test_data |>
+  count(label)
 
 nrow(exemplars)
 nrow(test_data)
+```
 
-# Part I Models
-## 1. Develop your prompt
+### Validation of Saved Predictions
+
+```{r}
+#| label: validation-of-saved-results
+validate_results <- function(results) {
+  stopifnot(
+    nrow(results) == 600L,
+    !anyNA(results$row_id),
+    !anyDuplicated(results$row_id),
+    setequal(results$row_id, test_data$row_id)
+  )
+  idx <- match(test_data$row_id, results$row_id)
+  stopifnot(all(as.character(results$label[idx]) ==
+                  as.character(test_data$label)))
+  results[idx, ] |>
+    mutate(label = factor(label, levels = levels(test_data$label)))
+}
+```
+
+# Part I — Models
+
+## 1. Develop Your Prompt
+
+### Pilot Sample and Demonstrations
+
+A stratified pilot sample of 20 articles (five per category) is drawn from the remaining test articles, excluding the 600 articles in the final evaluation set. An initial subset of four articles is used to compare label formats, followed by a separate subset of eight articles to refine the prompt. These small development samples guide prompt selection rather than estimate final performance.
+
+```{r}
+#| label: creation-of-a-stratified-pilot-sample
 set.seed(8675309)
 
 pilot_data <- ag_test_raw |>
@@ -92,31 +180,64 @@ pilot_data <- ag_test_raw |>
   slice_sample(n = 5) |>
   ungroup() |>
   slice_sample(prop = 1)
-  
-### Pilot sample verification
-  
+```
+
+```{r}
+#| label: pilot-sample-verification
 pilot_data |> count(label)
 
 nrow(pilot_data)
 
 length(intersect(pilot_data$row_id, test_data$row_id))
+```
 
-### Inspection of few-shot exemplars
+```{r}
+#| label: selection-of-pilot-articles-for-batch-testing
+pilot_batch <- pilot_data |>
+  group_by(label) |>
+  slice_head(n = 1) |>
+  ungroup()
+
+pilot_batch |>
+  select(row_id, label, Title)
+```
+
+```{r}
+#| label: independent-pilot-sample-selection
+pilot_validation <- pilot_data |>
+  anti_join(pilot_batch, by = "row_id") |>
+  group_by(label) |>
+  slice_head(n = 2) |>
+  ungroup()
+
+pilot_validation |>
+  select(row_id, label, Title)
+```
+
+### Inspection of the Eight Demonstrations
+
+The original class labels are retained even when an article spans multiple topics, as in the AstraZeneca example.
+
+```{r}
+#| label: inspection-of-few-shot-exemplars
 exemplars |>
   select(label, Title, Description) |>
   print(n = 8, width = Inf)
-  
-### Definition of classification categories
+```
+
+```{r}
+#| label: definition-of-classification-categories
 class_labels <- c("World", "Sports", "Business", "Sci/Tech")
 
-class_codes <- c(
-  "World" = "1",
-  "Sports" = "2",
-  "Business" = "3",
-  "Sci/Tech" = "4"
-)
+class_codes <- c( "World" = "1", "Sports" = "2", "Business" = "3", "Sci/Tech" = "4" )
+```
 
-### Prompt function development
+### Initial Numerical Prompt
+
+The initial prompt defines the four categories using numerical labels (1–4) and asks the model to classify each article according to its primary focus.
+
+```{r}
+#| label: prompt-function-development
 make_prompt <- function(text, exemplars = NULL, cot = FALSE) {
 
   instructions <- paste(
@@ -152,13 +273,10 @@ make_prompt <- function(text, exemplars = NULL, cot = FALSE) {
   demonstrations <- ""
 
   if (!is.null(exemplars)) {
-
     codes <- unname(class_codes[as.character(exemplars$label)])
 
     if (cot) {
-
       stopifnot("rationale" %in% names(exemplars))
-
       demonstrations <- paste(
         paste0(
           "Article: ", exemplars$text,
@@ -167,17 +285,11 @@ make_prompt <- function(text, exemplars = NULL, cot = FALSE) {
         ),
         collapse = "\n\n"
       )
-
     } else {
-
       demonstrations <- paste(
-        paste0(
-          "Article: ", exemplars$text,
-          "\nAnswer: ", codes
-        ),
+        paste0("Article: ", exemplars$text, "\nAnswer: ", codes),
         collapse = "\n\n"
       )
-
     }
   }
 
@@ -189,103 +301,31 @@ make_prompt <- function(text, exemplars = NULL, cot = FALSE) {
     sep = "\n\n"
   )
 }
+```
 
-### Zero-shot prompt inspection
-cat(
-  make_prompt(
-    text = pilot_data$text[1]
-  )
-)
+### Decoder Model and Tokenizer
 
-### Few-shot prompt inspection
-cat(
-  make_prompt(
-    text = pilot_data$text[1],
-    exemplars = exemplars
-  )
-)
+Qwen2.5-1.5B-Instruct is used without task-specific fine-tuning. The tokenizer’s chat template formats the prompts for the model. For next-token scoring, each candidate label must correspond to a single token in the intended prediction context.
 
-### Full Inspection of Few-Shot Exemplars
-for (i in seq_len(nrow(exemplars))) {
-
-  cat(
-    "\nExample:", i,
-    "\nCategory:", as.character(exemplars$label[i]),
-    "\nTitle:", exemplars$Title[i],
-    "\nDescription:", exemplars$Description[i],
-    "\n----------------------------------------\n"
-  )
-
-}
-
-### Construction of Chain-of-Thought Rationales
-exemplars_cot <- exemplars |>
-  mutate(
-    rationale = c(
-
-      # Example 1: Sci/Tech
-      "The article focuses on a mobile-phone-based money transfer service, highlighting the use of digital technology in everyday financial transactions.",
-
-      # Example 2: Business
-      "Although the company operates in the software industry, the main focus is the dismissal of its CEO and corporate competition.",
-
-      # Example 3: Business
-      "The article discusses retail stores, consumer preferences and strategies for attracting younger shoppers.",
-
-      # Example 4: Sports
-      "The article reports an injury sustained by a figure skater during a sporting event.",
-
-      # Example 5: Sci/Tech
-      "The main focus is the provision of mobile Internet services and the development of telecommunications services.",
-
-      # Example 6: World
-      "The article concerns international military operations, political instability and preparations for democratic elections in Iraq.",
-
-      # Example 7: World
-      "The article involves an Anglo-Swedish pharmaceutical company and a US regulatory decision. Its international dimension is relevant, although its focus on corporate profits also makes Business a plausible category.",
-
-      # Example 8: Sports
-      "The article reports a record-breaking NFL performance involving professional football players."
-    )
-  )
-  
-### Verification of chain-of-thought exemplars
-exemplars_cot |>
-  select(label, Title, rationale) |>
-  print(n = 8, width = Inf)
-  
-### Few-Shot Chain-of-Thought Prompt Inspection
-cat(
-  make_prompt(
-    text = pilot_data$text[1],
-    exemplars = exemplars_cot,
-    cot = TRUE
-  )
-)
-
-The three prompting strategies share the same classification instructions and numerical class labels. The few-shot prompt includes eight randomly selected training articles, with two examples per news desk. The chain-of-thought version additionally provides short rationales identifying the textual clues associated with each classification.
-
-Particular attention is paid to distinguishing the primary focus of an article from its broader thematic context, especially when business and technology overlap. The original dataset labels are preserved, including potentially ambiguous classifications.
-
-A stratified pilot sample of 20 articles, excluded from the final evaluation sample, is used to assess and refine the prompting strategies before evaluating the models on the 600 test articles.
-
-### Loading the Pre-trained Decoder Model
+```{r}
+#| label: loading-the-pre-trained-decoder-model
+#| eval: false
 model_name <- "Qwen/Qwen2.5-1.5B-Instruct"
 
-tokenizer <- transformers$AutoTokenizer$from_pretrained(
-  model_name
-)
+tokenizer <- transformers$AutoTokenizer$from_pretrained(model_name)
 
 model <- transformers$AutoModelForCausalLM$from_pretrained(
   model_name,
-  torch_dtype = if (use_gpu) torch$float16 else torch$float32
+  dtype = if (use_gpu) torch$float16 else torch$float32
 )
 
 model <- model$to(device)
-
 invisible(model$eval())
+```
 
-### Verification of Model configuration
+```{r}
+#| label: verification-of-model-configuration
+#| eval: false
 model$config$model_type
 
 model$config$vocab_size
@@ -293,10 +333,83 @@ model$config$vocab_size
 model$device
 
 model$num_parameters()
+```
 
-### Verification of Class Token IDs
-class_token_ids <- lapply(
-  unname(class_codes),
+```{r}
+#| label: formatting-the-prompt-for-qwen
+#| eval: false
+format_prompt <- function(prompt) {
+  messages <- list(list(role = "user", content = prompt))
+  tokenizer$apply_chat_template(
+    messages,
+    tokenize = FALSE,
+    add_generation_prompt = TRUE
+  )
+}
+```
+
+```{r}
+#| label: verification-of-class-token-ids
+#| eval: false
+class_token_ids <- lapply( unname(class_codes), function(x) { unlist(tokenizer$encode( x, add_special_tokens = FALSE )) } )
+
+names(class_token_ids) <- class_labels
+
+class_token_ids
+
+lengths(class_token_ids)
+```
+
+```{r}
+#| label: verification-of-tokens-in-prediction-context
+#| eval: false
+formatted_prompt <- format_prompt(make_prompt(pilot_data$text[1]))
+
+prefix_ids <- unlist( tokenizer$encode( formatted_prompt, add_special_tokens = FALSE ) )
+
+context_check <- sapply( unname(class_codes), function(code) {
+
+full_ids <- unlist(
+  tokenizer$encode(
+    paste0(formatted_prompt, code),
+    add_special_tokens = FALSE
+  )
+)
+
+identical(
+  full_ids,
+  c(prefix_ids, unlist(tokenizer$encode(
+    code,
+    add_special_tokens = FALSE
+  )))
+)
+
+} )
+
+names(context_check) <- class_labels
+
+context_check
+```
+
+### Comparison of Numerical and Nominal Labels
+
+The first numerical prompt exhibited a strong preference for the World category. Adding an explicit answer prefix did not improve accuracy on the initial four articles. Nominal labels were therefore explored. The Sci/Tech category is represented by the output label Technology, which maps back to Sci/Tech during evaluation. Each of the four nominal candidate labels was verified to consist of one token.
+
+```{r}
+#| label: definition-of-alternative-class-labels
+alternative_codes <- c(
+  "World" = "World",
+  "Sports" = "Sports",
+  "Business" = "Business",
+  "Sci/Tech" = "Technology"
+)
+```
+
+```{r}
+#| label: verification-of-alternative-token-ids
+#| eval: false
+alternative_token_ids <- lapply(
+  unname(alternative_codes),
   function(x) {
     unlist(tokenizer$encode(
       x,
@@ -305,81 +418,279 @@ class_token_ids <- lapply(
   }
 )
 
-names(class_token_ids) <- class_labels
+names(alternative_token_ids) <- class_labels
 
-class_token_ids
+alternative_token_ids
 
-lengths(class_token_ids)
+lengths(alternative_token_ids)
+```
 
-### Formatting the Prompt for Qwen
-format_prompt <- function(prompt) {
+```{r}
+#| label: alternative-zero-shot-prompt-development
+make_alternative_prompt <- function(text) {
 
-  messages <- list(
-    list(
-      role = "user",
-      content = prompt
-    )
-  )
-
-  tokenizer$apply_chat_template(
-    messages,
-    tokenize = FALSE,
-    add_generation_prompt = TRUE
+  paste(
+    "You are a news desk classification assistant.",
+    "Classify the following news article into one of four categories:",
+    "",
+    "World: international affairs, politics, conflicts and global events.",
+    "Sports: sporting events, athletes, teams and competitions.",
+    "Business: companies, financial markets, trade and economic affairs.",
+    "Technology: science, technology, computing and technological innovation.",
+    "",
+    "Classify the article according to its primary focus rather than isolated keywords.",
+    "",
+    "Return only one category: World, Sports, Business or Technology.",
+    "Do not provide any explanation.",
+    "",
+    paste0("Article: ", text),
+    sep = "\n"
   )
 }
+```
 
-### Inspection of the formatted prompt
-formatted_prompt <- format_prompt(
-  make_prompt(pilot_data$text[1])
+```{r}
+#| label: verification-of-alternative-tokens-in-context
+#| eval: false
+alternative_prefix <- format_prompt(
+  make_alternative_prompt(pilot_data$text[1])
 )
 
-cat(formatted_prompt)
-
-### verification of tokens in prediction context
-prefix_ids <- unlist(
+alternative_prefix_ids <- unlist(
   tokenizer$encode(
-    formatted_prompt,
+    alternative_prefix,
     add_special_tokens = FALSE
   )
 )
 
-context_check <- sapply(
-  unname(class_codes),
+alternative_context_check <- sapply(
+  unname(alternative_codes),
   function(code) {
 
-    full_ids <- unlist(
-      tokenizer$encode(
-        paste0(formatted_prompt, code),
+    identical(
+      unlist(tokenizer$encode(
+        paste0(alternative_prefix, code),
         add_special_tokens = FALSE
+      )),
+      c(
+        alternative_prefix_ids,
+        unlist(tokenizer$encode(
+          code,
+          add_special_tokens = FALSE
+        ))
       )
     )
 
-    identical(
-      full_ids,
-      c(prefix_ids, unlist(tokenizer$encode(
-        code,
-        add_special_tokens = FALSE
-      )))
-    )
   }
 )
 
-names(context_check) <- class_labels
+names(alternative_context_check) <- class_labels
 
-context_check
+alternative_context_check
+```
 
-### Development of the Text Generation Function
-generate_response <- function(prompt, max_new_tokens = 8L) {
+```{r}
+#| label: batch-inference-function
+#| eval: false
+score_next_token_batch <- function(
+    prompts,
+    answer_prefix = "",
+    candidate_ids = class_token_ids
+) {
 
-  formatted <- format_prompt(prompt)
+  formatted <- lapply(
+    prompts,
+    function(prompt) {
+      paste0(format_prompt(prompt), answer_prefix)
+    }
+  )
 
-  input_ids <- tokenizer$encode(
+  tokenizer$padding_side <- "left"
+
+  inputs <- tokenizer(
     formatted,
+    padding = TRUE,
     add_special_tokens = FALSE,
     return_tensors = "pt"
-  )$to(device)
+  )
 
-  attention_mask <- torch$ones_like(input_ids)
+  input_ids <- inputs$input_ids$to(device)
+  attention_mask <- inputs$attention_mask$to(device)
+
+  output <- with(torch$no_grad(), {
+
+    model(
+      input_ids = input_ids,
+      attention_mask = attention_mask,
+      use_cache = FALSE,
+      logits_to_keep = 1L
+    )
+
+  })
+
+  last_logits <- output$logits$select(1L, -1L)
+
+ token_ids <- torch$tensor(
+  as.integer(unlist(candidate_ids)),
+  dtype = torch$long
+)$to(device)
+
+  selected_logits <- last_logits$index_select(
+    1L, token_ids
+  )
+
+  probabilities <- torch$softmax(
+    selected_logits,
+    dim = 1L
+  )
+
+  scores <- as.matrix(
+    probabilities$float()$cpu()$numpy()
+  )
+
+  colnames(scores) <- class_labels
+
+  scores
+}
+```
+
+#### Initial Pilot Comparison (Recorded Results)
+
+```{r}
+#| label: recorded-initial-pilot-results
+tibble(
+  Strategy = c("Numerical labels", "Numerical labels with answer prefix",
+               "Nominal labels"),
+  N = 4L,
+  Correct = c(1L, 1L, 1L)
+) |>
+  mutate(Accuracy = Correct / N)
+```
+
+### Final Compact Prompt
+
+The nominal prompt is shortened by placing the article before the category descriptions and the final output instruction. The compact prompt specifies exactly one permissible label and is used in Models 1 and 2, as well as in the few-shot prompt for Model 3.
+
+```{r}
+#| label: compact-zero-shot-prompt-development
+make_compact_prompt <- function(text) {
+
+  paste(
+    "Classify the following news article.",
+    "",
+    paste0("Article: ", text),
+    "",
+    "Choose the most appropriate news desk:",
+    "World: politics, international affairs and conflicts.",
+    "Sports: athletes, teams and sporting competitions.",
+    "Business: corporate decisions, finance and economics.",
+    "Technology: scientific research, space, computing and technology.",
+    "",
+    "Return exactly one label: World, Sports, Business or Technology.",
+    sep = "\n"
+  )
+}
+```
+
+```{r}
+#| label: compact-prompt-example
+cat(make_compact_prompt(pilot_validation$text[1]))
+```
+
+#### Validation of the Final Prompt
+
+The nominal and compact prompts are compared on eight additional pilot articles using next-token scoring. The compact prompt correctly classifies six articles (75%), compared with three (37.5%) for the nominal prompt, and is therefore retained for the final evaluation.
+
+```{r}
+#| label: comparison-of-nominal-and-compact-prompts
+#| eval: false
+nominal_validation_scores <- score_next_token_batch(
+  prompts = lapply(
+    pilot_validation$text,
+    make_alternative_prompt
+  ),
+  candidate_ids = alternative_token_ids
+)
+
+compact_validation_scores <- score_next_token_batch(
+  prompts = lapply(
+    pilot_validation$text,
+    make_compact_prompt
+  ),
+  candidate_ids = alternative_token_ids
+)
+```
+
+```{r}
+#| label: final-prompt-performance-assessment
+#| eval: false
+validation_results <- pilot_validation |>
+  mutate(
+    nominal_prediction = class_labels[max.col(
+      nominal_validation_scores,
+      ties.method = "first"
+    )],
+    compact_prediction = class_labels[max.col(
+      compact_validation_scores,
+      ties.method = "first"
+    )]
+  ) |>
+  select(
+    row_id,
+    Title,
+    label,
+    nominal_prediction,
+    compact_prediction
+  )
+
+print(validation_results, width = Inf)
+
+tibble(
+  Strategy = c("Nominal prompt", "Compact prompt"),
+  Accuracy = c(
+    mean(validation_results$label ==
+           validation_results$nominal_prediction),
+    mean(validation_results$label ==
+           validation_results$compact_prediction)
+  )
+)
+```
+
+```{r}
+#| label: recorded-validation-results
+tibble(
+  Strategy = c("Nominal prompt", "Compact prompt"),
+  N = 8L,
+  Correct = c(3L, 6L)
+) |>
+  mutate(Accuracy = Correct / N)
+```
+
+## 2. Model 1 — Zero-Shot Text Generation
+
+### Prediction Strategy
+
+The model receives the compact prompt without training examples. Greedy decoding is used with a maximum of eight generated tokens. Responses that do not match one of the four predefined labels are treated as classification errors. The first-token logits are also retained for Model 2.
+
+```{r}
+#| label: zero-shot-generation-function
+#| eval: false
+predict_zero_shot_batch <- function(texts, max_new_tokens = 8L) {
+
+  prompts <- lapply(texts, make_compact_prompt)
+  formatted <- lapply(prompts, format_prompt)
+
+  tokenizer$padding_side <- "left"
+
+  inputs <- tokenizer(
+    formatted,
+    padding = TRUE,
+    add_special_tokens = FALSE,
+    return_tensors = "pt"
+  )
+
+  input_ids <- inputs$input_ids$to(device)
+  attention_mask <- inputs$attention_mask$to(device)
 
   input_length <- as.integer(input_ids$size(1L))
 
@@ -391,57 +702,1694 @@ generate_response <- function(prompt, max_new_tokens = 8L) {
       max_new_tokens = as.integer(max_new_tokens),
       do_sample = FALSE,
       num_beams = 1L,
-      pad_token_id = tokenizer$pad_token_id
+      pad_token_id = tokenizer$pad_token_id,
+      return_dict_in_generate = TRUE,
+      output_logits = TRUE
     )
 
   })
 
-  generated_ids <- output$select(0L, 0L)$narrow(
-    0L,
+  # Extract generated responses
+  generated_ids <- output$sequences$narrow(
+    1L,
     input_length,
-    as.integer(output$size(1L)) - input_length
+    as.integer(output$sequences$size(1L)) - input_length
   )
 
-  tokenizer$decode(
-    generated_ids$cpu(),
-    skip_special_tokens = TRUE
+  responses <- unlist(
+    tokenizer$batch_decode(
+      generated_ids$cpu(),
+      skip_special_tokens = TRUE
+    )
+  )
+
+  # Convert generated responses into class labels
+  predictions <- class_labels[
+    match(
+      trimws(responses),
+      unname(alternative_codes)
+    )
+  ]
+
+  # Extract first-token logits for Model 2
+  raw_logits <- output$logits
+
+  first_logits <- if (is.list(raw_logits)) {
+    raw_logits[[1L]]
+  } else {
+    reticulate::py_get_item(raw_logits, 0L)
+  }
+
+  token_ids <- torch$tensor(
+    as.integer(unlist(alternative_token_ids)),
+    dtype = torch$long
+  )$to(device)
+
+  selected_logits <- first_logits$index_select(
+    1L, token_ids
+  )
+
+  scores <- as.matrix(
+    selected_logits$float()$cpu()$numpy()
+  )
+
+  colnames(scores) <- paste0("logit_", 1:4)
+
+  bind_cols(
+    tibble(
+      response = responses,
+      prediction_m1 = predictions
+    ),
+    as_tibble(scores)
   )
 }
+```
 
-### Initial Zero-Shot Generation Test
-pilot_prompt <- make_prompt(
-  text = pilot_data$text[1]
+### Full Test Set Inference and Checkpointing
+
+```{r}
+#| label: batch-configuration-and-checkpoint-initialization
+#| eval: false
+batch_size <- 8L
+
+checkpoint_file <- "exercise7_zero_shot_checkpoint.rds"
+
+batch_indices <- split(
+  seq_len(nrow(test_data)),
+  ceiling(seq_len(nrow(test_data)) / batch_size)
 )
 
-system.time({
+length(batch_indices)
 
-  pilot_response <- generate_response(
-    prompt = pilot_prompt,
+if (file.exists(checkpoint_file)) {
+
+  checkpoint <- readRDS(checkpoint_file)
+
+  stopifnot(
+    identical(checkpoint$test_data, test_data)
+  )
+
+  zero_shot_results <- checkpoint$results
+
+} else {
+
+  zero_shot_results <- tibble(
+    row_id = integer()
+  )
+
+}
+
+cat(
+  "Articles already classified:",
+  nrow(zero_shot_results),
+  "/",
+  nrow(test_data)
+)
+```
+
+```{r}
+#| label: full-test-set-batch-inference
+#| eval: false
+for (i in seq_along(batch_indices)) {
+
+  indices <- batch_indices[[i]]
+
+  batch_data <- test_data[indices, ]
+
+  # Exclude previously classified articles
+  batch_data <- batch_data |>
+    filter(!row_id %in% zero_shot_results$row_id)
+
+  if (nrow(batch_data) == 0L) {
+    next
+  }
+
+  # Generate predictions and extract logits
+  batch_predictions <- predict_zero_shot_batch(
+    texts = batch_data$text,
     max_new_tokens = 8L
   )
 
-})
+  stopifnot(
+    nrow(batch_predictions) == nrow(batch_data)
+  )
 
-pilot_response
+  batch_results <- bind_cols(
+    batch_data |>
+      select(row_id, Title, label),
+    batch_predictions
+  )
 
-pilot_data$label[1]
+  zero_shot_results <- bind_rows(
+    zero_shot_results,
+    batch_results
+  )
 
-### Initial Chain-of-Thought Generation Test
-pilot_prompt_cot <- make_prompt(
-  text = pilot_data$text[1],
-  exemplars = exemplars_cot,
-  cot = TRUE
+  # Save intermediate results
+  saveRDS(
+    list(
+      test_data = test_data,
+      results = zero_shot_results
+    ),
+    paste0(checkpoint_file, ".tmp")
+  )
+
+  stopifnot(
+    file.rename(
+      paste0(checkpoint_file, ".tmp"),
+      checkpoint_file
+    )
+  )
+
+  # Display progress
+  cat(
+    sprintf(
+      "Batch %d/%d | Articles classified: %d/%d | %.1f%%\n",
+      i,
+      length(batch_indices),
+      nrow(zero_shot_results),
+      nrow(test_data),
+      100 * nrow(zero_shot_results) / nrow(test_data)
+    )
+  )
+
+  flush.console()
+}
+```
+
+```{r}
+#| label: saving-zero-shot-predictions
+#| eval: false
+stopifnot(
+  nrow(zero_shot_results) == 600L,
+  !anyDuplicated(zero_shot_results$row_id),
+  setequal(zero_shot_results$row_id, test_data$row_id)
 )
 
-system.time({
+zero_shot_results <- zero_shot_results |>
+  arrange(match(row_id, test_data$row_id))
 
-  pilot_response_cot <- generate_response(
-    prompt = pilot_prompt_cot,
-    max_new_tokens = 64L
+saveRDS(
+  zero_shot_results,
+  "exercise7_zero_shot_results.rds"
+)
+
+write_csv(
+  zero_shot_results,
+  "exercise7_zero_shot_results.csv"
+)
+
+glimpse(zero_shot_results)
+```
+
+### Importation and Evaluation of Saved Predictions
+
+```{r}
+#| label: import-zero-shot-results
+zero_shot_results <- if (file.exists("exercise7_zero_shot_results.csv")) {
+  read_csv("exercise7_zero_shot_results.csv", show_col_types = FALSE)
+} else {
+  read_csv("exercise7_model2_results.csv", show_col_types = FALSE) |>
+    select(row_id, Title, label, response, prediction_m1,
+           logit_1, logit_2, logit_3, logit_4)
+}
+zero_shot_results <- validate_results(zero_shot_results)
+```
+
+```{r}
+#| label: model-1-overall-classification-accuracy
+model1_results <- zero_shot_results |>
+  mutate(
+    correct = !is.na(prediction_m1) &
+      prediction_m1 == as.character(label)
+  )
+
+model1_accuracy <- tibble(
+  Model = "Zero-Shot Text Generation",
+  N = nrow(model1_results),
+  Correct_predictions = sum(model1_results$correct),
+  Invalid_responses = sum(is.na(
+    model1_results$prediction_m1
+  )),
+  Accuracy = mean(model1_results$correct)
+)
+
+model1_accuracy
+```
+
+Model 1 correctly classifies 510 of the 600 articles, achieving an accuracy of 85%. Three responses (0.5%) do not match the predefined categories, illustrating a limitation of unconstrained text generation.
+
+## 3. Model 2 — Zero-Shot Next-Token Logit Scoring
+
+### Candidate Logit Extraction and Classification
+
+Model 2 uses the same compact prompt as Model 1 but selects the category with the highest first-token logit among the four candidate labels: World, Sports, Business and Technology. The logits retained during Model 1 are reused.
+
+```{r}
+#| label: extraction-of-class-specific-logits
+logit_matrix <- zero_shot_results |>
+  select(logit_1, logit_2, logit_3, logit_4) |>
+  as.matrix()
+
+colnames(logit_matrix) <- class_labels
+
+dim(logit_matrix)
+
+head(logit_matrix)
+```
+
+```{r}
+#| label: next-token-logit-classification
+model2_results <- zero_shot_results |>
+  mutate(
+    prediction_m2 = class_labels[
+      max.col(logit_matrix, ties.method = "first")
+    ],
+    correct_m2 = prediction_m2 == as.character(label)
+  )
+
+model2_results |>
+  select(row_id, label, prediction_m2, correct_m2) |>
+  head(10)
+```
+
+```{r}
+#| label: model-2-performance-evaluation
+model2_accuracy <- tibble(
+  Model = "Zero-Shot Next-Token Logit Scoring",
+  N = nrow(model2_results),
+  Correct_predictions = sum(model2_results$correct_m2),
+  Invalid_responses = sum(is.na(
+    model2_results$prediction_m2
+  )),
+  Accuracy = mean(model2_results$correct_m2)
+)
+
+print(model2_accuracy, width = Inf)
+```
+
+### Comparison of the Two Zero-Shot Models
+
+```{r}
+#| label: comparison-of-zero-shot-classification-methods
+zero_shot_comparison <- bind_rows(
+  model1_accuracy,
+  model2_accuracy
+)
+
+print(zero_shot_comparison, width = Inf)
+```
+
+```{r}
+#| label: agreement-between-zero-shot-models
+model_agreement <- model2_results |>
+  mutate(
+    agreement = !is.na(prediction_m1) &
+      prediction_m1 == prediction_m2
+  )
+
+tibble(
+  Identical_predictions = sum(model_agreement$agreement),
+  Different_predictions = sum(!model_agreement$agreement),
+  Agreement_rate = mean(model_agreement$agreement)
+)
+```
+
+```{r}
+#| label: inspection-of-classification-disagreements
+model_agreement |>
+  filter(!agreement) |>
+  select(
+    row_id,
+    Title,
+    label,
+    response,
+    prediction_m1,
+    prediction_m2
+  ) |>
+  print(n = Inf, width = Inf)
+```
+
+Model 2 achieves an accuracy of 85.5%, correctly classifying 513 articles. The two zero-shot models agree on 99.5% of the predictions. All three disagreements concern Sci/Tech articles for which Model 1 produced semantically relevant but invalid labels (Science or Science/Food/Environment).
+
+The improvement therefore results from enforcing the predefined classification scheme rather than correcting thematic classification errors among the valid responses.
+
+## 4. Model 3 — Few-Shot Next-Token Logit Scoring
+
+### Construction of the Few-Shot Prompt
+
+Model 3 adds eight labelled training demonstrations to the compact prompt and uses the same next-token scoring procedure as Model 2. This tests whether in-context examples improve classification performance.
+
+```{r}
+#| label: development-of-few-shot-prompt
+make_few_shot_prompt <- function(text, exemplars) {
+
+  example_labels <- unname(
+    alternative_codes[as.character(exemplars$label)]
+  )
+
+  demonstrations <- paste(
+    paste0(
+      "Article: ", exemplars$text,
+      "\nAnswer: ", example_labels
+    ),
+    collapse = "\n\n"
+  )
+
+  paste(
+    "Examples of classified news articles:",
+    demonstrations,
+    make_compact_prompt(text),
+    sep = "\n\n"
+  )
+}
+```
+
+### Prefix Caching and Batched Inference
+
+To reduce computational costs, prefix caching is used to reuse the key-value representations of the 586 tokens shared across few-shot prompts. On the eight pilot articles, this optimisation reduced CPU inference time by 63.2% without changing the predicted categories. The final evaluation was performed on an NVIDIA Tesla T4 GPU.
+
+```{r}
+#| label: prefix-caching-function
+#| eval: false
+reticulate::py_run_string(r"(
+import torch
+import copy
+
+@torch.inference_mode()
+def build_prefix_cache(model, tokenizer, prompts):
+
+    sequences = [
+        tokenizer.encode(p, add_special_tokens=False)
+        for p in prompts
+    ]
+
+    prefix = []
+
+    for tokens in zip(*sequences):
+        if len(set(tokens)) != 1:
+            break
+        prefix.append(tokens[0])
+
+    # Leave at least one token outside the cache
+    prefix = prefix[:min(len(s) for s in sequences) - 1]
+
+    assert len(prefix) > 0
+
+    input_ids = torch.tensor(
+        [prefix], dtype=torch.long, device=model.device
+    )
+
+    output = model(
+        input_ids=input_ids,
+        attention_mask=torch.ones_like(input_ids),
+        use_cache=True,
+        logits_to_keep=1
+    )
+
+    return {
+        'prefix': prefix,
+        'prefix_length': len(prefix),
+        'cache': output.past_key_values
+    }
+
+
+@torch.inference_mode()
+def score_cached_batch(model, tokenizer, prompts,
+                       cache_info, candidate_ids):
+
+    prefix = cache_info['prefix']
+    prefix_length = len(prefix)
+
+    sequences = [
+        tokenizer.encode(p, add_special_tokens=False)
+        for p in prompts
+    ]
+
+    assert all(
+        s[:prefix_length] == prefix
+        for s in sequences
+    )
+
+    suffixes = [s[prefix_length:] for s in sequences]
+
+    assert all(len(s) > 0 for s in suffixes)
+
+    batch_size = len(suffixes)
+    max_length = max(len(s) for s in suffixes)
+
+    suffix_ids = torch.full(
+        (batch_size, max_length),
+        tokenizer.pad_token_id,
+        dtype=torch.long,
+        device=model.device
+    )
+
+    suffix_mask = torch.zeros_like(suffix_ids)
+
+    for i, suffix in enumerate(suffixes):
+        suffix_ids[i, -len(suffix):] = torch.tensor(
+            suffix, device=model.device
+        )
+        suffix_mask[i, -len(suffix):] = 1
+
+    attention_mask = torch.cat(
+        [
+            torch.ones(
+                (batch_size, prefix_length),
+                dtype=torch.long,
+                device=model.device
+            ),
+            suffix_mask
+        ],
+        dim=1
+    )
+
+    position_ids = (
+        attention_mask.cumsum(dim=1) - 1
+    )[:, -max_length:]
+
+    cache = copy.deepcopy(cache_info['cache'])
+    cache.batch_repeat_interleave(batch_size)
+
+    output = model(
+        input_ids=suffix_ids,
+        attention_mask=attention_mask,
+        position_ids=position_ids,
+        past_key_values=cache,
+        use_cache=True,
+        logits_to_keep=1
+    )
+
+    logits = output.logits[:, -1, :]
+
+    selected = logits[:, candidate_ids]
+
+    return torch.softmax(
+        selected.float(), dim=1
+    ).cpu().numpy()
+)")
+
+cache_helpers <- reticulate::import_main(
+  convert = FALSE
+)
+```
+
+```{r}
+#| label: initialization-of-few-shot-prefix-cache
+#| eval: false
+all_few_shot_prompts <- lapply(
+  c(pilot_validation$text, test_data$text),
+  function(text) {
+    format_prompt(
+      make_few_shot_prompt(
+        text = text,
+        exemplars = exemplars
+      )
+    )
+  }
+)
+
+cache_initialization_time <- system.time({
+
+  few_shot_cache <- cache_helpers$build_prefix_cache(
+    model,
+    tokenizer,
+    all_few_shot_prompts
   )
 
 })
 
-cat(pilot_response_cot)
+cache_initialization_time
 
+reticulate::py_to_r(
+  few_shot_cache$prefix_length
+)
+```
 
+```{r}
+#| label: cached-few-shot-inference
+#| eval: false
+predict_few_shot_cached <- function(texts) {
+
+  prompts <- lapply(
+    texts,
+    function(text) {
+      format_prompt(
+        make_few_shot_prompt(
+          text = text,
+          exemplars = exemplars
+        )
+      )
+    }
+  )
+
+  scores <- reticulate::py_to_r(
+    cache_helpers$score_cached_batch(
+      model,
+      tokenizer,
+      prompts,
+      few_shot_cache,
+      as.list(as.integer(
+        unlist(alternative_token_ids)
+      ))
+    )
+  )
+
+  scores <- as.matrix(scores)
+
+  colnames(scores) <- class_labels
+
+  scores
+}
+```
+
+### Batched Inference and Checkpointing
+
+```{r}
+#| label: few-shot-batch-configuration
+#| eval: false
+few_shot_batch_size <- 8L
+
+few_shot_checkpoint_file <-
+  "exercise7_few_shot_gpu_checkpoint.rds"
+
+few_shot_indices <- split(
+  seq_len(nrow(test_data)),
+  ceiling(
+    seq_len(nrow(test_data)) /
+      few_shot_batch_size
+  )
+)
+
+if (file.exists(few_shot_checkpoint_file)) {
+
+  checkpoint <- readRDS(
+    few_shot_checkpoint_file
+  )
+
+  stopifnot(
+    identical(checkpoint$test_data, test_data)
+  )
+
+  model3_results <- checkpoint$results
+
+} else {
+
+  model3_results <- tibble(
+    row_id = integer()
+  )
+
+}
+
+cat(
+  "Articles already classified:",
+  nrow(model3_results),
+  "/",
+  nrow(test_data)
+)
+```
+
+```{r}
+#| label: cached-few-shot-batch-classification
+#| eval: false
+for (i in seq_along(few_shot_indices)) {
+
+  indices <- few_shot_indices[[i]]
+
+  batch_data <- test_data[indices, ] |>
+    filter(!row_id %in% model3_results$row_id)
+
+  if (nrow(batch_data) == 0L) {
+    next
+  }
+
+  scores <- predict_few_shot_cached(
+    batch_data$text
+  )
+
+  batch_results <- batch_data |>
+    select(row_id, Title, label) |>
+    mutate(
+      prediction_m3 = class_labels[
+        max.col(scores, ties.method = "first")
+      ],
+      correct_m3 = prediction_m3 ==
+        as.character(label)
+    )
+
+  model3_results <- bind_rows(
+    model3_results,
+    batch_results
+  )
+
+  saveRDS(
+    list(
+      test_data = test_data,
+      results = model3_results
+    ),
+    paste0(few_shot_checkpoint_file, ".tmp")
+  )
+
+  stopifnot(
+    file.rename(
+      paste0(few_shot_checkpoint_file, ".tmp"),
+      few_shot_checkpoint_file
+    )
+  )
+
+  cat(
+    sprintf(
+      "Batch %d/%d | Articles classified: %d/600 | Accuracy: %.2f%%\n",
+      i,
+      length(few_shot_indices),
+      nrow(model3_results),
+      100 * mean(model3_results$correct_m3)
+    )
+  )
+
+  flush.console()
+}
+```
+
+### Importation and Evaluation of Saved Predictions
+
+```{r}
+#| label: import-model3-results
+model3_results <- read_csv(
+  "exercise7_model3_results.csv", show_col_types = FALSE
+) |>
+  validate_results() |>
+  mutate(correct_m3 = !is.na(prediction_m3) &
+           prediction_m3 == as.character(label))
+```
+
+```{r}
+#| label: model3-performance-evaluation
+model3_accuracy <- tibble(
+  Model = "Few-Shot Next-Token Logit Scoring",
+  N = nrow(model3_results),
+  Correct_predictions = sum(
+    model3_results$correct_m3
+  ),
+  Invalid_responses = sum(
+    is.na(model3_results$prediction_m3)
+  ),
+  Accuracy = mean(model3_results$correct_m3)
+)
+
+print(model3_accuracy, width = Inf)
+```
+
+Model 3 achieves an accuracy of 81.17%, correctly classifying 487 articles without producing invalid responses. Contrary to the preliminary findings on the pilot sample, adding eight training demonstrations reduces accuracy by 4.33 percentage points compared with Model 2.
+
+This suggests that in-context demonstrations do not necessarily improve classification performance. Their relevance, ambiguity and ordering may influence the predicted categories, although the aggregate results alone cannot establish these explanations.
+
+## 5. Model 4 — Few-Shot Chain-of-Thought Classification
+
+### Construction of Demonstration Rationales
+
+Model 4 supplements the same eight demonstrations with short rationales identifying textual clues relevant to each category. The rationales are shortened in the final prompt, while the original labels are preserved.
+
+```{r}
+#| label: construction-of-chain-of-thought-rationales
+exemplars_cot <- exemplars |>
+  mutate( rationale = c(
+
+  # Example 1: Sci/Tech
+  "The article focuses on a mobile-phone-based money transfer service, highlighting the use of digital technology in everyday financial transactions.",
+
+  # Example 2: Business
+  "Although the company operates in the software industry, the main focus is the dismissal of its CEO and corporate competition.",
+
+  # Example 3: Business
+  "The article discusses retail stores, consumer preferences and strategies for attracting younger shoppers.",
+
+  # Example 4: Sports
+  "The article reports an injury sustained by a figure skater during a sporting event.",
+
+  # Example 5: Sci/Tech
+  "The main focus is the provision of mobile Internet services and the development of telecommunications services.",
+
+  # Example 6: World
+  "The article concerns international military operations, political instability and preparations for democratic elections in Iraq.",
+
+  # Example 7: World
+  "The article involves an Anglo-Swedish pharmaceutical company and a US regulatory decision. Its international dimension is relevant, although its focus on corporate profits also makes Business a plausible category.",
+
+  # Example 8: Sports
+  "The article reports a record-breaking NFL performance involving professional football players."
+)
+
+)
+```
+
+```{r}
+#| label: shortening-demonstration-rationales
+exemplars_cot_short <- exemplars_cot |>
+  mutate(
+    rationale = c(
+      "Mobile technology enables electronic money transfers.",
+      "The article focuses on corporate leadership and competition.",
+      "The article discusses retail strategies and consumer preferences.",
+      "A figure skater is injured during a competition.",
+      "The article focuses on mobile Internet services.",
+      "The article discusses military operations and democratic elections.",
+      "An international pharmaceutical company faces a regulatory decision.",
+      "The article reports a record-breaking NFL performance."
+    )
+  )
+```
+
+```{r}
+#| label: inspection-of-final-rationales
+exemplars_cot_short |> select(label, Title, rationale) |> print(n = 8, width = Inf)
+```
+
+### Prompt Revision and Controlled Classification
+
+Initial chain-of-thought experiments revealed difficulties in generating responses that followed the requested output format. A controlled two-stage approach was therefore implemented: the model first generates a short rationale and then selects a category through next-token logit scoring conditional on this rationale.
+
+Unlike conventional free-generation CoT, the final answer is constrained to the four predefined labels. This distinction is important when interpreting the absence of invalid responses.
+
+```{r}
+#| label: revised-chain-of-thought-prompt
+make_cot_prompt_short <- function(text, exemplars) {
+
+  example_labels <- unname(
+    alternative_codes[as.character(exemplars$label)]
+  )
+
+  demonstrations <- paste(
+    paste0(
+      "Article: ", exemplars$text,
+      "\nReasoning: ", exemplars$rationale,
+      "\nAnswer: ", example_labels
+    ),
+    collapse = "\n\n"
+  )
+
+  paste(
+    "Classify news articles into four categories.",
+    "World: politics and international affairs.",
+    "Sports: athletes and sporting competitions.",
+    "Business: companies, finance and economics.",
+    "Technology: science, computing and technology.",
+    "Examples:",
+    demonstrations,
+    paste0("Article: ", text),
+    "Choose exactly ONE category, even if several seem relevant.",
+    "Give a reason in no more than ten words.",
+    "Do not discuss alternative categories.",
+    "Follow the two-line format of the examples.",
+    sep = "\n\n"
+  )
+}
+```
+
+```{r}
+#| label: initialization-of-cot-prefix-cache
+#| eval: false
+all_cot_prompts <- lapply(
+  c(pilot_validation$text, test_data$text),
+  function(text) {
+    format_prompt(
+      make_cot_prompt_short(
+        text,
+        exemplars_cot_short
+      )
+    )
+  }
+)
+
+cot_cache <- cache_helpers$build_prefix_cache(
+  model,
+  tokenizer,
+  all_cot_prompts
+)
+
+reticulate::py_to_r(cot_cache$prefix_length)
+```
+
+```{r}
+#| label: generation-of-short-rationales
+#| eval: false
+reticulate::py_run_string(r"(
+@torch.inference_mode()
+def generate_short_rationales(model, tokenizer, prompts,
+                              cache_info, max_new_tokens=16):
+
+    prefix = cache_info['prefix']
+    prefix_length = len(prefix)
+
+    sequences = [
+        tokenizer.encode(p, add_special_tokens=False)
+        for p in prompts
+    ]
+
+    assert all(
+        s[:prefix_length] == prefix
+        for s in sequences
+    )
+
+    suffixes = [s[prefix_length:] for s in sequences]
+
+    batch_size = len(suffixes)
+    max_length = max(len(s) for s in suffixes)
+
+    input_ids = torch.full(
+        (batch_size, max_length),
+        tokenizer.pad_token_id,
+        dtype=torch.long,
+        device=model.device
+    )
+
+    suffix_mask = torch.zeros_like(input_ids)
+
+    for i, suffix in enumerate(suffixes):
+        input_ids[i, -len(suffix):] = torch.tensor(
+            suffix, device=model.device
+        )
+        suffix_mask[i, -len(suffix):] = 1
+
+    attention_mask = torch.cat([
+        torch.ones(
+            (batch_size, prefix_length),
+            dtype=torch.long,
+            device=model.device
+        ),
+        suffix_mask
+    ], dim=1)
+
+    position_ids = (
+        attention_mask.cumsum(dim=1) - 1
+    )[:, -max_length:]
+
+    cache = copy.deepcopy(cache_info['cache'])
+    cache.batch_repeat_interleave(batch_size)
+
+    output = model(
+        input_ids=input_ids,
+        attention_mask=attention_mask,
+        position_ids=position_ids,
+        past_key_values=cache,
+        use_cache=True,
+        logits_to_keep=1
+    )
+
+    generated = [[] for _ in range(batch_size)]
+    finished = [False] * batch_size
+
+    eos_ids = model.generation_config.eos_token_id
+
+    if eos_ids is None:
+        eos_ids = []
+    elif isinstance(eos_ids, int):
+        eos_ids = [eos_ids]
+
+    for step in range(max_new_tokens):
+
+        next_ids = output.logits[:, -1, :].argmax(dim=-1)
+
+        for i, token in enumerate(next_ids.tolist()):
+
+            if finished[i]:
+                continue
+
+            if token in eos_ids:
+                finished[i] = True
+                continue
+
+            generated[i].append(token)
+
+            text = tokenizer.decode(
+                generated[i],
+                skip_special_tokens=True
+            ).lstrip()
+
+            if '\n' in text or 'Answer:' in text:
+                finished[i] = True
+
+        if all(finished) or step == max_new_tokens - 1:
+            break
+
+        attention_mask = torch.cat([
+            attention_mask,
+            torch.ones(
+                (batch_size, 1),
+                dtype=torch.long,
+                device=model.device
+            )
+        ], dim=1)
+
+        position_ids = (
+            attention_mask.sum(dim=1, keepdim=True) - 1
+        )
+
+        output = model(
+            input_ids=next_ids.unsqueeze(1),
+            attention_mask=attention_mask,
+            position_ids=position_ids,
+            past_key_values=output.past_key_values,
+            use_cache=True,
+            logits_to_keep=1
+        )
+
+    rationales = []
+
+    for tokens in generated:
+
+        text = tokenizer.decode(
+            tokens,
+            skip_special_tokens=True
+        ).strip()
+
+        text = text.split('\n')[0]
+        text = text.split('Answer:')[0].strip()
+
+        rationales.append(text)
+
+    return {
+        'rationales': rationales,
+        'hit_limit': [not x for x in finished]
+    }
+)")
+```
+
+```{r}
+#| label: classification-conditional-on-rationales
+#| eval: false
+predict_cot_two_stage <- function(texts,
+                                  max_new_tokens = 16L) {
+
+  prompts <- lapply(
+    texts,
+    function(text) {
+      format_prompt(
+        make_cot_prompt_short(
+          text,
+          exemplars_cot_short
+        )
+      )
+    }
+  )
+
+  reasoning_prompts <- lapply(
+    prompts,
+    function(p) paste0(p, "Reasoning:")
+  )
+
+  generated <- reticulate::py_to_r(
+    cache_helpers$generate_short_rationales(
+      model,
+      tokenizer,
+      reasoning_prompts,
+      cot_cache,
+      as.integer(max_new_tokens)
+    )
+  )
+
+  rationales <- unlist(generated$rationales)
+
+  answer_prompts <- Map(
+    function(prompt, rationale) {
+      paste0(
+        prompt,
+        " ", rationale,
+        "\nAnswer:\n"
+      )
+    },
+    reasoning_prompts,
+    rationales
+  )
+
+  scores <- reticulate::py_to_r(
+    cache_helpers$score_cached_batch(
+      model,
+      tokenizer,
+      answer_prompts,
+      cot_cache,
+      as.list(as.integer(
+        unlist(alternative_token_ids)
+      ))
+    )
+  )
+
+  scores <- as.matrix(scores)
+
+  predictions <- class_labels[
+    max.col(scores, ties.method = "first")
+  ]
+
+  predictions[!nzchar(trimws(rationales))] <- NA_character_
+
+  tibble(
+    rationale = rationales,
+
+    prediction_m4 = predictions,
+
+    rationale_hit_limit = as.logical(
+      unlist(generated$hit_limit)
+    ),
+
+    response = paste0(
+      "Reasoning: ", rationales,
+      "\nAnswer: ",
+      unname(alternative_codes[predictions])
+    )
+  )
+}
+```
+
+### Batched Inference and Checkpointing
+
+```{r}
+#| label: cot-batch-configuration
+#| eval: false
+cot_batch_size <- 8L
+
+cot_checkpoint_file <-
+  "exercise7_cot_gpu_checkpoint.rds"
+
+cot_indices <- split(
+  seq_len(nrow(test_data)),
+  ceiling(
+    seq_len(nrow(test_data)) /
+      cot_batch_size
+  )
+)
+
+if (file.exists(cot_checkpoint_file)) {
+
+  checkpoint <- readRDS(cot_checkpoint_file)
+
+  stopifnot(
+    identical(checkpoint$test_data, test_data)
+  )
+
+  model4_results <- checkpoint$results
+
+} else {
+
+  model4_results <- tibble(
+    row_id = integer()
+  )
+
+}
+
+cat(
+  "Articles already classified:",
+  nrow(model4_results),
+  "/",
+  nrow(test_data)
+)
+```
+
+```{r}
+#| label: cached-cot-batch-classification
+#| eval: false
+for (i in seq_along(cot_indices)) {
+
+  indices <- cot_indices[[i]]
+
+  batch_data <- test_data[indices, ] |>
+    filter(!row_id %in% model4_results$row_id)
+
+  if (nrow(batch_data) == 0L) {
+    next
+  }
+
+  batch_time <- system.time({
+
+    predictions <- predict_cot_two_stage(
+      texts = batch_data$text,
+      max_new_tokens = 16L
+    )
+
+  })
+
+  batch_results <- bind_cols(
+    batch_data |>
+      select(row_id, Title, label),
+    predictions
+  ) |>
+    mutate(
+      correct_m4 = !is.na(prediction_m4) &
+        prediction_m4 == as.character(label)
+    )
+
+  model4_results <- bind_rows(
+    model4_results,
+    batch_results
+  )
+
+  saveRDS(
+    list(
+      test_data = test_data,
+      results = model4_results
+    ),
+    paste0(cot_checkpoint_file, ".tmp")
+  )
+
+  stopifnot(
+    file.rename(
+      paste0(cot_checkpoint_file, ".tmp"),
+      cot_checkpoint_file
+    )
+  )
+
+  cat(
+    sprintf(
+      paste0(
+        "Batch %d/%d | ",
+        "Articles classified: %d/600 | ",
+        "Accuracy: %.2f%% | ",
+        "Invalid responses: %d | ",
+        "Batch time: %.2f min\n"
+      ),
+      i,
+      length(cot_indices),
+      nrow(model4_results),
+      100 * mean(model4_results$correct_m4),
+      sum(is.na(model4_results$prediction_m4)),
+      unname(batch_time["elapsed"]) / 60
+    )
+  )
+
+  flush.console()
+}
+```
+
+### Importation and Evaluation of Saved Predictions
+
+```{r}
+#| label: import-model4-results
+model4_results <- read_csv(
+  "exercise7_model4_results.csv", show_col_types = FALSE
+) |>
+  validate_results() |>
+  mutate(correct_m4 = !is.na(prediction_m4) &
+           prediction_m4 == as.character(label))
+```
+
+```{r}
+#| label: model4-performance-evaluation
+model4_accuracy <- tibble(
+  Model = "Few-Shot Chain-of-Thought",
+  N = nrow(model4_results),
+  Correct_predictions = sum(
+    model4_results$correct_m4
+  ),
+  Invalid_responses = sum(
+    is.na(model4_results$prediction_m4)
+  ),
+  Accuracy = mean(
+    model4_results$correct_m4
+  )
+)
+
+print(model4_accuracy, width = Inf)
+```
+
+Model 4 achieves an accuracy of 81.83%, correctly classifying 491 articles without producing invalid responses. Although it slightly outperforms Model 3 (+0.67 percentage points), it remains less accurate than both zero-shot models.
+
+### Completeness of the Generated Rationales
+
+```{r}
+#| label: evaluation-of-rationale-completeness
+tibble(
+  N = nrow(model4_results),
+
+  Missing_rationales = sum(
+    is.na(model4_results$rationale) |
+      !nzchar(model4_results$rationale)
+  ),
+
+  Rationales_reaching_token_limit = sum(
+    model4_results$rationale_hit_limit
+  ),
+
+  Token_limit_rate = mean(
+    model4_results$rationale_hit_limit
+  )
+)
+```
+
+All 600 articles receive a rationale, but 185 explanations (30.83%) reach the generation limit of 16 tokens, suggesting that some may be incomplete. Their qualitative relevance is examined in Part II.
+
+# Part II — Comparative Analysis
+
+## 1. Quantitative Comparison of Decoder Models
+
+### Combination of Decoder Predictions
+
+```{r}
+#| label: combine-decoder-predictions
+
+decoder_results <- model2_results |>
+  select(row_id, Title, label, prediction_m1, prediction_m2) |>
+  left_join(
+    model3_results |> select(row_id, prediction_m3),
+    by = "row_id"
+  ) |>
+  left_join(
+    model4_results |>
+      select(row_id, prediction_m4, rationale, rationale_hit_limit),
+    by = "row_id"
+  )
+
+stopifnot(
+  nrow(decoder_results) == 600L,
+  !anyDuplicated(decoder_results$row_id),
+  all(table(decoder_results$label) == 150L)
+)
+```
+
+### Evaluation Metrics
+
+Precision, recall and F1-score are calculated for each news desk. Macro-F1 is the unweighted average of the four class-specific F1-scores. Invalid predictions are retained as classification errors. Because the test sample is balanced, macro-recall is equal to accuracy.
+
+```{r}
+#| label: decoder-evaluation-function
+
+safe_divide <- function(num, den) {
+  ifelse(den == 0, 0, num / den)
+}
+
+evaluate <- function(pred, truth) {
+  pred <- as.character(pred)
+  truth <- as.character(truth)
+  stopifnot(length(pred) == length(truth),
+            all(truth %in% class_labels))
+
+  pred[is.na(pred) | !pred %in% class_labels] <- "Invalid"
+
+  cm <- table(
+    True = factor(truth, levels = class_labels),
+    Predicted = factor(pred, levels = c(class_labels, "Invalid"))
+  )
+
+  tp <- diag(cm[, class_labels, drop = FALSE])
+  precision <- safe_divide(tp, colSums(cm)[class_labels])
+  recall <- safe_divide(tp, rowSums(cm))
+  f1 <- safe_divide(2 * precision * recall, precision + recall)
+
+  list(
+    cm = cm,
+    overall = tibble(
+      N = sum(cm),
+      Accuracy = sum(tp) / sum(cm),
+      Macro_Precision = mean(precision),
+      Macro_Recall = mean(recall),
+      Macro_F1 = mean(f1),
+      Invalid_responses = sum(cm[, "Invalid"])
+    ),
+    by_class = tibble(
+      Class = class_labels,
+      Precision = unname(precision),
+      Recall = unname(recall),
+      F1 = unname(f1)
+    )
+  )
+}
+```
+
+### Overall and Class-Specific Performance
+
+```{r}
+#| label: evaluate-decoder-models
+
+decoder_predictions <- list(
+  "M1 - Zero-Shot Generation" = decoder_results$prediction_m1,
+  "M2 - Zero-Shot Logit Scoring" = decoder_results$prediction_m2,
+  "M3 - Few-Shot Logit Scoring" = decoder_results$prediction_m3,
+  "M4 - Few-Shot Chain-of-Thought" = decoder_results$prediction_m4
+)
+
+evaluation <- lapply(decoder_predictions, evaluate,
+                     truth = decoder_results$label)
+
+decoder_overall <- purrr::imap_dfr(
+  evaluation, ~ mutate(.x$overall, Model = .y, .before = 1)
+)
+
+decoder_by_class <- purrr::imap_dfr(
+  evaluation, ~ mutate(.x$by_class, Model = .y, .before = 1)
+)
+
+knitr::kable(decoder_overall, digits = 3,
+             caption = "Overall decoder performance (N = 600)")
+```
+
+```{r}
+#| label: decoder-class-metrics
+knitr::kable(decoder_by_class, digits = 3,
+             caption = "Precision, recall and F1 by decoder and news desk")
+```
+
+Model 2 achieves the highest accuracy (0.855) and macro-F1 (0.852). The transition from Model 3 to Model 4 yields a larger improvement in macro-F1 (0.796 to 0.819) than in accuracy (81.17% to 81.83%). This improvement is uneven across categories: the F1-score for Sci/Tech increases from 0.574 to 0.796, while the scores for World, Sports and Business decrease. Sports remains the best-classified category across all four models, with F1-scores above 0.95.
+
+## 2. Confusion Matrix Analysis
+
+### Row-Normalised Confusion Matrices
+
+Rows represent reference categories and columns represent predicted categories. Each cell reports the proportion of articles in the corresponding reference category assigned to a given predicted category.
+
+```{r}
+#| label: decoder-confusion-data
+
+cm_long <- purrr::imap_dfr(evaluation, function(e, name) {
+  as.data.frame(e$cm) |>
+    group_by(True) |>
+    mutate(Proportion = Freq / sum(Freq)) |>
+    ungroup() |>
+    mutate(Model = name)
+}) |>
+  mutate(Model = factor(Model, levels = names(decoder_predictions)))
+```
+
+```{r}
+#| label: fig-decoder-confusion
+#| fig-cap: "Row-normalised confusion matrices for the four decoder models."
+#| fig-width: 10
+#| fig-height: 7
+#| out-width: "100%"
+
+confusion_plot <- ggplot(cm_long, aes(Predicted, True, fill = Proportion)) +
+  geom_tile(color = "white") +
+  geom_text(aes(label = sprintf("%.1f%%", 100 * Proportion),
+                color = Proportion > 0.5), size = 3.5) +
+  scale_color_manual(values = c("FALSE" = "black", "TRUE" = "white"),
+                     guide = "none") +
+  scale_fill_gradient(low = "#f1f5f9", high = "#1e3a8a",
+                      limits = c(0, 1), labels = scales::label_percent()) +
+  facet_wrap(~ Model, ncol = 2, labeller = labeller(
+    Model = setNames(c("M1 - Zero-Shot Generation", "M2 - Zero-Shot Logits",
+                       "M3 - Few-Shot Logits", "M4 - Chain-of-Thought"),
+                     names(decoder_predictions)))) +
+  scale_y_discrete(limits = rev(class_labels)) +
+  labs(x = "Predicted news desk", y = "True news desk", fill = "Percentage") +
+  theme_minimal(base_size = 12) +
+  theme(strip.text = element_text(face = "bold"),
+        axis.text.x = element_text(angle = 45, hjust = 1),
+        panel.grid = element_blank(), legend.position = "bottom",
+        panel.spacing = grid::unit(1.5, "lines"))
+
+confusion_plot
+```
+
+The main difficulty for Models 1–3 is distinguishing Sci/Tech from Business. Model 2 assigns 38 Sci/Tech articles to Business (25.3%), compared with 66 for Model 3 (44.0%). This helps explain why adding demonstrations reduces Sci/Tech recall from 0.633 to 0.413. Model 4 reduces this confusion to 16 articles (10.7%), increasing Sci/Tech recall to 0.727. However, it introduces a different pattern of errors: 29 Business articles are classified as World, compared with four in Model 3. The modest overall improvement therefore masks substantial changes in the distribution of classification errors.
+
+## 3. Comparison with Encoder Models from Exercise 6
+
+### Recovery of Encoder Confusion Matrices
+
+The three encoder confusion matrices are retrieved from the completed Exercise 6 report (pp. 9, 13 and 19). Its matrices use predicted categories as rows and reference categories as columns; they are transposed to match the convention used for the decoder models. The counts allow exact reconstruction of performance metrics without retraining the models.
+
+```{r}
+#| label: recover-encoder-confusion
+
+encoder_confusion <- list(
+  "Frozen BERT + Lasso" = matrix(c(
+    1698, 22, 90, 57,
+    55, 1856, 12, 8,
+    89, 16, 1615, 182,
+    58, 6, 183, 1653
+  ), nrow = 4, byrow = TRUE),
+  "Frozen BERT + MLP" = matrix(c(
+    1691, 20, 83, 47,
+    57, 1865, 14, 8,
+    78, 10, 1595, 154,
+    74, 5, 208, 1691
+  ), nrow = 4, byrow = TRUE),
+  "Fine-Tuned BERT" = matrix(c(
+    1736, 14, 93, 63,
+    54, 1874, 13, 7,
+    59, 9, 1555, 91,
+    51, 3, 239, 1739
+  ), nrow = 4, byrow = TRUE)
+)
+
+encoder_confusion <- lapply(encoder_confusion, function(cm) {
+  cm <- t(cm)
+  dimnames(cm) <- list(True = class_labels, Predicted = class_labels)
+  stopifnot(sum(cm) == 7600L, all(rowSums(cm) == 1900L))
+  cm
+})
+```
+
+### Encoder Performance Metrics
+
+```{r}
+#| label: evaluate-encoder-models
+
+evaluate_encoder <- function(cm) {
+  tp <- diag(cm)
+  precision <- safe_divide(tp, colSums(cm))
+  recall <- safe_divide(tp, rowSums(cm))
+  f1 <- safe_divide(2 * precision * recall, precision + recall)
+
+  list(
+    overall = tibble(
+      N = sum(cm),
+      Accuracy = sum(tp) / sum(cm),
+      Macro_Precision = mean(precision),
+      Macro_Recall = mean(recall),
+      Macro_F1 = mean(f1),
+      Invalid_responses = 0L
+    ),
+    by_class = tibble(Class = class_labels,
+                      Precision = unname(precision),
+                      Recall = unname(recall), F1 = unname(f1))
+  )
+}
+
+encoder_evaluation <- lapply(encoder_confusion, evaluate_encoder)
+encoder_overall <- purrr::imap_dfr(
+  encoder_evaluation, ~ mutate(.x$overall, Model = .y, .before = 1)
+)
+encoder_by_class <- purrr::imap_dfr(
+  encoder_evaluation, ~ mutate(.x$by_class, Model = .y, .before = 1)
+)
+
+all_models_overall <- bind_rows(
+  decoder_overall |> mutate(Architecture = "Decoder"),
+  encoder_overall |> mutate(Architecture = "Encoder")
+)
+all_models_by_class <- bind_rows(
+  decoder_by_class |> mutate(Architecture = "Decoder"),
+  encoder_by_class |> mutate(Architecture = "Encoder")
+)
+
+knitr::kable(encoder_by_class, digits = 3,
+             caption = "Precision, recall and F1 for the encoder models (N = 7,600)")
+```
+
+### Overall Model Performance
+
+```{r}
+#| label: seven-model-comparison-table
+knitr::kable(
+  all_models_overall |>
+    select(Model, N, Accuracy, Macro_Precision, Macro_Recall, Macro_F1),
+  digits = 3, caption = "Overall performance of the seven models"
+)
+```
+
+```{r}
+#| label: comparative-plot-data
+
+model_labels <- setNames(c(
+  "Qwen M1 - Zero-Shot Generation", "Qwen M2 - Zero-Shot Logits",
+  "Qwen M3 - Few-Shot Logits", "Qwen M4 - Chain-of-Thought",
+  "Frozen BERT + Lasso", "Frozen BERT + MLP", "Fine-Tuned BERT"
+), all_models_overall$Model)
+
+overall_plot_data <- all_models_overall |>
+  mutate(Model = factor(unname(model_labels[Model]),
+                        levels = rev(unname(model_labels)))) |>
+  select(Model, Architecture, Accuracy, Macro_F1) |>
+  pivot_longer(c(Accuracy, Macro_F1), names_to = "Metric", values_to = "Score") |>
+  mutate(Metric = recode(Metric, Macro_F1 = "Macro-F1"))
+
+class_plot_data <- all_models_by_class |>
+  mutate(Model = factor(unname(model_labels[Model]),
+                        levels = rev(unname(model_labels))),
+         Class = factor(Class, levels = class_labels))
+```
+
+```{r}
+#| label: fig-overall-performance
+#| fig-cap: "Overall model performance on AG News. Encoders: N = 7,600; decoders: N = 600."
+#| fig-width: 12
+#| fig-height: 6
+#| out-width: "100%"
+
+overall_plot <- ggplot(overall_plot_data, aes(Score, Model, fill = Architecture)) +
+  geom_col(width = 0.65) +
+  geom_text(aes(label = sprintf("%.3f", Score)), hjust = -0.15, size = 3.5) +
+  facet_wrap(~ Metric, ncol = 2) +
+  scale_fill_manual(values = c("Encoder" = "#2563eb", "Decoder" = "#0d9488")) +
+  scale_x_continuous(limits = c(0, 1.05), breaks = seq(0, 1, 0.25)) +
+  labs(title = "Overall Model Performance", x = "Score", y = NULL,
+       fill = "Architecture") +
+  theme_minimal(base_size = 12) +
+  theme(legend.position = "bottom", plot.title = element_text(face = "bold"),
+        strip.text = element_text(face = "bold"), panel.grid.major.y = element_blank())
+
+overall_plot
+```
+
+All three BERT-based models outperform the four Qwen approaches in accuracy and macro-F1. Fine-tuned BERT achieves the highest accuracy (90.84%), 5.34 percentage points above Model 2 (85.50%). However, the comparison is descriptive: BERT is evaluated on the full test set of 7,600 articles, whereas Qwen is evaluated on a stratified subset of 600. Moreover, the BERT classifiers were trained on 10,000 labelled articles, while Qwen uses at most eight in-context demonstrations without updating its parameters. These differences prevent attributing the performance gap to architecture alone.
+
+### Class-Specific F1-Scores
+
+```{r}
+#| label: fig-class-performance
+#| fig-cap: "F1-scores by news desk. Encoders: N = 7,600; decoders: N = 600."
+#| fig-width: 12
+#| fig-height: 8
+#| out-width: "100%"
+
+class_plot <- ggplot(class_plot_data, aes(F1, Model, color = Architecture)) +
+  geom_point(size = 3) +
+  geom_text(aes(label = sprintf("%.3f", F1)), hjust = -0.3,
+            size = 3, show.legend = FALSE) +
+  facet_wrap(~ Class, ncol = 2) +
+  scale_color_manual(values = c("Encoder" = "#2563eb", "Decoder" = "#0d9488")) +
+  scale_x_continuous(limits = c(0.5, 1.06), breaks = seq(0.5, 1, 0.1)) +
+  labs(title = "F1-Scores by News Desk", x = "F1-score", y = NULL,
+       color = "Architecture") +
+  theme_minimal(base_size = 11) +
+  theme(legend.position = "bottom", plot.title = element_text(face = "bold"),
+        strip.text = element_text(face = "bold"),
+        panel.spacing = grid::unit(1.5, "lines"))
+
+class_plot
+```
+
+The difference between encoder and decoder performance is smallest for Sports, with F1-scores ranging from 0.956 to 0.974 across the seven models. The largest differences are observed for Sci/Tech: BERT models achieve F1-scores between 0.870 and 0.885, compared with 0.574 to 0.796 for Qwen. Business also remains a challenging category, although the encoder models achieve a better balance between precision and recall. These results suggest that task-specific supervised learning may be particularly useful for distinguishing overlapping categories, rather than equally improving performance across all news desks.
+
+## 4. Qualitative Analysis of Chain-of-Thought Rationales
+
+### Changes in Classification Accuracy
+
+```{r}
+#| label: cot-classification-changes
+
+cot_analysis <- decoder_results |>
+  mutate(
+    correct_m3 = prediction_m3 == label,
+    correct_m4 = prediction_m4 == label,
+    Outcome = case_when(
+      correct_m3 & correct_m4 ~ "Both correct",
+      !correct_m3 & correct_m4 ~ "Corrected by M4",
+      correct_m3 & !correct_m4 ~ "Error introduced by M4",
+      !correct_m3 & !correct_m4 ~ "Both incorrect"
+    )
+  )
+
+knitr::kable(
+  cot_analysis |> count(Outcome) |> mutate(Proportion = n / sum(n)),
+  digits = 3, caption = "Classification outcomes for Models 3 and 4"
+)
+
+classification_changes <- cot_analysis |>
+  count(label, Outcome) |>
+  group_by(label) |>
+  mutate(Proportion = n / sum(n)) |>
+  ungroup()
+
+knitr::kable(
+  classification_changes |>
+    select(label, Outcome, n) |>
+    pivot_wider(names_from = Outcome, values_from = n, values_fill = 0) |>
+    select(label, `Both correct`, `Corrected by M4`,
+           `Error introduced by M4`, `Both incorrect`),
+  caption = "Classification changes by reference category"
+)
+```
+
+Although Model 4 correctly classifies only four more articles than Model 3, it corrects 57 errors and introduces 53 new ones. Of the 57 corrections, 54 concern Sci/Tech (94.7%). Conversely, Model 4 introduces 33 new errors for Business and corrects none of the Business errors made by Model 3. The aggregate improvement thus conceals a substantial redistribution of successes and errors across categories.
+
+### Paired Comparison of Classification Accuracy
+
+```{r}
+#| label: exact-mcnemar-test
+
+mcnemar_table <- table(M3 = cot_analysis$correct_m3,
+                       M4 = cot_analysis$correct_m4)
+
+mcnemar_table
+
+mcnemar_exact <- binom.test(
+  x = mcnemar_table["FALSE", "TRUE"],
+  n = mcnemar_table["FALSE", "TRUE"] + mcnemar_table["TRUE", "FALSE"],
+  p = 0.5
+)
+
+mcnemar_exact$p.value
+```
+
+An exact McNemar test, based on the 110 discordant classification outcomes, yields a p-value of `r sprintf("%.3f", mcnemar_exact$p.value)`. The difference in overall accuracy is not statistically significant at the 5% level. This does not imply equivalence, and the comparison cannot isolate the effect of generated rationales because the two prompts and classification procedures differ.
+
+### Selection of Contrasting Cases
+
+Eight articles were randomly sampled within four deliberately selected groups: successful Sports classifications, corrected Sci/Tech classifications, newly introduced Business errors, and persistent errors. The following code retains the identifiers of the eight cases already examined so that the qualitative sample remains fixed during rendering. The analysis considers thematic relevance, consistency between the rationale and final classification, ambiguity and potential truncation. It is exploratory rather than representative of all generated rationales.
+
+```{r}
+#| label: qualitative-sample-selection
+
+article_texts <- read_csv("test.csv", show_col_types = FALSE) |>
+  mutate(row_id = row_number()) |>
+  select(row_id, Description)
+
+cot_analysis <- cot_analysis |> left_join(article_texts, by = "row_id")
+stopifnot(nrow(cot_analysis) == 600L, !anyNA(cot_analysis$Description))
+
+selected_cases <- tibble(
+  row_id = c(4869, 1115, 5188, 5298, 5691, 5144, 4303, 566),
+  Group = rep(c("Successful classification",
+                "Corrected Sci/Tech classification",
+                "New Business classification error",
+                "Persistent classification error"), each = 2)
+)
+
+qualitative_sample <- selected_cases |>
+  left_join(cot_analysis, by = "row_id") |>
+  mutate(Case = row_number(), .before = 1)
+
+stopifnot(
+  nrow(qualitative_sample) == 8L,
+  !anyNA(qualitative_sample$label),
+  all(qualitative_sample$label == c(rep("Sports", 2), rep("Sci/Tech", 2),
+                                    rep("Business", 2), rep("World", 2))),
+  all(qualitative_sample$prediction_m3 == c("Sports", "Sports", "Business",
+    "Business", "Business", "Business", "Sports", "Business")),
+  all(qualitative_sample$prediction_m4 == c("Sports", "Sports", "Sci/Tech",
+    "Sci/Tech", "World", "World", "Sports", "Business"))
+)
+
+knitr::kable(
+  qualitative_sample |>
+    select(Case, Title, label, prediction_m3, prediction_m4, rationale),
+  col.names = c("Case", "Article", "Reference", "M3", "M4", "Generated rationale"),
+  caption = "Eight contrasting classification cases"
+)
+```
+
+### Interpretation of Generated Rationales
+
+**Successful classifications (Cases 1–2).** The rationales identify cricket matches, player performance and team competition. These explicit thematic cues are consistent with the Sports label and the high F1-scores observed for this category across all models.
+
+**Corrected Sci/Tech classifications (Cases 3–4).** In the RSA article, the rationale identifies cybersecurity and online identity rather than focusing on the commercial consequences of online crime. In the Tesco article, the rationale identifies the music downloading service, although the text also discusses market entry and competition. Both cases illustrate the overlap between technology and business; the Tesco rationale reaches the generation limit, leaving its explanation potentially incomplete.
+
+**New Business errors (Cases 5–6).** The rationale for the outsourcing article explicitly identifies the job market and economy, despite the final prediction of World. Similarly, the rationale for the article about the US dollar recognises a financial topic but is cut off before completing the explanation, and the final classification is World. A thematically relevant rationale therefore does not guarantee a consistent final prediction, particularly in the two-stage procedure used here.
+
+**Persistent errors (Cases 7–8).** Both models classify the cricket article as Sports and the article on Tata's stock market debut as Business, although both have World as their reference label. These predictions are semantically defensible given the article content. They illustrate possible ambiguity in the dataset's labels, without establishing systematic annotation errors.
+
+Generated rationales can help identify patterns of thematic ambiguity and inconsistencies between explanations and predictions, but they do not establish the model's internal reasoning. In addition, 185 of the 600 rationales reach the 16-token limit (30.83%), so some explanations may be incomplete.
+
+## 5. Conclusion and Methodological Limitations
+
+Zero-shot logit scoring provides the best decoder performance, while the addition of demonstrations and generated rationales does not yield a clear overall improvement. The strongest category-specific change concerns Sci/Tech, for which Model 4 reduces confusion with Business at the cost of new errors in other categories. The supervised BERT approaches perform better overall, particularly for Sci/Tech, but differences in supervision and evaluation samples preclude attributing the gap to architecture alone. Models 1 and 2 were evaluated on CPU in FP32, whereas Models 3 and 4 used GPU in FP16. This also limits the extent to which differences between the zero-shot and few-shot approaches can be attributed exclusively to prompting. Finally, Model 4 is a constrained two-stage CoT variant rather than conventional free-generation CoT.
